@@ -1,10 +1,18 @@
 -- ===================== 从远程加载 UI 引擎 =====================
-local UI_URL = "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/UI.lua"
+-- UI_auto.lua 是修过「标签高度写死 30px 导致长文本溢出」的版本，拉不到再退回原版 UI.lua
+local UI_URLS = {
+    "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/UI_auto.lua",
+    "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/UI.lua",
+}
 
 -- 安全加载，防止网络断开导致脚本崩溃
-local success, OrionLib = pcall(function()
-    return loadstring(game:HttpGet(UI_URL))()
-end)
+local success, OrionLib = false, nil
+for _, url in ipairs(UI_URLS) do
+    success, OrionLib = pcall(function()
+        return loadstring(game:HttpGet(url))()
+    end)
+    if success and OrionLib then break end
+end
 
 if not success or not OrionLib then
     local LocalPlayer = game:GetService("Players").LocalPlayer
@@ -1874,7 +1882,17 @@ local Window = OrionLib:MakeWindow({
 
 local HomeTab = Window:MakeTab({ Name = "主页", Icon = "home" })
 local H_Left, H_Right = HomeTab:AddSection({ Name = "快捷功能" }), HomeTab:AddSection({ Name = "系统状态与信息" })
-H_Left:AddLabel("当前版本：v1.8.1（ER 全透视 / 防摔倒 / 无敌外链 / 怪物逼近提醒）")
+H_Left:AddLabel("当前版本：v1.8.3（ER 全透视 / 防摔倒 / 无敌外链 / 怪物逼近提醒）")
+H_Left:AddDropdown({
+    Name = "界面主题",
+    Options = { "深蓝", "紫罗兰" },
+    Default = "深蓝",
+    Callback = function(v)
+        local key = (tostring(v) == "紫罗兰") and "Purple" or "Default"
+        local ok = pcall(function() OrionLib:ChangeTheme(key) end)
+        OrionLib:MakeNotification({ Name = "主题", Content = ok and ("已切换：" .. tostring(v)) or "切换失败", Time = 2 })
+    end,
+})
 H_Left:AddLabel("🌟 此脚本由 AI 配合制作，不要倒卖，已停止开源")
 H_Left:AddButton({ Name = "一键复制作者 UID", Callback = function() local ok = pcall(function() setclipboard("3493115679738813") end) if ok then OrionLib:MakeNotification({ Name = "复制成功", Content = "作者 UID 已复制！", Time = 4 }) else OrionLib:MakeNotification({ Name = "复制失败", Content = "执行器不支持剪贴板。", Time = 4 }) end end })
 H_Left:AddButton({ Name = "一键重进当前服务器", Callback = function() OrionLib:MakeNotification({ Name = "服务器", Content = "正在尝试重新连接...", Time = 3 }) task.wait(1) game:GetService("TeleportService"):Teleport(game.PlaceId, LocalPlayer) end })
