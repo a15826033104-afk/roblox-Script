@@ -1874,13 +1874,39 @@ local Window = OrionLib:MakeWindow({
 
 local HomeTab = Window:MakeTab({ Name = "主页", Icon = "home" })
 local H_Left, H_Right = HomeTab:AddSection({ Name = "快捷功能" }), HomeTab:AddSection({ Name = "系统状态与信息" })
-H_Left:AddLabel("当前版本：v1.8.0（ER 全透视 / 防摔倒 / 无敌外链 / 怪物逼近提醒）")
+H_Left:AddLabel("当前版本：v1.8.1（ER 全透视 / 防摔倒 / 无敌外链 / 怪物逼近提醒）")
 H_Left:AddLabel("🌟 此脚本由 AI 配合制作，不要倒卖，已停止开源")
 H_Left:AddButton({ Name = "一键复制作者 UID", Callback = function() local ok = pcall(function() setclipboard("3493115679738813") end) if ok then OrionLib:MakeNotification({ Name = "复制成功", Content = "作者 UID 已复制！", Time = 4 }) else OrionLib:MakeNotification({ Name = "复制失败", Content = "执行器不支持剪贴板。", Time = 4 }) end end })
 H_Left:AddButton({ Name = "一键重进当前服务器", Callback = function() OrionLib:MakeNotification({ Name = "服务器", Content = "正在尝试重新连接...", Time = 3 }) task.wait(1) game:GetService("TeleportService"):Teleport(game.PlaceId, LocalPlayer) end })
 local SysText = H_Right:AddLabel("实时系统状态: 正在获取性能数据...")
-local _fpsCount = 0 RunService.RenderStepped:Connect(function() _fpsCount = _fpsCount + 1 end)
-task.spawn(function() while task.wait(1) do local fps = _fpsCount _fpsCount = 0 local ping = "获取中..." pcall(function() local stats = game:GetService("Stats") ping = math.floor(stats.Network.ServerStatsItem["Data Ping"]:GetValue()) .. " ms" end) if SysText and SysText.Text then pcall(function() SysText.Text = string.format("当前 FPS: %d | 延迟: %s\n服务器: %s", fps, ping, game.JobId) end) end end end)
+local function __setSys(text)
+	pcall(function()
+		if type(SysText) == "table" and type(SysText.Set) == "function" then
+			SysText:Set(text)
+		elseif type(SysText) == "table" and SysText.Text ~= nil then
+			SysText.Text = text
+		end
+	end)
+end
+local _fpsCount = 0
+RunService.RenderStepped:Connect(function() _fpsCount = _fpsCount + 1 end)
+task.spawn(function()
+	while task.wait(1) do
+		local fps = _fpsCount
+		_fpsCount = 0
+		local ping = "--"
+		pcall(function()
+			local stats = game:GetService("Stats")
+			ping = math.floor(stats.Network.ServerStatsItem["Data Ping"]:GetValue()) .. " ms"
+		end)
+		if ping == "--" then
+			pcall(function() ping = math.floor(LocalPlayer:GetNetworkPing() * 1000) .. " ms" end)
+		end
+		local job = tostring(game.JobId or "?")
+		if #job > 10 then job = job:sub(1, 10) end
+		__setSys(string.format("当前 FPS: %d | 延迟: %s\n服务器: %s", fps, ping, job))
+	end
+end)
 H_Right:AddSlider({ Name = "UI 界面缩放", Min = 0.5, Max = 1.5, Default = 1.0, Increment = 0.1, Color = Color3.fromRGB(0, 150, 255), Callback = function(v) local gui = game:GetService("CoreGui"):FindFirstChild("Orion") if not gui then return end local root = gui:FindFirstAncestorOfClass("ScreenGui") or gui local scale = root:FindFirstChild("GlobalUIScale") if not scale then scale = Instance.new("UIScale") scale.Name = "GlobalUIScale" scale.Parent = root end scale.Scale = v end })
 H_Right:AddLabel("更新日志 (v1.8.0):\n1. 新增「怪物逼近提醒」：方位 + 距离 + 冷却，只在刚进圈提示一次\n2. v1.7.8 防摔倒、v1.7.9 无敌（godmode.lua 外链）\n3. v1.7.5–1.7.7 ER 全透视替换 / 45 帧修复 / 删跳杀\n4. v1.7.0–1.7.4 删刷钱改外链、飞行裂内核、删生存与逃脱页、记忆点传送")
 
