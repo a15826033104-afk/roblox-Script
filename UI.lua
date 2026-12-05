@@ -1,3 +1,8 @@
+-- ==============================================================
+-- 魔改版 Orion UI 引擎 (BKU特供)
+-- 修复：空气墙拖拽、头像乱码、标签图标丢失
+-- 新增：内置紫罗兰主题、动态换肤 API
+-- ==============================================================
 local CoreGui = game:GetService("CoreGui")
 local OrionLib = (function()
     local UserInputService = game:GetService("UserInputService")
@@ -29,6 +34,7 @@ local OrionLib = (function()
         }, 
         SelectedTheme = "Default", Folder = nil, SaveCfg = false, LastDragEnd = 0 
     }
+    OrionLib.ThemeHooks = {}
     
     function OrionLib:Toggle()
         if tick() - self.LastDragEnd < 0.2 then return end
@@ -215,6 +221,14 @@ local OrionLib = (function()
                 end
             end
         end
+        -- 悬浮开关、通知这类不走 ThemeObjects 的对象，用钩子一起换色
+        for _, Hook in ipairs(self.ThemeHooks or {}) do
+            pcall(Hook, Theme)
+        end
+    end
+
+    function OrionLib:AddThemeHook(Fn)
+        if type(Fn) == "function" then table.insert(self.ThemeHooks, Fn) end
     end
     
     local function PackColor(Color) return { R = Color.R * 255, G = Color.G * 255, B = Color.B * 255 } end
@@ -262,7 +276,7 @@ local OrionLib = (function()
             NotificationConfig.Time = NotificationConfig.Time or 15
             local ScreenSize, NotifWidth = Orion.AbsoluteSize, math.min(400, Orion.AbsoluteSize.X * 0.35)
             local NotificationParent = SetProps(MakeElement("TFrame"), { Size = UDim2.new(0, NotifWidth, 0, 0), AutomaticSize = Enum.AutomaticSize.Y, Parent = NotificationHolder })
-            local NotificationFrame = SetChildren(SetProps(MakeElement("RoundFrame", Color3.fromRGB(20, 30, 45), 0, 10), { Parent = NotificationParent, Size = UDim2.new(1, 0, 0, 0), Position = UDim2.new(0, 0, 0, -ScreenSize.Y * 0.3), BackgroundTransparency = 0, AutomaticSize = Enum.AutomaticSize.Y }), { MakeElement("Stroke", Color3.fromRGB(100, 180, 230), 1.2), MakeElement("Padding", 12, 12, 12, 12), SetProps(MakeElement("Image", NotificationConfig.Image), { Size = UDim2.new(0, 20, 0, 20), ImageColor3 = Color3.fromRGB(240, 240, 255), Name = "Icon" }), SetProps(MakeElement("Label", NotificationConfig.Name, 15), { Size = UDim2.new(1, -30, 0, 20), Position = UDim2.new(0, 30, 0, 0), Font = Enum.Font.GothamBold, Name = "Title" }), SetProps(MakeElement("Label", NotificationConfig.Content, 14), { Size = UDim2.new(1, 0, 0, 0), Position = UDim2.new(0, 0, 0, 25), Font = Enum.Font.GothamSemibold, Name = "Content", AutomaticSize = Enum.AutomaticSize.Y, TextColor3 = Color3.fromRGB(150, 190, 220), TextWrapped = true }) })
+            local NotificationFrame = SetChildren(SetProps(MakeElement("RoundFrame", OrionLib.Themes[OrionLib.SelectedTheme].Main, 0, 10), { Parent = NotificationParent, Size = UDim2.new(1, 0, 0, 0), Position = UDim2.new(0, 0, 0, -ScreenSize.Y * 0.3), BackgroundTransparency = 0, AutomaticSize = Enum.AutomaticSize.Y }), { MakeElement("Stroke", OrionLib.Themes[OrionLib.SelectedTheme].Stroke, 1.2), MakeElement("Padding", 12, 12, 12, 12), SetProps(MakeElement("Image", NotificationConfig.Image), { Size = UDim2.new(0, 20, 0, 20), ImageColor3 = OrionLib.Themes[OrionLib.SelectedTheme].Text, Name = "Icon" }), SetProps(MakeElement("Label", NotificationConfig.Name, 15), { Size = UDim2.new(1, -30, 0, 20), Position = UDim2.new(0, 30, 0, 0), Font = Enum.Font.GothamBold, Name = "Title" }), SetProps(MakeElement("Label", NotificationConfig.Content, 14), { Size = UDim2.new(1, 0, 0, 0), Position = UDim2.new(0, 0, 0, 25), Font = Enum.Font.GothamSemibold, Name = "Content", AutomaticSize = Enum.AutomaticSize.Y, TextColor3 = OrionLib.Themes[OrionLib.SelectedTheme].TextDark, TextWrapped = true }) })
             TweenService:Create(NotificationFrame, TweenInfo.new(0.5, Enum.EasingStyle.Quint), { Position = UDim2.new(0, 0, 0, 0) }):Play() wait(NotificationConfig.Time - 0.88)
             TweenService:Create(NotificationFrame.Icon, TweenInfo.new(0.4, Enum.EasingStyle.Quint), { ImageTransparency = 1 }):Play() TweenService:Create(NotificationFrame, TweenInfo.new(0.8, Enum.EasingStyle.Quint), { BackgroundTransparency = 0.6 }):Play() wait(0.3)
             TweenService:Create(NotificationFrame.UIStroke, TweenInfo.new(0.6, Enum.EasingStyle.Quint), { Transparency = 0.9 }):Play() TweenService:Create(NotificationFrame.Title, TweenInfo.new(0.6, Enum.EasingStyle.Quint), { TextTransparency = 0.4 }):Play() TweenService:Create(NotificationFrame.Content, TweenInfo.new(0.6, Enum.EasingStyle.Quint), { TextTransparency = 0.5 }):Play() wait(0.05)
@@ -319,10 +333,15 @@ local OrionLib = (function()
         
         MakeDraggable(DragPoint, MainWindow)
         
-        local OpenToggleBtn = Create("TextButton", { Name = "OrionOpenToggle", Size = UDim2.new(0, 50, 0, 50), Position = UDim2.new(0, 20, 0.5, -25), BackgroundColor3 = Color3.fromRGB(20, 35, 50), Text = "UI", TextColor3 = Color3.fromRGB(255, 255, 255), Font = Enum.Font.GothamBold, TextSize = 14, Visible = false, Active = true, Parent = Orion })
+        local OpenToggleBtn = Create("TextButton", { Name = "OrionOpenToggle", Size = UDim2.new(0, 50, 0, 50), Position = UDim2.new(0, 20, 0.5, -25), BackgroundColor3 = OrionLib.Themes[OrionLib.SelectedTheme].Main, Text = "UI", TextColor3 = Color3.fromRGB(255, 255, 255), Font = Enum.Font.GothamBold, TextSize = 14, Visible = false, Active = true, Parent = Orion })
         Instance.new("UICorner", OpenToggleBtn).CornerRadius = UDim.new(0, 12)
-        local Gradient = Instance.new("UIGradient", OpenToggleBtn) Gradient.Color = ColorSequence.new(Color3.fromRGB(100, 180, 230), Color3.fromRGB(40, 80, 120)) Gradient.Rotation = 45
-        local Stroke = Instance.new("UIStroke", OpenToggleBtn) Stroke.Color = Color3.fromRGB(255, 255, 255) Stroke.Transparency = 0.5 Stroke.Thickness = 1.5
+        local Gradient = Instance.new("UIGradient", OpenToggleBtn) Gradient.Color = ColorSequence.new(OrionLib.Themes[OrionLib.SelectedTheme].Stroke, OrionLib.Themes[OrionLib.SelectedTheme].Second) Gradient.Rotation = 45
+        local Stroke = Instance.new("UIStroke", OpenToggleBtn) Stroke.Color = OrionLib.Themes[OrionLib.SelectedTheme].Text Stroke.Transparency = 0.5 Stroke.Thickness = 1.5
+        OrionLib:AddThemeHook(function(Theme)
+            TweenService:Create(OpenToggleBtn, TweenInfo.new(0.3, Enum.EasingStyle.Quad), { BackgroundColor3 = Theme.Main }):Play()
+            TweenService:Create(Stroke, TweenInfo.new(0.3, Enum.EasingStyle.Quad), { Color = Theme.Text }):Play()
+            Gradient.Color = ColorSequence.new(Theme.Stroke, Theme.Second)
+        end)
         OpenToggleBtn.MouseEnter:Connect(function() TweenService:Create(OpenToggleBtn, TweenInfo.new(0.3), { Size = UDim2.new(0, 55, 0, 55) }):Play() end) OpenToggleBtn.MouseLeave:Connect(function() TweenService:Create(OpenToggleBtn, TweenInfo.new(0.3), { Size = UDim2.new(0, 50, 0, 50) }):Play() end) OpenToggleBtn.MouseButton1Click:Connect(function() OrionLib:Toggle() end)
         MakeDraggable(OpenToggleBtn, OpenToggleBtn)
         
