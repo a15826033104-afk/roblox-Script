@@ -16,6 +16,7 @@ local CONFIG = {
         Lines = {
             "所有脚本统一从这里进：点一次加载，同一地址不会重复执行",
             "失败可直接再点一次重试",
+            "三版均已同步速度修改；Orion / WindUI 标题改为 ER SCRIPT",
         },
     },
 
@@ -29,22 +30,25 @@ local CONFIG = {
     -- Item 支持字段：Name(必填) / Url(必填) / Icon / Note(备注，会拼到按钮文字后)
     Sections = {
         {
-            Name = "致命猿猴 · v1.8.0",
+            Name = "致命猿猴 · v1.8.5",
             Items = {
                 {
                     Name = "Orion 版",
                     Url  = "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/orion.lua",
-                    Note = "主线 · 144KB",
+                    Note = "主线 · 147KB",
+                    Icon = "shield",
                 },
                 {
                     Name = "WindUI 版",
                     Url  = "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/windui.lua",
-                    Note = "毛玻璃 · 163KB",
+                    Note = "v0.3.12 · 171KB",
+                    Icon = "star",
                 },
                 {
                     Name = "ERUI 版",
                     Url  = "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/erUI.lua",
-                    Note = "已搁置",
+                    Note = "测试线 · 161KB",
+                    Icon = "user",
                 },
             },
         },
@@ -55,6 +59,7 @@ local CONFIG = {
                     Name = "窗脚本",
                     Url  = "https://raw.githubusercontent.com/a15826033104-afk/chuang/main/%E7%AA%97%E8%84%9A%E6%9C%AC.lua",
                     Note = "Fluent",
+                    Icon = "file-code",
                 },
             },
         },
@@ -99,7 +104,7 @@ local Window = OrionLib:MakeWindow({
 })
 
 local MainTab = Window:MakeTab({ Name = "脚本", Icon = "home" })
-local CacheTab = Window:MakeTab({ Name = "运行记录", Icon = "list" })
+local CacheTab = Window:MakeTab({ Name = "运行记录", Icon = "refresh-cw" })
 
 -- 4) 执行器：去重 + 报错隔离，失败可重试
 local loaded, history, loadedCount = {}, {}, 0
@@ -192,7 +197,7 @@ if CONFIG.Signature and #tostring(CONFIG.Signature) > 0 then
     local value = tostring(CONFIG.Signature)
     CacheTab:AddButton({
         Name = "复制署名：" .. value,
-        Icon = "rbxassetid://3944703587",
+        Icon = "key",
         Callback = function()
             if type(setclipboard) ~= "function" then
                 notify("复制失败", "执行器不支持剪贴板", 3)
