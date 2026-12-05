@@ -1,3 +1,6 @@
+-- ==============================================================
+-- 魔改版 Orion UI 引擎 (BKU特供)
+-- 修复：空气墙拖拽、头像乱码、标签图标丢失
 -- 新增：内置紫罗兰主题、动态换肤 API
 -- ==============================================================
 local CoreGui = game:GetService("CoreGui")
@@ -44,58 +47,40 @@ local OrionLib = (function()
         end
     end
 
-    -- ===================== 图标：全部走内置表（官方 lucide 映射，逐个核对过） =====================
-    -- 旧表里的 id 是错位的（home 指向扳手、eye 指向房子、settings 指向蜘蛛网…），
-    -- 而且原来拉的 icons.json 地址已经 404，所以图标一直是错的。这里换成 frappedevs/lucideblox 的官方映射。
-    local Icons = {
-        home           = "rbxassetid://7733960981",
-        eye            = "rbxassetid://7733774602",
-        ["eye-off"]    = "rbxassetid://7733774495",
-        activity       = "rbxassetid://7733655755",
-        shield         = "rbxassetid://7734056608",
-        ["refresh-cw"] = "rbxassetid://7734051052",
-        ["file-code"]  = "rbxassetid://7733779730",
-        settings       = "rbxassetid://7734053495",
-        user           = "rbxassetid://7743875962",
-        users          = "rbxassetid://7743876054",
-        star           = "rbxassetid://7734068321",
-        info           = "rbxassetid://7733964719",
-        lock           = "rbxassetid://7733992528",
-        heart          = "rbxassetid://7733956134",
-        map            = "rbxassetid://7733992829",
-        ["trash-2"]    = "rbxassetid://7743873772",
-        trash          = "rbxassetid://7743873772",
-        key            = "rbxassetid://7733965118",
-        skull          = "rbxassetid://7734058599",
-        ["chevron-down"] = "rbxassetid://7733717447",
-        crosshair      = "rbxassetid://7733765307",
-        target         = "rbxassetid://7743872758",
-        axe            = "rbxassetid://7733674079",
-        sliders        = "rbxassetid://7734058803",
-        move           = "rbxassetid://7743870731",
-        package        = "rbxassetid://7734021469",
-        download       = "rbxassetid://7733770755",
-        copy           = "rbxassetid://7733764083",
-        clipboard      = "rbxassetid://7733734762",
-        scan           = "rbxassetid://8997386861",
-        wrench         = "rbxassetid://7743878358",
-        flashlight     = "rbxassetid://7733798851",
-        -- 别名：lucide 最新表里已没有 sword / zap，给它们找个近义图标，免得对应页面空着
-        sword          = "rbxassetid://7733765307",
-        zap            = "rbxassetid://7733798851",
+    -- ===================== 图标加载与强力兜底 =====================
+    local Icons = {}
+    local Success, Response = pcall(function() Icons = HttpService:JSONDecode(game:HttpGetAsync("https://raw.githubusercontent.com/evoincorp/lucideblox/master/src/modules/util/icons.json")).icons end)
+    
+    local FallbackIcons = {
+        home           = "rbxassetid://7733955511",
+        eye            = "rbxassetid://7733960981",
+        sword          = "rbxassetid://7734068321",
+        activity       = "rbxassetid://7733770149",
+        shield         = "rbxassetid://7734068361",
+        ["refresh-cw"] = "rbxassetid://7734090142",
+        ["file-code"]  = "rbxassetid://7733977987",
+        settings       = "rbxassetid://7734053426",
+        user           = "rbxassetid://7734053494",
+        users          = "rbxassetid://7734053515",
+        star           = "rbxassetid://7734068322",
+        info           = "rbxassetid://7734049806",
+        lock           = "rbxassetid://7734049839",
+        heart          = "rbxassetid://7734030156",
+        zap            = "rbxassetid://7734090142",
+        map            = "rbxassetid://7734049781",
+        trash          = "rbxassetid://7734078494",
+        key            = "rbxassetid://7734049757",
+        skull          = "rbxassetid://7734068338"
     }
 
     local function GetIcon(IconName)
-        if type(IconName) ~= "string" then
-            return Icons.settings
+        if type(IconName) ~= "string" then return "" end
+        if Icons[IconName] ~= nil then return Icons[IconName] end
+        if FallbackIcons[IconName] ~= nil then return FallbackIcons[IconName] end
+        if IconName:find("rbxassetid://") or IconName:find("rbxthumb://") or IconName:find("http") then 
+            return IconName 
         end
-        if Icons[IconName] ~= nil then
-            return Icons[IconName]
-        end
-        if IconName:find("rbxassetid://") or IconName:find("rbxthumb://") or IconName:find("http") then
-            return IconName
-        end
-        return Icons.settings
+        return "rbxassetid://7734053426"
     end
 
     local Orion = Instance.new("ScreenGui") 
@@ -346,7 +331,37 @@ local OrionLib = (function()
             AddConnection(TabFrame.MouseButton1Click, function() for _, Tab in next, TabHolder:GetChildren() do if Tab:IsA("TextButton") then Tab.Title.Font = Enum.Font.GothamSemibold TweenService:Create(Tab.Ico, TweenInfo.new(0.25, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { ImageTransparency = 0.4 }):Play() TweenService:Create(Tab.Title, TweenInfo.new(0.25, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { TextTransparency = 0.4 }):Play() end end for _, ItemContainer in next, MainWindow:GetChildren() do if ItemContainer.Name == "ItemContainer" then ItemContainer.Visible = false end end TweenService:Create(TabFrame.Ico, TweenInfo.new(0.25, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { ImageTransparency = 0 }):Play() TweenService:Create(TabFrame.Title, TweenInfo.new(0.25, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { TextTransparency = 0 }):Play() TabFrame.Title.Font = Enum.Font.GothamBlack Container.Visible = true end)
             local function GetElements(ItemParent)
                 local ElementFunction = {}
-                function ElementFunction:AddLabel(Text) local LabelFrame = AddThemeObject(SetChildren(SetProps(MakeElement("RoundFrame", Color3.fromRGB(255, 255, 255), 0, 5), { Size = UDim2.new(1, 0, 0, 30), BackgroundTransparency = 0.7, Parent = ItemParent }), { AddThemeObject(SetProps(MakeElement("Label", Text, 15), { Size = UDim2.new(1, -12, 1, 0), Position = UDim2.new(0, 12, 0, 0), Font = Enum.Font.GothamBold, Name = "Content" }), "Text"), AddThemeObject(MakeElement("Stroke"), "Stroke") }), "Second") local LabelFunction = {} function LabelFunction:Set(ToChange) LabelFrame.Content.Text = ToChange end return LabelFunction end
+                function ElementFunction:AddLabel(Text)
+    local LabelFrame = AddThemeObject(SetChildren(SetProps(MakeElement("RoundFrame", Color3.fromRGB(255, 255, 255), 0, 5), {
+        Size = UDim2.new(1, 0, 0, 0),
+        AutomaticSize = Enum.AutomaticSize.Y,
+        BackgroundTransparency = 0.7,
+        Parent = ItemParent,
+    }), {
+        AddThemeObject(SetProps(MakeElement("Label", Text, 15), {
+            Size = UDim2.new(1, 0, 0, 0),
+            AutomaticSize = Enum.AutomaticSize.Y,
+            Position = UDim2.new(0, 0, 0, 0),
+            Font = Enum.Font.GothamBold,
+            Name = "Content",
+            TextWrapped = true,
+            TextXAlignment = Enum.TextXAlignment.Left,
+            TextYAlignment = Enum.TextYAlignment.Top,
+        }), "Text"),
+        AddThemeObject(MakeElement("Stroke"), "Stroke"),
+    }), "Second")
+    local pad = Instance.new("UIPadding")
+    pad.PaddingLeft = UDim.new(0, 12)
+    pad.PaddingRight = UDim.new(0, 12)
+    pad.PaddingTop = UDim.new(0, 7)
+    pad.PaddingBottom = UDim.new(0, 7)
+    pad.Parent = LabelFrame
+    local LabelFunction = {}
+    function LabelFunction:Set(ToChange)
+        LabelFrame.Content.Text = ToChange
+    end
+    return LabelFunction
+end
                 function ElementFunction:AddButton(ButtonConfig) ButtonConfig = ButtonConfig or {} ButtonConfig.Name = ButtonConfig.Name or "Button" ButtonConfig.Callback = ButtonConfig.Callback or function() end ButtonConfig.Icon = ButtonConfig.Icon or "rbxassetid://3944703587" local Button = {} local Click = SetProps(MakeElement("Button"), { Size = UDim2.new(1, 0, 1, 0) }) local ButtonFrame = AddThemeObject(SetChildren(SetProps(MakeElement("RoundFrame", Color3.fromRGB(255, 255, 255), 0, 5), { Size = UDim2.new(1, 0, 0, 33), Parent = ItemParent }), { AddThemeObject(SetProps(MakeElement("Label", ButtonConfig.Name, 15), { Size = UDim2.new(1, -12, 1, 0), Position = UDim2.new(0, 12, 0, 0), Font = Enum.Font.GothamBold, Name = "Content" }), "Text"), AddThemeObject(SetProps(MakeElement("Image", ButtonConfig.Icon), { Size = UDim2.new(0, 20, 0, 20), Position = UDim2.new(1, -30, 0, 7) }), "TextDark"), AddThemeObject(MakeElement("Stroke"), "Stroke"), Click }), "Second") AddConnection(Click.MouseButton1Up, function() TweenService:Create(ButtonFrame, TweenInfo.new(0.25, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { BackgroundColor3 = Color3.fromRGB(OrionLib.Themes[OrionLib.SelectedTheme].Second.R * 255 + 3, OrionLib.Themes[OrionLib.SelectedTheme].Second.G * 255 + 3, OrionLib.Themes[OrionLib.SelectedTheme].Second.B * 255 + 3) }):Play() spawn(function() ButtonConfig.Callback() end) end) function Button:Set(ButtonText) ButtonFrame.Content.Text = ButtonText end return Button end
                 function ElementFunction:AddToggle(ToggleConfig) ToggleConfig = ToggleConfig or {} ToggleConfig.Name = ToggleConfig.Name or "Toggle" ToggleConfig.Default = ToggleConfig.Default or false ToggleConfig.Callback = ToggleConfig.Callback or function() end ToggleConfig.Color = ToggleConfig.Color or Color3.fromRGB(9, 99, 195) ToggleConfig.Flag = ToggleConfig.Flag or nil ToggleConfig.Save = ToggleConfig.Save or false local Toggle = { Value = ToggleConfig.Default, Save = ToggleConfig.Save } local Click = SetProps(MakeElement("Button"), { Size = UDim2.new(1, 0, 1, 0) }) local ToggleBox = SetChildren(SetProps(MakeElement("RoundFrame", ToggleConfig.Color, 0, 4), { Size = UDim2.new(0, 24, 0, 24), Position = UDim2.new(1, -24, 0.5, 0), AnchorPoint = Vector2.new(0.5, 0.5) }), { SetProps(MakeElement("Stroke"), { Color = ToggleConfig.Color, Name = "Stroke", Transparency = 0.5 }), SetProps(MakeElement("Image", "rbxassetid://3944680095"), { Size = UDim2.new(0, 20, 0, 20), AnchorPoint = Vector2.new(0.5, 0.5), Position = UDim2.new(0.5, 0, 0.5, 0), ImageColor3 = Color3.fromRGB(255, 255, 255), Name = "Ico" }) }) local ToggleFrame = AddThemeObject(SetChildren(SetProps(MakeElement("RoundFrame", Color3.fromRGB(255, 255, 255), 0, 5), { Size = UDim2.new(1, 0, 0, 38), Parent = ItemParent }), { AddThemeObject(SetProps(MakeElement("Label", ToggleConfig.Name, 15), { Size = UDim2.new(1, -12, 1, 0), Position = UDim2.new(0, 12, 0, 0), Font = Enum.Font.GothamBold, Name = "Content" }), "Text"), AddThemeObject(MakeElement("Stroke"), "Stroke"), ToggleBox, Click }), "Second") function Toggle:Set(Value) Toggle.Value = Value TweenService:Create(ToggleBox, TweenInfo.new(0.3, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { BackgroundColor3 = Toggle.Value and ToggleConfig.Color or OrionLib.Themes[OrionLib.SelectedTheme].Divider }):Play() TweenService:Create(ToggleBox.Stroke, TweenInfo.new(0.3, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { Color = Toggle.Value and ToggleConfig.Color or OrionLib.Themes[OrionLib.SelectedTheme].Stroke }):Play() TweenService:Create(ToggleBox.Ico, TweenInfo.new(0.3, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { ImageTransparency = Toggle.Value and 0 or 1, Size = Toggle.Value and UDim2.new(0, 20, 0, 20) or UDim2.new(0, 8, 0, 8) }):Play() ToggleConfig.Callback(Toggle.Value) end Toggle:Set(Toggle.Value) AddConnection(Click.MouseButton1Up, function() TweenService:Create(ToggleFrame, TweenInfo.new(0.25, Enum.EasingStyle.Quint, Enum.EasingDirection.Out), { BackgroundColor3 = Color3.fromRGB(OrionLib.Themes[OrionLib.SelectedTheme].Second.R * 255 + 3, OrionLib.Themes[OrionLib.SelectedTheme].Second.G * 255 + 3, OrionLib.Themes[OrionLib.SelectedTheme].Second.B * 255 + 3) }):Play() SaveCfg(game.GameId) Toggle:Set(not Toggle.Value) end) if ToggleConfig.Flag then OrionLib.Flags[ToggleConfig.Flag] = Toggle end return Toggle end
                 function ElementFunction:AddSlider(SliderConfig) SliderConfig = SliderConfig or {} SliderConfig.Name = SliderConfig.Name or "Slider" SliderConfig.Min = SliderConfig.Min or 0 SliderConfig.Max = SliderConfig.Max or 100 SliderConfig.Increment = SliderConfig.Increment or 1 SliderConfig.Default = SliderConfig.Default or 50 SliderConfig.Callback = SliderConfig.Callback or function() end SliderConfig.ValueName = SliderConfig.ValueName or "" SliderConfig.Color = SliderConfig.Color or Color3.fromRGB(9, 149, 98) SliderConfig.Flag = SliderConfig.Flag or nil SliderConfig.Save = SliderConfig.Save or false local Slider = { Value = SliderConfig.Default, Save = SliderConfig.Save } local Dragging = false local SliderDrag = SetChildren(SetProps(MakeElement("RoundFrame", SliderConfig.Color, 0, 5), { Size = UDim2.new(0, 0, 1, 0), BackgroundTransparency = 0.3, ClipsDescendants = true }), { AddThemeObject(SetProps(MakeElement("Label", "value", 13), { Size = UDim2.new(1, -12, 0, 14), Position = UDim2.new(0, 12, 0, 6), Font = Enum.Font.GothamBold, Name = "Value", TextTransparency = 0 }), "Text") }) local SliderBar = SetChildren(SetProps(MakeElement("RoundFrame", SliderConfig.Color, 0, 5), { Size = UDim2.new(1, -24, 0, 26), Position = UDim2.new(0, 12, 0, 30), BackgroundTransparency = 0.9 }), { SetProps(MakeElement("Stroke"), { Color = SliderConfig.Color }), AddThemeObject(SetProps(MakeElement("Label", "value", 13), { Size = UDim2.new(1, -12, 0, 14), Position = UDim2.new(0, 12, 0, 6), Font = Enum.Font.GothamBold, Name = "Value", TextTransparency = 0.8 }), "Text"), SliderDrag }) local SliderFrame = AddThemeObject(SetChildren(SetProps(MakeElement("RoundFrame", Color3.fromRGB(255, 255, 255), 0, 4), { Size = UDim2.new(1, 0, 0, 65), Parent = ItemParent }), { AddThemeObject(SetProps(MakeElement("Label", SliderConfig.Name, 15), { Size = UDim2.new(1, -12, 0, 14), Position = UDim2.new(0, 12, 0, 10), Font = Enum.Font.GothamBold, Name = "Content" }), "Text"), AddThemeObject(MakeElement("Stroke"), "Stroke"), SliderBar }), "Second") SliderBar.InputBegan:Connect(function(Input) if Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch then Dragging = true local SizeScale = math.clamp((Input.Position.X - SliderBar.AbsolutePosition.X) / SliderBar.AbsoluteSize.X, 0, 1) Slider:Set(SliderConfig.Min + ((SliderConfig.Max - SliderConfig.Min) * SizeScale)) SaveCfg(game.GameId) end end) SliderBar.InputEnded:Connect(function(Input) if Input.UserInputType == Enum.UserInputType.MouseButton1 or Input.UserInputType == Enum.UserInputType.Touch then Dragging = false end end) UserInputService.InputChanged:Connect(function(Input) if Dragging and (Input.UserInputType == Enum.UserInputType.MouseMovement or Input.UserInputType == Enum.UserInputType.Touch) then local SizeScale = math.clamp((Input.Position.X - SliderBar.AbsolutePosition.X) / SliderBar.AbsoluteSize.X, 0, 1) Slider:Set(SliderConfig.Min + ((SliderConfig.Max - SliderConfig.Min) * SizeScale)) SaveCfg(game.GameId) end end) function Slider:Set(Value) self.Value = math.clamp(Round(Value, SliderConfig.Increment), SliderConfig.Min, SliderConfig.Max) TweenService:Create(SliderDrag, TweenInfo.new(0.15, Enum.EasingStyle.Quad, Enum.EasingDirection.Out), { Size = UDim2.fromScale((self.Value - SliderConfig.Min) / (SliderConfig.Max - SliderConfig.Min), 1) }):Play() SliderBar.Value.Text = tostring(self.Value) .. " " .. SliderConfig.ValueName SliderDrag.Value.Text = tostring(self.Value) .. " " .. SliderConfig.ValueName SliderConfig.Callback(self.Value) end Slider:Set(Slider.Value) if SliderConfig.Flag then OrionLib.Flags[SliderConfig.Flag] = Slider end return Slider end
