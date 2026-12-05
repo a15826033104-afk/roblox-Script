@@ -171,9 +171,10 @@ local SOURCES = {
 	{ name = "官方 raw",   url = "https://raw.githubusercontent.com/Footagesus/WindUI/main/dist/main.lua" },
 }
 
-local CACHE_DIR = "FatalApesWUI"
-local CACHE_FILE = CACHE_DIR .. "/windui_cache_wind_v1.lua"
+-- 缓存放执行器根目录，不建子文件夹（部分执行器 writefile 不能带目录）
+local CACHE_FILE = "windui_cache_wind_v1.lua"
 local CACHE_MIN_BYTES = 150000
+local CACHE_MIN_ACCEPT = 5000   -- 体积偏小也先试 loadstring，成了就用
 
 local hasFS = type(writefile) == "function" and type(readfile) == "function" and type(isfile) == "function"
 
@@ -181,29 +182,35 @@ local function looksLikeWindUI(v)
 	return type(v) == "table" and (type(v.CreateWindow) == "function" or type(v.Window) == "table")
 end
 
+-- 返回 body, 说明文字
 local function readCache()
-	if not hasFS then return nil end
+	if not hasFS then return nil, "执行器不支持文件读写" end
 	local ok, body = pcall(function()
 		if isfile(CACHE_FILE) then
 			return readfile(CACHE_FILE)
 		end
 		return nil
 	end)
-	if ok and type(body) == "string" and #body >= CACHE_MIN_BYTES then
-		return body
-	end
-	return nil
+	if not ok then return nil, "读缓存报错：" .. tostring(body) end
+	if type(body) ~= "string" then return nil, "无缓存文件" end
+	if #body < CACHE_MIN_ACCEPT then return nil, string.format("缓存过小 %dB", #body) end
+	return body, string.format("缓存 %d KB", math.floor(#body / 1024))
 end
 
+-- 返回 ok, 说明
 local function writeCache(body)
-	if not hasFS or type(body) ~= "string" or #body < CACHE_MIN_BYTES then return false end
+	if type(body) ~= "string" or #body < CACHE_MIN_BYTES then return false, "内容过小不写" end
+	if not hasFS then return false, "执行器不支持写文件" end
+	local ok, err = pcall(writefile, CACHE_FILE, body)
+	if not ok then return false, "写入报错：" .. tostring(err) end
+	local size = 0
 	pcall(function()
-		if type(makefolder) == "function" then
-			pcall(makefolder, CACHE_DIR)
-		end
-		writefile(CACHE_FILE, body)
+		if isfile(CACHE_FILE) then size = #readfile(CACHE_FILE) end
 	end)
-	return true
+	if size < CACHE_MIN_BYTES then
+		return false, string.format("写入后校验失败 %dB", size)
+	end
+	return true, string.format("已写入 %d KB", math.floor(size / 1024))
 end
 
 -- 单次取文本：先 game:HttpGet（两种签名都试），再退到 request/syn.request
@@ -263,9 +270,9 @@ function LoadWindUI(timeout, onStatus)
 	local t0 = os.clock()
 
 	-- 1) 本地缓存：命中即秒启动
-	local cached = readCache()
+	local cached, cacheInfo = readCache()
 	if cached then
-		say("读取本地缓存…", 0.2)
+		say("读取本地缓存（" .. tostring(cacheInfo) .. "）…", 0.2)
 		local okLib, lib = pcall(function()
 			return loadstring(cached)()
 		end)
@@ -275,7 +282,9 @@ function LoadWindUI(timeout, onStatus)
 			say(string.format("缓存命中（%d KB / %d ms）", math.floor(#cached / 1024), ms), 1)
 			return lib, { winner = "本地缓存", bytes = #cached, ms = ms, cached = true }
 		end
-		say("缓存损坏，改走网络", 0.25)
+		say("缓存内容损坏，改走网络", 0.25)
+	else
+		say("缓存不可用：" .. tostring(cacheInfo), 0.22)
 	end
 
 	-- 2) 六源并发竞速
@@ -319,8 +328,9 @@ function LoadWindUI(timeout, onStatus)
 	end
 
 	-- 3) 强制写回缓存（下次秒启动）
-	say("写入本地缓存…", 0.95)
-	local saved = writeCache(state.body)
+	local saved, saveInfo = writeCache(state.body)
+	say("缓存：" .. tostring(saveInfo), 0.95)
+	warn("[WindUI] 缓存写入结果：" .. tostring(saveInfo))
 	_G.__WindUI = state.lib
 	return state.lib, {
 		winner = state.winner,
@@ -328,6 +338,7 @@ function LoadWindUI(timeout, onStatus)
 		ms = math.floor((os.clock() - t0) * 1000),
 		cached = false,
 		saved = saved,
+		cacheInfo = saveInfo,
 	}
 end
 
