@@ -82,15 +82,13 @@ local Window = OrionLib:MakeWindow({
     IntroText    = CONFIG.IntroText,
     IntroIcon    = CONFIG.WindowIcon,
     Icon         = CONFIG.WindowIcon,
+    -- 标题下方的小字副标题（库原生支持，跟主脚本一样显示 by ER_47）
+    SubTitle     = (CONFIG.Signature and #tostring(CONFIG.Signature) > 0)
+        and ("by " .. tostring(CONFIG.Signature)) or nil,
 })
 
 local MainTab = Window:MakeTab({ Name = "脚本", Icon = "home" })
 local CacheTab = Window:MakeTab({ Name = "运行记录", Icon = "list" })
-
--- 3) 署名：标题下方第一行（置于所有 Section 之前）
-if CONFIG.Signature and #tostring(CONFIG.Signature) > 0 then
-    MainTab:AddLabel("署名：" .. tostring(CONFIG.Signature))
-end
 
 -- 4) 执行器：去重 + 报错隔离，失败可重试
 local loaded, history, loadedCount = {}, {}, 0
@@ -133,7 +131,7 @@ local function ExecuteScript(url)
     return ok, err
 end
 
--- 5) 公告（紧接署名行下方）
+-- 5) 公告
 if CONFIG.Announce and CONFIG.Announce.Lines then
     MainTab:AddSection({ Name = CONFIG.Announce.Title or "公告" })
     for _, line in ipairs(CONFIG.Announce.Lines) do
