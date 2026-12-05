@@ -1,3 +1,7 @@
+-- ===================== 启动卡（WindUI 分支专用） =====================
+-- 右下角小卡片：显示加载阶段 / 缓存命中 / 来源 / 耗时，成功后自动淡出
+-- 不依赖任何 UI 库，纯 Instance 构建；CoreGui 被禁时自动退到 PlayerGui
+
 local function CreateStartCard()
 	local Players = game:GetService("Players")
 	local TweenService = game:GetService("TweenService")
@@ -350,12 +354,16 @@ end
 
 local function BuildOrionShim(WindUI)
 	-- Orion 图标名 → WindUI(lucide) 图标名；不在表里的直接不给图标，避免库报错
+	-- lucide 图标包里的真实键名（home 在 lucide 里叫 house，带 -linear 的是另一套，不能混用）
 	local ICON_MAP = {
-		home = "home", eye = "eye", sword = "swords", activity = "activity",
-		shield = "shield", ["file-code"] = "file-code", users = "users",
-		settings = "settings", skull = "skull", star = "star", map = "map",
-		zap = "zap", user = "user", info = "info", lock = "lock",
-		heart = "heart", key = "key", trash = "trash", ["refresh-cw"] = "refresh-cw",
+		home = "house", eye = "eye", sword = "sword", swords = "swords",
+		activity = "activity", shield = "shield", ["file-code"] = "file-code",
+		users = "users", settings = "settings", skull = "skull",
+		star = "star", map = "map", zap = "zap", user = "user",
+		info = "info", lock = "lock", heart = "heart", key = "key",
+		trash = "trash-2", ["refresh-cw"] = "refresh-cw", palette = "palette",
+		target = "target", dot = "circle", wind = "wind", chevron = "chevron-right",
+		check = "check", bolt = "zap",
 	}
 	local function mapIcon(name)
 		if type(name) ~= "string" then return nil end
@@ -366,6 +374,39 @@ local function BuildOrionShim(WindUI)
 	local shim = {}
 	local RealWindow = nil
 	local queuedNotifications = {}
+
+	-- 危险操作二次确认：cfg.Confirm 为 true 或 {Title=,Content=,Yes=,No=}
+	local function runGuarded(cfg)
+		cfg = cfg or {}
+		local cb = cfg.Callback
+		local conf = cfg.Confirm
+		if not conf then
+			if cb then pcall(cb) end
+			return
+		end
+		local title, content, yes, no = "确认操作", "确定要执行这个操作吗？", "确定", "取消"
+		if type(conf) == "string" then
+			content = conf
+		elseif type(conf) == "table" then
+			title = tostring(conf.Title or title)
+			content = tostring(conf.Content or content)
+			yes = tostring(conf.Yes or yes)
+			no = tostring(conf.No or no)
+		end
+		local ok = pcall(function()
+			RealWindow:Dialog({
+				Title = title,
+				Content = content,
+				Buttons = {
+					{ Title = yes, Callback = function() if cb then pcall(cb) end end },
+					{ Title = no },
+				},
+			})
+		end)
+		if not ok then
+			if cb then pcall(cb) end
+		end
+	end
 
 	--＝＝＝＝＝ 通知 ＝＝＝＝＝
 	local function pushNotify(title, content, duration)
@@ -445,9 +486,7 @@ local function BuildOrionShim(WindUI)
 			host:Button({
 				Title = tostring(cfg.Name or "按钮"),
 				Callback = function()
-					if cfg.Callback then
-						pcall(cfg.Callback)
-					end
+					runGuarded(cfg)
 				end,
 			})
 			return { Set = function() end }
@@ -548,7 +587,7 @@ local function BuildOrionShim(WindUI)
 			tab:Button({
 				Title = tostring(cfg.Name or "按钮"),
 				Callback = function()
-					if cfg.Callback then pcall(cfg.Callback) end
+					runGuarded(cfg)
 				end,
 			})
 			return { Set = function() end }
@@ -564,7 +603,7 @@ local function BuildOrionShim(WindUI)
 		local winW = math.clamp(math.floor(vp.X * 0.66), 360, 680)
 		local winH = math.clamp(math.floor(vp.Y * 0.82), 260, 500)
 		RealWindow = WindUI:CreateWindow({
-			Title = tostring(cfg.Name or "FATAL APES"),
+			Title = tostring(cfg.Name or "ER SCRIPT"),
 			Folder = tostring(cfg.ConfigFolder or "FatalApes"),
 			Icon = "bird",
 			Author = "by ER_47",
@@ -572,6 +611,8 @@ local function BuildOrionShim(WindUI)
 			AutoScale = true,
 			HideSearchBar = false,
 			User = { Enabled = true },
+			Acrylic = true,
+			Transparent = true,
 		})
 		for _, item in ipairs(queuedNotifications) do
 			pushNotify(item[1], item[2], item[3])
@@ -591,11 +632,17 @@ local function BuildOrionShim(WindUI)
 			RealWindow:Button({
 				Title = tostring(bc.Name or "按钮"),
 				Callback = function()
-					if bc.Callback then pcall(bc.Callback) end
+					runGuarded(bc)
 				end,
 			})
 			return { Set = function() end }
 		end
+		_G.__WuiBridge = {
+			Window = RealWindow,
+			MakeTab = function(tc) return W:MakeTab(tc) end,
+			SetTheme = function(name) return pcall(function() WindUI:SetTheme(name) end) end,
+			ToggleAcrylic = function(on) return pcall(function() WindUI:ToggleAcrylic(not not on) end) end,
+		}
 		return W
 	end
 
@@ -605,7 +652,6 @@ local function BuildOrionShim(WindUI)
 
 	return shim
 end
-
 
 -- ===================== UI 引擎：启动卡 + 缓存优先 + 多源竞速 =====================
 local StartCard = CreateStartCard()
@@ -686,7 +732,21 @@ local State = {
     WalkSpeed = initialSpeed, JumpPower = initialJump, Noclip = false, Fly = false, FlySpeed = 60, FlyMode = "Smooth", InfiniteJump = false, ThirdPerson = false, Invisible = false, AutoPickup = false, AutoFollow = false, SafeEggLoop = false, SafeEggInterval = 2.0, ThreatDistance = 50, NightVis = false, LockBloodman = false, LockBloodmanMode = "锁定视角", LockBloodmanDistance = 9999, EggKeywords = {"egg", "event", "halloween", "portal", "gate", "altar", "unlock", "badge", "mode"}, TracerOrigin = "屏幕底部", TracerColor = Color3.fromRGB(0, 255, 100), SpeedEn = false, PlayerESP = false, ShowNames = false, ShowTracers = false, PlayerHighlight = false, MonkeyESP = false, EarGameESP = false, ScrapESP = false, CardESP = false, RecyclerESP = false, AutoGold = false, AntiSlippery = false, HideBodies = false, InfStamina = false, InstantInteract = false, FreezeSelf = false, SpinSelf = false, SpinSpeed = 1, SpinDir = 1, TargetPlayerESPObj = nil,
     Fullbright = false, MonsterNotify = false, NotifyDistance = 80, ShowMonsterDistance = false, AutoEscape = false, EscapeDangerDistance = 35, AutoFarmPauseOnThreat = false, ESPRainbow = false, RainbowSpeed = 1, ESPDistance = false, ControlMonster = false, FixBlackScreen = false,
 }
-LocalPlayer.CharacterAdded:Connect(function(newChar) task.wait(1) local hum = newChar:FindFirstChildOfClass("Humanoid") if hum and State.SpeedEn then hum.WalkSpeed = State.WalkSpeed end end)
+-- ===== 速度修改（BKU 版：每帧压制，抗游戏端重置 / 抗重生）=====
+local SpeedCtrl = { value = initialSpeed, original = initialSpeed, enabled = false, conn = nil, respawn = nil }
+local function spdHumanoid() local c = LocalPlayer.Character if not c then return nil end return c:FindFirstChildOfClass("Humanoid") end
+local function spdClamp(v) v = tonumber(v) or initialSpeed if v < 0 then v = 0 elseif v > 500 then v = 500 end return v end
+local function spdApply() local h = spdHumanoid() if not h then return end h.WalkSpeed = SpeedCtrl.enabled and SpeedCtrl.value or SpeedCtrl.original end
+local function spdSetValue(v) SpeedCtrl.value = spdClamp(v) State.WalkSpeed = SpeedCtrl.value if SpeedCtrl.enabled then spdApply() end end
+local function spdSetEnabled(on)
+    SpeedCtrl.enabled = on and true or false
+    State.SpeedEn = SpeedCtrl.enabled
+    spdApply()
+    if not SpeedCtrl.enabled then return end
+    if not SpeedCtrl.conn then SpeedCtrl.conn = RunService.RenderStepped:Connect(function() if not SpeedCtrl.enabled then return end local h = spdHumanoid() if h and h.WalkSpeed ~= SpeedCtrl.value then h.WalkSpeed = SpeedCtrl.value end end) end
+    if not SpeedCtrl.respawn then SpeedCtrl.respawn = LocalPlayer.CharacterAdded:Connect(function() task.wait(0.1) if SpeedCtrl.enabled then spdApply() end end) end
+end
+local function spdRestore() SpeedCtrl.enabled = false State.SpeedEn = false if SpeedCtrl.conn then SpeedCtrl.conn:Disconnect() SpeedCtrl.conn = nil end if SpeedCtrl.respawn then SpeedCtrl.respawn:Disconnect() SpeedCtrl.respawn = nil end spdApply() end
 RunService.RenderStepped:Connect(function()
     if State.ThirdPerson then LocalPlayer.CameraMode = Enum.CameraMode.Classic LocalPlayer.CameraMinZoomDistance = 0.5 LocalPlayer.CameraMaxZoomDistance = 128 end
     if State.NightVis then Lighting.Brightness, Lighting.Ambient, Lighting.ClockTime = 2, Color3.new(1, 1, 1), 12 end
@@ -702,7 +762,7 @@ end)
 local antiSlipperyConnection = nil
 local function antiSlippery()
     local char = LocalPlayer.Character if not char then return end local humanoid, rootPart = char:FindFirstChildOfClass("Humanoid"), char:FindFirstChild("HumanoidRootPart") if not humanoid or not rootPart or humanoid.Health <= 0 then return end
-    local currentVel, moveDir, walkSpeed = rootPart.AssemblyLinearVelocity, humanoid.MoveDirection, humanoid.WalkSpeed if walkSpeed <= 0 or walkSpeed > 200 then return end
+    local currentVel, moveDir, walkSpeed = rootPart.AssemblyLinearVelocity, humanoid.MoveDirection, humanoid.WalkSpeed if walkSpeed <= 0 or walkSpeed > 500 then return end
     if moveDir.Magnitude < 0.05 then if math.abs(currentVel.X) > 0.01 or math.abs(currentVel.Z) > 0.01 then rootPart.AssemblyLinearVelocity = Vector3.new(0, currentVel.Y, 0) end else local targetHorizontal = moveDir.Unit * walkSpeed rootPart.AssemblyLinearVelocity = Vector3.new(targetHorizontal.X, currentVel.Y, targetHorizontal.Z) end
 end
 local function toggleAntiSlippery(bool) State.AntiSlippery = bool if bool then if not antiSlipperyConnection then antiSlipperyConnection = RunService.Heartbeat:Connect(antiSlippery) end else if antiSlipperyConnection then antiSlipperyConnection:Disconnect() antiSlipperyConnection = nil end end end
@@ -2523,7 +2583,7 @@ _G.ERMonsterAlert = {
 
 -- ===================== UI 构建 =====================
 local Window = OrionLib:MakeWindow({ 
-    Name = "FATAL APES", 
+    Name = "ER SCRIPT", 
     SubTitle = "by ER_47", 
     HidePremium = false, 
     SaveConfig = true, 
@@ -2532,13 +2592,39 @@ local Window = OrionLib:MakeWindow({
 
 local HomeTab = Window:MakeTab({ Name = "主页", Icon = "home" })
 local H_Left, H_Right = HomeTab:AddSection({ Name = "快捷功能" }), HomeTab:AddSection({ Name = "系统状态与信息" })
-H_Left:AddLabel("当前版本：v1.8.0（ER 全透视 / 防摔倒 / 无敌外链 / 怪物逼近提醒）")
+H_Left:AddLabel("当前版本：v1.8.5 / wui v0.3.11（ER 全透视 / 防摔倒 / 无敌外链 / 怪物逼近提醒）")
 H_Left:AddLabel("🌟 此脚本由 AI 配合制作，不要倒卖，已停止开源")
 H_Left:AddButton({ Name = "一键复制作者 UID", Callback = function() local ok = pcall(function() setclipboard("3493115679738813") end) if ok then OrionLib:MakeNotification({ Name = "复制成功", Content = "作者 UID 已复制！", Time = 4 }) else OrionLib:MakeNotification({ Name = "复制失败", Content = "执行器不支持剪贴板。", Time = 4 }) end end })
-H_Left:AddButton({ Name = "一键重进当前服务器", Callback = function() OrionLib:MakeNotification({ Name = "服务器", Content = "正在尝试重新连接...", Time = 3 }) task.wait(1) game:GetService("TeleportService"):Teleport(game.PlaceId, LocalPlayer) end })
+H_Left:AddButton({ Name = "一键重进当前服务器", Confirm = "会重连当前服务器，确定重进？", Callback = function() OrionLib:MakeNotification({ Name = "服务器", Content = "正在尝试重新连接...", Time = 3 }) task.wait(1) game:GetService("TeleportService"):Teleport(game.PlaceId, LocalPlayer) end })
 local SysText = H_Right:AddLabel("实时系统状态: 正在获取性能数据...")
-local _fpsCount = 0 RunService.RenderStepped:Connect(function() _fpsCount = _fpsCount + 1 end)
-task.spawn(function() while task.wait(1) do local fps = _fpsCount _fpsCount = 0 local ping = "获取中..." pcall(function() local stats = game:GetService("Stats") ping = math.floor(stats.Network.ServerStatsItem["Data Ping"]:GetValue()) .. " ms" end) if SysText and SysText.Text then pcall(function() SysText.Text = string.format("当前 FPS: %d | 延迟: %s\n服务器: %s", fps, ping, game.JobId) end) end end end)
+local function __setSys(text)
+	pcall(function()
+		if type(SysText) == "table" and type(SysText.Set) == "function" then
+			SysText:Set(text)
+		elseif type(SysText) == "table" and SysText.Text ~= nil then
+			SysText.Text = text
+		end
+	end)
+end
+local _fpsCount = 0
+RunService.RenderStepped:Connect(function() _fpsCount = _fpsCount + 1 end)
+task.spawn(function()
+	while task.wait(1) do
+		local fps = _fpsCount
+		_fpsCount = 0
+		local ping = "--"
+		pcall(function()
+			local stats = game:GetService("Stats")
+			ping = math.floor(stats.Network.ServerStatsItem["Data Ping"]:GetValue()) .. " ms"
+		end)
+		if ping == "--" then
+			pcall(function() ping = math.floor(LocalPlayer:GetNetworkPing() * 1000) .. " ms" end)
+		end
+		local job = tostring(game.JobId or "?")
+		if #job > 10 then job = job:sub(1, 10) end
+		__setSys(string.format("当前 FPS: %d | 延迟: %s\n服务器: %s", fps, ping, job))
+	end
+end)
 H_Right:AddSlider({ Name = "UI 界面缩放", Min = 0.5, Max = 1.5, Default = 1.0, Increment = 0.1, Color = Color3.fromRGB(0, 150, 255), Callback = function(v) local gui = game:GetService("CoreGui"):FindFirstChild("Orion") if not gui then return end local root = gui:FindFirstAncestorOfClass("ScreenGui") or gui local scale = root:FindFirstChild("GlobalUIScale") if not scale then scale = Instance.new("UIScale") scale.Name = "GlobalUIScale" scale.Parent = root end scale.Scale = v end })
 H_Right:AddLabel("更新日志 (v1.8.0):\n1. 新增「怪物逼近提醒」：方位 + 距离 + 冷却，只在刚进圈提示一次\n2. v1.7.8 防摔倒、v1.7.9 无敌（godmode.lua 外链）\n3. v1.7.5–1.7.7 ER 全透视替换 / 45 帧修复 / 删跳杀\n4. v1.7.0–1.7.4 删刷钱改外链、飞行裂内核、删生存与逃脱页、记忆点传送")
 
@@ -3788,8 +3874,8 @@ F_Right:AddButton({ Name = "立即清一次突脸", Callback = function()
 end })
 
 local Tab2 = Window:MakeTab({ Name = "移动与物理", Icon = "activity" }) local T2_Left, T2_Right = Tab2:AddSection({ Name = "移动与飞行" }), Tab2:AddSection({ Name = "物理与环境" })
-T2_Left:AddSlider({ Name = "行走速度", Min = 16, Max = 200, Default = initialSpeed, Increment = 2, Color = Color3.fromRGB(0, 150, 255), Callback = function(v) State.WalkSpeed = v local char = LocalPlayer.Character if char and char:FindFirstChild("Humanoid") then char.Humanoid.WalkSpeed = v end end })
-T2_Left:AddToggle({ Name = "开启速度修改", Default = false, Callback = function(v) State.SpeedEn = v if not v and LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then LocalPlayer.Character.Humanoid.WalkSpeed = initialSpeed end end })
+T2_Left:AddSlider({ Name = "行走速度", Min = 0, Max = 500, Default = initialSpeed, Increment = 1, Color = Color3.fromRGB(0, 150, 255), Callback = function(v) spdSetValue(v) end })
+T2_Left:AddToggle({ Name = "开启速度修改", Default = false, Callback = function(v) spdSetEnabled(v) end })
 T2_Left:AddSlider({ Name = "跳跃高度", Min = 50, Max = 300, Default = initialJump, Increment = 5, Color = Color3.fromRGB(0, 150, 255), Callback = function(v) local char = LocalPlayer.Character if char and char:FindFirstChild("Humanoid") then char.Humanoid.JumpPower = v end end })
 T2_Left:AddToggle({ Name = "穿墙 (Noclip)", Default = false, Callback = function(v) toggleNoclip(v) end })
 T2_Left:AddToggle({ Name = "无限跳跃", Default = false, Callback = function(v) toggleInfJump(v) end })
@@ -4013,7 +4099,7 @@ NPC_Left:AddButton({ Name = "固定在 NPC 脚下 (Below.lua)", Callback = funct
         end
     end)
 end })
-NPC_Left:AddButton({ Name = "删除安全阻挡 (控制NPC用)", Callback = function()
+NPC_Left:AddButton({ Name = "删除安全阻挡 (控制NPC用)", Confirm = "删掉安全阻挡可能导致角色被卡住，确定？", Callback = function()
     local n = RemoveSafeZones()
     OrionLib:MakeNotification({ Name = "安全阻挡", Content = "已删除 " .. tostring(n) .. " 个（safe / SafeZone / AntiVoid）", Time = 4 })
 end })
@@ -4103,7 +4189,7 @@ local customKickReason = "手动退出游戏"
 Misc_Right:AddTextbox({ Name = "输入踢出理由 (仅 Kick 模式有效)", Default = "手动退出游戏", TextDisappear = false, Callback = function(t) if t == "" then customKickReason = "手动退出游戏" else customKickReason = t end end })
 local kickMode = "Player:Kick (带理由)"
 Misc_Right:AddDropdown({ Name = "选择退出方式", Default = "Player:Kick (带理由)", Options = {"Player:Kick (带理由)", "game:Shutdown (瞬间闪退)", "断网模拟 (回主界面)"}, Callback = function(opt) kickMode = opt end })
-Misc_Right:AddButton({ Name = "⚠ 执行退出/踢出", Callback = function() if kickMode == "Player:Kick (带理由)" then pcall(function() LocalPlayer:Kick(customKickReason) end) elseif kickMode == "game:Shutdown (瞬间闪退)" then pcall(function() game:Shutdown() end) elseif kickMode == "断网模拟 (回主界面)" then pcall(function() game:GetService("NetworkClient"):Disconnect() end) end end })
+Misc_Right:AddButton({ Name = "⚠ 执行退出/踢出", Confirm = "会立刻离开当前服务器，确定执行？", Callback = function() if kickMode == "Player:Kick (带理由)" then pcall(function() LocalPlayer:Kick(customKickReason) end) elseif kickMode == "game:Shutdown (瞬间闪退)" then pcall(function() game:Shutdown() end) elseif kickMode == "断网模拟 (回主界面)" then pcall(function() game:GetService("NetworkClient"):Disconnect() end) end end })
 
 -- ===================== BTM 页签 =====================
 local TabBTM = Window:MakeTab({ Name = "BTM", Icon = "skull" })
@@ -4128,7 +4214,7 @@ BT_Right:AddToggle({ Name = "★ 关闭画面干扰 (Gus盲/Dus光环)", Default
         OrionLib:MakeNotification({ Name = "视觉净化", Content = "已关闭 " .. tostring(n) .. "/" .. tostring(#BTM.Config.Effects) .. " 个干扰脚本", Time = 4 })
     end
 end })
-BT_Right:AddButton({ Name = "一键清图 (仅 Monsters 队)", Callback = function()
+BT_Right:AddButton({ Name = "一键清图 (仅 Monsters 队)", Confirm = "会删掉全图 Monsters 队的物件，确定清空？", Callback = function()
     if BTM.State.Clearing then
         BTM.StopClear()
     else
@@ -4154,3 +4240,108 @@ task.spawn(function()
 end)
 
 OrionLib:Init()
+
+
+-- ===================== 外观（主题 / 毛玻璃 / 对话框演示） =====================
+do
+	local B = _G.__WuiBridge
+	local function reportFail(step, e)
+		warn(string.format("[外观页] %s 失败：%s", step, tostring(e)))
+		pcall(function()
+			OrionLib:MakeNotification({ Name = "外观页", Content = step .. " 失败：" .. tostring(e):sub(1, 80), Time = 5 })
+		end)
+	end
+
+	if not (B and B.Window) then
+		reportFail("获取窗口", "桥为空")
+	else
+		local okTab, tabA = pcall(function()
+			return B.Window:Tab({ Title = "外观", Icon = "palette" })
+		end)
+		if not okTab then
+			reportFail("建页签", tabA)
+		else
+			local steps = {
+				{
+					name = "分区",
+					fn = function() tabA:Section({ Title = "界面" }) end,
+				},
+				{
+					name = "主题下拉",
+					fn = function()
+						local THEME_MAP = { ["深色"] = "Dark", ["浅色"] = "Light", ["玫瑰"] = "Rose", ["紫罗兰"] = "Violet" }
+						tabA:Dropdown({
+							Title = "主题配色",
+							Values = { "深色", "浅色", "玫瑰", "紫罗兰" },
+							Value = "深色",
+							Callback = function(v)
+								local key = THEME_MAP[tostring(v)] or "Dark"
+								local ok = B.SetTheme(key)
+								pcall(function()
+									OrionLib:MakeNotification({
+										Name = "主题",
+										Content = ok and ("已切换：" .. tostring(v)) or ("切换失败：" .. tostring(key)),
+										Time = 2,
+									})
+								end)
+							end,
+						})
+					end,
+				},
+				{
+					name = "毛玻璃开关",
+					fn = function()
+						tabA:Toggle({
+							Title = "毛玻璃（Acrylic）",
+							Value = true,
+							Callback = function(v)
+								local ok = B.ToggleAcrylic(v)
+								pcall(function()
+									OrionLib:MakeNotification({
+										Name = "毛玻璃",
+										Content = ok and (v and "已开启" or "已关闭") or "切换失败（库接口不可用）",
+										Time = 2,
+									})
+								end)
+							end,
+						})
+					end,
+				},
+				{
+					name = "说明",
+					fn = function()
+						tabA:Paragraph({ Title = "窗口效果", Content = "毛玻璃用 WindUI:ToggleAcrylic 实时开关，不用重启窗口" })
+					end,
+				},
+				{
+					name = "确认框测试按钮",
+					fn = function()
+						tabA:Button({
+							Title = "测试确认对话框",
+							Callback = function()
+								pcall(function()
+									B.Window:Dialog({
+										Title = "对话框测试",
+										Content = "这是危险操作的二次确认效果",
+										Buttons = {
+											{ Title = "确定", Callback = function()
+												pcall(function() OrionLib:MakeNotification({ Name = "对话框", Content = "点了确定", Time = 2 }) end)
+											end },
+											{ Title = "取消" },
+										},
+									})
+								end)
+							end,
+						})
+					end,
+				},
+			}
+			for _, st in ipairs(steps) do
+				local ok, err = pcall(st.fn)
+				if not ok then
+					reportFail(st.name, err)
+				end
+			end
+		end
+	end
+end
