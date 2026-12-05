@@ -352,6 +352,12 @@ end
 -- 全部转到 WindUI 的对应控件，业务代码一行不动。
 -- 返回一张和 OrionLib 同形的表，直接当 OrionLib 用。
 
+-- ===================== OrionLib → WindUI 兼容层 =====================
+-- 只做转译，不改业务：脚本里所有 Orion 风格调用（MakeWindow / MakeTab / AddSection /
+-- AddToggle / AddButton / AddSlider / AddDropdown / AddTextbox / AddLabel / MakeNotification）
+-- 全部转到 WindUI 的对应控件，业务代码一行不动。
+-- 返回一张和 OrionLib 同形的表，直接当 OrionLib 用。
+
 local function BuildOrionShim(WindUI)
 	-- Orion 图标名 → WindUI(lucide) 图标名；不在表里的直接不给图标，避免库报错
 	-- lucide 图标包里的真实键名（home 在 lucide 里叫 house，带 -linear 的是另一套，不能混用）
@@ -463,6 +469,46 @@ local function BuildOrionShim(WindUI)
 		}
 	end
 
+	-- WindUI 的 Paragraph 没有可更新句柄，这里自己抓内部 TextLabel，让 :Set 真的能改文字
+	local function makeLabelHandle(frame, text)
+		local txt = tostring(text or "")
+		local el
+		local okBuild = pcall(function()
+			el = frame:Paragraph({ Title = txt })
+		end)
+		if not okBuild or not el then
+			pcall(function() frame:Section({ Title = txt }) end)
+			return { Set = function() end }
+		end
+
+		local target
+		local function scan()
+			local para = el.ParagraphFrame
+			if not para then return end
+			for _, d in ipairs(para:GetDescendants()) do
+				if d:IsA("TextLabel") and d.Text == txt then target = d return end
+			end
+			for _, d in ipairs(para:GetDescendants()) do
+				if d:IsA("TextLabel") then target = d return end
+			end
+		end
+		pcall(scan)
+		if not target then task.defer(function() pcall(scan) end) end
+
+		return {
+			Object = el,
+			Set = function(_, newText)
+				newText = tostring(newText or "")
+				if not target or not target.Parent then pcall(scan) end
+				if target and target.Parent then
+					target.Text = newText
+				elseif type(el.SetTitle) == "function" then
+					pcall(function() el:SetTitle(newText) end)
+				end
+			end,
+		}
+	end
+
 	local function wrapSection(sec, tab)
 		local S = {}
 		local host = sec or tab
@@ -544,15 +590,7 @@ local function BuildOrionShim(WindUI)
 		end
 
 		function S:AddLabel(text)
-			local ok = pcall(function()
-				host:Paragraph({ Title = tostring(text or "") })
-			end)
-			if not ok then
-				pcall(function()
-					host:Section({ Title = tostring(text or "") })
-				end)
-			end
-			return { Set = function() end }
+			return makeLabelHandle(host, text)
 		end
 
 		function S:AddSection(cfg)
@@ -572,15 +610,7 @@ local function BuildOrionShim(WindUI)
 			return wrapSection(sec, tab)
 		end
 		function T:AddLabel(text)
-			local ok = pcall(function()
-				tab:Paragraph({ Title = tostring(text or "") })
-			end)
-			if not ok then
-				pcall(function()
-					tab:Section({ Title = tostring(text or "") })
-				end)
-			end
-			return { Set = function() end }
+			return makeLabelHandle(tab, text)
 		end
 		function T:AddButton(cfg)
 			cfg = cfg or {}
@@ -603,7 +633,7 @@ local function BuildOrionShim(WindUI)
 		local winW = math.clamp(math.floor(vp.X * 0.66), 360, 680)
 		local winH = math.clamp(math.floor(vp.Y * 0.82), 260, 500)
 		RealWindow = WindUI:CreateWindow({
-			Title = tostring(cfg.Name or "ER SCRIPT"),
+			Title = tostring(cfg.Name or "FATAL APES"),
 			Folder = tostring(cfg.ConfigFolder or "FatalApes"),
 			Icon = "bird",
 			Author = "by ER_47",
@@ -2583,7 +2613,7 @@ _G.ERMonsterAlert = {
 
 -- ===================== UI 构建 =====================
 local Window = OrionLib:MakeWindow({ 
-    Name = "ER SCRIPT", 
+    Name = "ER SCRIPT · 主线", 
     SubTitle = "by ER_47", 
     HidePremium = false, 
     SaveConfig = true, 
@@ -2592,7 +2622,7 @@ local Window = OrionLib:MakeWindow({
 
 local HomeTab = Window:MakeTab({ Name = "主页", Icon = "home" })
 local H_Left, H_Right = HomeTab:AddSection({ Name = "快捷功能" }), HomeTab:AddSection({ Name = "系统状态与信息" })
-H_Left:AddLabel("当前版本：v1.8.5 / wui v0.3.11（ER 全透视 / 防摔倒 / 无敌外链 / 怪物逼近提醒）")
+H_Left:AddLabel("当前版本：v1.8.7 / wui v0.3.15（ER 全透视 / 防摔倒 / 无敌外链 / 怪物逼近提醒）")
 H_Left:AddLabel("🌟 此脚本由 AI 配合制作，不要倒卖，已停止开源")
 H_Left:AddButton({ Name = "一键复制作者 UID", Callback = function() local ok = pcall(function() setclipboard("3493115679738813") end) if ok then OrionLib:MakeNotification({ Name = "复制成功", Content = "作者 UID 已复制！", Time = 4 }) else OrionLib:MakeNotification({ Name = "复制失败", Content = "执行器不支持剪贴板。", Time = 4 }) end end })
 H_Left:AddButton({ Name = "一键重进当前服务器", Confirm = "会重连当前服务器，确定重进？", Callback = function() OrionLib:MakeNotification({ Name = "服务器", Content = "正在尝试重新连接...", Time = 3 }) task.wait(1) game:GetService("TeleportService"):Teleport(game.PlaceId, LocalPlayer) end })
@@ -4190,6 +4220,268 @@ Misc_Right:AddTextbox({ Name = "输入踢出理由 (仅 Kick 模式有效)", Def
 local kickMode = "Player:Kick (带理由)"
 Misc_Right:AddDropdown({ Name = "选择退出方式", Default = "Player:Kick (带理由)", Options = {"Player:Kick (带理由)", "game:Shutdown (瞬间闪退)", "断网模拟 (回主界面)"}, Callback = function(opt) kickMode = opt end })
 Misc_Right:AddButton({ Name = "⚠ 执行退出/踢出", Confirm = "会立刻离开当前服务器，确定执行？", Callback = function() if kickMode == "Player:Kick (带理由)" then pcall(function() LocalPlayer:Kick(customKickReason) end) elseif kickMode == "game:Shutdown (瞬间闪退)" then pcall(function() game:Shutdown() end) elseif kickMode == "断网模拟 (回主界面)" then pcall(function() game:GetService("NetworkClient"):Disconnect() end) end end })
+
+-- ===================== 114514：死亡爆炸 + 血迹（模块内嵌版） =====================
+local M114514 = (function()
+    local M = {}
+
+    local Players = game:GetService("Players")
+    local LPlr = Players.LocalPlayer
+    local Workspace = workspace
+
+    local Config = {
+    	Enabled = false,
+    	BlastRadius = 15,
+    	BlastPressure = 0,
+    	DecalCount = 30,
+    	DecalRadiusMin = 5,
+    	DecalRadiusMax = 16,
+    	HeightMin = -3,
+    	HeightMax = 4,
+    	DecalLifetime = 45,
+    	DecalColor = Color3.fromRGB(120, 0, 0),
+    	ExplosionDelay = 0.15,
+    	OnlySelf = false,
+    }
+
+    local trackedPlayers = {}
+    local activeDecals = {}
+    local cleanupConn = nil
+    local playerAddedConn = nil
+
+    local function removeDecal(part)
+    	activeDecals[part] = nil
+    	if part and part.Parent then
+    		part:Destroy()
+    	end
+    end
+
+    local function spawnDecals(character, deathPosition)
+    	local raycastParams = RaycastParams.new()
+    	raycastParams.FilterType = Enum.RaycastFilterType.Exclude
+    	raycastParams.IgnoreWater = true
+
+    	local filterList = {}
+    	local overlapParams = OverlapParams.new()
+    	overlapParams.FilterType = Enum.RaycastFilterType.Exclude
+
+    	local function rebuildFilter()
+    		table.clear(filterList)
+    		if character then
+    			table.insert(filterList, character)
+    			for _, desc in ipairs(character:GetDescendants()) do
+    				table.insert(filterList, desc)
+    			end
+    		end
+    		overlapParams.FilterDescendantsInstances = filterList
+    		local nearbyParts = Workspace:GetPartBoundsInRadius(deathPosition, 12, overlapParams)
+    		for _, part in ipairs(nearbyParts) do
+    			if part.Name == "HumanoidRootPart" or string.lower(part.Name) == "camera" then
+    				table.insert(filterList, part)
+    			end
+    		end
+    		raycastParams.FilterDescendantsInstances = filterList
+    	end
+
+    	rebuildFilter()
+
+    	local centerPos = deathPosition + Vector3.new(0, 1, 0)
+
+    	for i = 1, Config.DecalCount do
+    		local baseAngle = (i / Config.DecalCount) * math.pi * 2
+    		local angle = baseAngle + (math.random() - 0.5) * 0.3
+    		local radius = math.random(Config.DecalRadiusMin, Config.DecalRadiusMax)
+    		local direction = Vector3.new(math.cos(angle), 0, math.sin(angle))
+
+    		local startPos = centerPos + direction * 1.0
+    		local targetPos = centerPos
+    			+ Vector3.new(
+    				direction.X * radius,
+    				math.random(Config.HeightMin, Config.HeightMax),
+    				direction.Z * radius
+    			)
+
+    		local rayResult = Workspace:Raycast(startPos, targetPos - startPos, raycastParams)
+    		if rayResult and rayResult.Instance then
+    			local hitPart = rayResult.Instance
+    			if
+    				hitPart:IsA("BasePart")
+    				and (not character or not hitPart:IsDescendantOf(character))
+    				and string.lower(hitPart.Name) ~= "camera"
+    				and hitPart ~= Workspace.Terrain
+    			then
+    				local hitPos = rayResult.Position
+    				local hitNormal = rayResult.Normal
+
+    				local bloodMark = Instance.new("Part")
+    				bloodMark.Name = "ER47_BloodMark"
+    				bloodMark.Size = Vector3.new(
+    					math.random(6, 18) / 10,
+    					0.04,
+    					math.random(6, 18) / 10
+    				)
+    				local shade = math.random(-20, 20)
+    				bloodMark.Color = Color3.fromRGB(
+    					math.clamp(Config.DecalColor.R * 255 + shade, 0, 255),
+    					0,
+    					0
+    				)
+    				bloodMark.Material = Enum.Material.SmoothPlastic
+    				bloodMark.Anchored = false
+    				bloodMark.Massless = true
+    				bloodMark.CanCollide = false
+    				bloodMark.CastShadow = false
+
+    				local mesh = Instance.new("SpecialMesh")
+    				mesh.MeshType = Enum.MeshType.Sphere
+    				mesh.Scale = Vector3.new(
+    					1 + math.random(-3, 3) / 10,
+    					0.15,
+    					1 + math.random(-3, 3) / 10
+    				)
+    				mesh.Parent = bloodMark
+
+    				bloodMark.CFrame = CFrame.new(
+    					hitPos + hitNormal * 0.02,
+    					hitPos + hitNormal * 0.02 + hitNormal
+    				) * CFrame.Angles(math.pi / 2, math.random() * math.pi * 2, math.random() * 0.3)
+    				bloodMark.Parent = Workspace
+
+    				local weld = Instance.new("WeldConstraint")
+    				weld.Part0 = bloodMark
+    				weld.Part1 = hitPart
+    				weld.Parent = bloodMark
+
+    				activeDecals[bloodMark] = true
+    				task.delay(Config.DecalLifetime, function()
+    					removeDecal(bloodMark)
+    				end)
+    			end
+    		end
+    	end
+    end
+
+    function M.Burst(deathPosition, character)
+    	if typeof(deathPosition) ~= "Vector3" then
+    		return
+    	end
+
+    	local explosion = Instance.new("Explosion")
+    	explosion.Position = deathPosition
+    	explosion.BlastRadius = Config.BlastRadius
+    	explosion.BlastPressure = Config.BlastPressure
+    	explosion.DestroyJointRadiusPercent = 0
+    	explosion.Parent = Workspace
+
+    	task.delay(Config.ExplosionDelay, function()
+    		spawnDecals(character, deathPosition)
+    	end)
+    end
+
+    local function bindCharacter(player, character)
+    	local humanoid = character:WaitForChild("Humanoid", 5)
+    	local rootPart = character:WaitForChild("HumanoidRootPart", 5)
+    	if not humanoid or not rootPart then
+    		return
+    	end
+
+    	humanoid.Died:Connect(function()
+    		if not Config.Enabled then
+    			return
+    		end
+    		if Config.OnlySelf and player ~= LPlr then
+    			return
+    		end
+    		M.Burst(rootPart.Position, character)
+    	end)
+    end
+
+    local function watch(player)
+    	if trackedPlayers[player] then
+    		return
+    	end
+    	trackedPlayers[player] = true
+
+    	if player.Character then
+    		task.spawn(bindCharacter, player, player.Character)
+    	end
+    	player.CharacterAdded:Connect(function(character)
+    		task.spawn(bindCharacter, player, character)
+    	end)
+    end
+
+    function M.SetEnabled(state)
+    	Config.Enabled = state and true or false
+    	return Config.Enabled
+    end
+
+    function M.IsEnabled()
+    	return Config.Enabled
+    end
+
+    function M.ClearDecals()
+    	for part in pairs(activeDecals) do
+    		if part and part.Parent then
+    			part:Destroy()
+    		end
+    	end
+    	table.clear(activeDecals)
+    end
+
+    function M.GetConfig()
+    	return Config
+    end
+
+    function M.Start()
+    	for _, player in ipairs(Players:GetPlayers()) do
+    		watch(player)
+    	end
+    	if not playerAddedConn then
+    		playerAddedConn = Players.PlayerAdded:Connect(watch)
+    	end
+
+    	if not cleanupConn then
+    		cleanupConn = Workspace.DescendantRemoving:Connect(function(obj)
+    			activeDecals[obj] = nil
+    		end)
+    	end
+    end
+
+    function M.Stop()
+    	if playerAddedConn then
+    		playerAddedConn:Disconnect()
+    		playerAddedConn = nil
+    	end
+    	for player in pairs(trackedPlayers) do
+    		trackedPlayers[player] = nil
+    	end
+    	if cleanupConn then
+    		cleanupConn:Disconnect()
+    		cleanupConn = nil
+    	end
+    	M.ClearDecals()
+    	Config.Enabled = false
+    end
+
+    M.Start()
+
+    return M
+end)()
+
+local Misc114 = TabMisc:AddSection({ Name = "114514" })
+Misc114:AddToggle({ Name = "开启死亡爆炸 + 血迹", Default = false, Callback = function(v) M114514.SetEnabled(v) end })
+Misc114:AddButton({ Name = "立即在脚下测试", Callback = function()
+    local char = LocalPlayer.Character
+    local hrp = char and char:FindFirstChild("HumanoidRootPart")
+    if hrp then M114514.Burst(hrp.Position, char) end
+end })
+Misc114:AddButton({ Name = "清掉场上血迹", Callback = function() M114514.ClearDecals() end })
+Misc114:AddSlider({ Name = "血迹数量", Min = 5, Max = 80, Default = 30, Increment = 5, Color = Color3.fromRGB(0, 150, 255), Callback = function(v) M114514.GetConfig().DecalCount = v end })
+Misc114:AddSlider({ Name = "爆炸半径", Min = 5, Max = 40, Default = 15, Increment = 1, Color = Color3.fromRGB(0, 150, 255), Callback = function(v) M114514.GetConfig().BlastRadius = v end })
+Misc114:AddToggle({ Name = "只对自己生效", Default = false, Callback = function(v) M114514.GetConfig().OnlySelf = v end })
+_G.ER_114514 = M114514
+
+
 
 -- ===================== BTM 页签 =====================
 local TabBTM = Window:MakeTab({ Name = "BTM", Icon = "skull" })
