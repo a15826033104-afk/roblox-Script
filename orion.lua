@@ -36,7 +36,21 @@ local State = {
     WalkSpeed = initialSpeed, JumpPower = initialJump, Noclip = false, Fly = false, FlySpeed = 60, FlyMode = "Smooth", InfiniteJump = false, ThirdPerson = false, Invisible = false, AutoPickup = false, AutoFollow = false, SafeEggLoop = false, SafeEggInterval = 2.0, ThreatDistance = 50, NightVis = false, LockBloodman = false, LockBloodmanMode = "锁定视角", LockBloodmanDistance = 9999, EggKeywords = {"egg", "event", "halloween", "portal", "gate", "altar", "unlock", "badge", "mode"}, TracerOrigin = "屏幕底部", TracerColor = Color3.fromRGB(0, 255, 100), SpeedEn = false, PlayerESP = false, ShowNames = false, ShowTracers = false, PlayerHighlight = false, MonkeyESP = false, EarGameESP = false, ScrapESP = false, CardESP = false, RecyclerESP = false, AutoGold = false, AntiSlippery = false, HideBodies = false, InfStamina = false, InstantInteract = false, FreezeSelf = false, SpinSelf = false, SpinSpeed = 1, SpinDir = 1, TargetPlayerESPObj = nil,
     Fullbright = false, MonsterNotify = false, NotifyDistance = 80, ShowMonsterDistance = false, AutoEscape = false, EscapeDangerDistance = 35, AutoFarmPauseOnThreat = false, ESPRainbow = false, RainbowSpeed = 1, ESPDistance = false, ControlMonster = false, FixBlackScreen = false,
 }
-LocalPlayer.CharacterAdded:Connect(function(newChar) task.wait(1) local hum = newChar:FindFirstChildOfClass("Humanoid") if hum and State.SpeedEn then hum.WalkSpeed = State.WalkSpeed end end)
+-- ===== 速度修改（BKU 版：每帧压制，抗游戏端重置 / 抗重生）=====
+local SpeedCtrl = { value = initialSpeed, original = initialSpeed, enabled = false, conn = nil, respawn = nil }
+local function spdHumanoid() local c = LocalPlayer.Character if not c then return nil end return c:FindFirstChildOfClass("Humanoid") end
+local function spdClamp(v) v = tonumber(v) or initialSpeed if v < 0 then v = 0 elseif v > 500 then v = 500 end return v end
+local function spdApply() local h = spdHumanoid() if not h then return end h.WalkSpeed = SpeedCtrl.enabled and SpeedCtrl.value or SpeedCtrl.original end
+local function spdSetValue(v) SpeedCtrl.value = spdClamp(v) State.WalkSpeed = SpeedCtrl.value if SpeedCtrl.enabled then spdApply() end end
+local function spdSetEnabled(on)
+    SpeedCtrl.enabled = on and true or false
+    State.SpeedEn = SpeedCtrl.enabled
+    spdApply()
+    if not SpeedCtrl.enabled then return end
+    if not SpeedCtrl.conn then SpeedCtrl.conn = RunService.RenderStepped:Connect(function() if not SpeedCtrl.enabled then return end local h = spdHumanoid() if h and h.WalkSpeed ~= SpeedCtrl.value then h.WalkSpeed = SpeedCtrl.value end end) end
+    if not SpeedCtrl.respawn then SpeedCtrl.respawn = LocalPlayer.CharacterAdded:Connect(function() task.wait(0.1) if SpeedCtrl.enabled then spdApply() end end) end
+end
+local function spdRestore() SpeedCtrl.enabled = false State.SpeedEn = false if SpeedCtrl.conn then SpeedCtrl.conn:Disconnect() SpeedCtrl.conn = nil end if SpeedCtrl.respawn then SpeedCtrl.respawn:Disconnect() SpeedCtrl.respawn = nil end spdApply() end
 RunService.RenderStepped:Connect(function()
     if State.ThirdPerson then LocalPlayer.CameraMode = Enum.CameraMode.Classic LocalPlayer.CameraMinZoomDistance = 0.5 LocalPlayer.CameraMaxZoomDistance = 128 end
     if State.NightVis then Lighting.Brightness, Lighting.Ambient, Lighting.ClockTime = 2, Color3.new(1, 1, 1), 12 end
@@ -52,7 +66,7 @@ end)
 local antiSlipperyConnection = nil
 local function antiSlippery()
     local char = LocalPlayer.Character if not char then return end local humanoid, rootPart = char:FindFirstChildOfClass("Humanoid"), char:FindFirstChild("HumanoidRootPart") if not humanoid or not rootPart or humanoid.Health <= 0 then return end
-    local currentVel, moveDir, walkSpeed = rootPart.AssemblyLinearVelocity, humanoid.MoveDirection, humanoid.WalkSpeed if walkSpeed <= 0 or walkSpeed > 200 then return end
+    local currentVel, moveDir, walkSpeed = rootPart.AssemblyLinearVelocity, humanoid.MoveDirection, humanoid.WalkSpeed if walkSpeed <= 0 or walkSpeed > 500 then return end
     if moveDir.Magnitude < 0.05 then if math.abs(currentVel.X) > 0.01 or math.abs(currentVel.Z) > 0.01 then rootPart.AssemblyLinearVelocity = Vector3.new(0, currentVel.Y, 0) end else local targetHorizontal = moveDir.Unit * walkSpeed rootPart.AssemblyLinearVelocity = Vector3.new(targetHorizontal.X, currentVel.Y, targetHorizontal.Z) end
 end
 local function toggleAntiSlippery(bool) State.AntiSlippery = bool if bool then if not antiSlipperyConnection then antiSlipperyConnection = RunService.Heartbeat:Connect(antiSlippery) end else if antiSlipperyConnection then antiSlipperyConnection:Disconnect() antiSlipperyConnection = nil end end end
@@ -1873,7 +1887,7 @@ _G.ERMonsterAlert = {
 
 -- ===================== UI 构建 =====================
 local Window = OrionLib:MakeWindow({ 
-    Name = "FATAL APES", 
+    Name = "ER SCRIPT", 
     SubTitle = "by ER_47", 
     HidePremium = false, 
     SaveConfig = true, 
@@ -1882,7 +1896,7 @@ local Window = OrionLib:MakeWindow({
 
 local HomeTab = Window:MakeTab({ Name = "主页", Icon = "home" })
 local H_Left, H_Right = HomeTab:AddSection({ Name = "快捷功能" }), HomeTab:AddSection({ Name = "系统状态与信息" })
-H_Left:AddLabel("当前版本：v1.8.3（ER 全透视 / 防摔倒 / 无敌外链 / 怪物逼近提醒）")
+H_Left:AddLabel("当前版本：v1.8.5（ER 全透视 / 防摔倒 / 无敌外链 / 怪物逼近提醒）")
 H_Left:AddDropdown({
     Name = "界面主题",
     Options = { "深蓝", "紫罗兰" },
@@ -3174,8 +3188,8 @@ F_Right:AddButton({ Name = "立即清一次突脸", Callback = function()
 end })
 
 local Tab2 = Window:MakeTab({ Name = "移动与物理", Icon = "activity" }) local T2_Left, T2_Right = Tab2:AddSection({ Name = "移动与飞行" }), Tab2:AddSection({ Name = "物理与环境" })
-T2_Left:AddSlider({ Name = "行走速度", Min = 16, Max = 200, Default = initialSpeed, Increment = 2, Color = Color3.fromRGB(0, 150, 255), Callback = function(v) State.WalkSpeed = v local char = LocalPlayer.Character if char and char:FindFirstChild("Humanoid") then char.Humanoid.WalkSpeed = v end end })
-T2_Left:AddToggle({ Name = "开启速度修改", Default = false, Callback = function(v) State.SpeedEn = v if not v and LocalPlayer.Character and LocalPlayer.Character:FindFirstChild("Humanoid") then LocalPlayer.Character.Humanoid.WalkSpeed = initialSpeed end end })
+T2_Left:AddSlider({ Name = "行走速度", Min = 0, Max = 500, Default = initialSpeed, Increment = 1, Color = Color3.fromRGB(0, 150, 255), Callback = function(v) spdSetValue(v) end })
+T2_Left:AddToggle({ Name = "开启速度修改", Default = false, Callback = function(v) spdSetEnabled(v) end })
 T2_Left:AddSlider({ Name = "跳跃高度", Min = 50, Max = 300, Default = initialJump, Increment = 5, Color = Color3.fromRGB(0, 150, 255), Callback = function(v) local char = LocalPlayer.Character if char and char:FindFirstChild("Humanoid") then char.Humanoid.JumpPower = v end end })
 T2_Left:AddToggle({ Name = "穿墙 (Noclip)", Default = false, Callback = function(v) toggleNoclip(v) end })
 T2_Left:AddToggle({ Name = "无限跳跃", Default = false, Callback = function(v) toggleInfJump(v) end })
