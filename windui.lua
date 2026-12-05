@@ -255,6 +255,45 @@ local function fetchWithTimeout(url, seconds)
 	return body
 end
 
+-- ===== 图标包磁盘缓存：WindUI 每次启动都会从 GitHub 顺序拉 6 个图标包（约 1.2MB），
+-- 这一步比读缓存文件慢得多，这里把它也缓存到本地，第二次起直接读盘 =====
+local ICON_PACK_TAG = "wui_iconpack_v1_"
+local function iconCacheFile(url)
+	-- 取包名：.../main/lucide/dist/Icons.lua → lucide；.../main/Main-v2.lua → Main-v2
+	local pack = url:match("/([%w%-]+)/dist/") or url:match("/([%w%-]+)%.lua$") or "pack"
+	return string.format("%s%d_%s.lua", ICON_PACK_TAG, #url, pack)
+end
+
+local function installIconHttpCache()
+	if type(game.HttpGet) ~= "function" then return false end
+	if _G.__ER_ICON_HTTP_PATCHED then return true end
+	local real = game.HttpGet
+	local ok = pcall(function()
+		game.HttpGet = function(url, ...)
+			if type(url) ~= "string" or not url:find("Footagesus/Icons", 1, true) then
+				return real(url, ...)
+			end
+			local key = iconCacheFile(url)
+			if hasFS then
+				local okRead, body = pcall(function()
+					if isfile(key) then return readfile(key) end
+					return nil
+				end)
+				if okRead and type(body) == "string" and #body > 500 then
+					return body
+				end
+			end
+			local body = real(url, ...)
+			if hasFS and type(body) == "string" and #body > 500 then
+				pcall(writefile, key, body)
+			end
+			return body
+		end
+	end)
+	if ok then _G.__ER_ICON_HTTP_PATCHED = true end
+	return ok
+end
+
 function LoadWindUI(timeout, onStatus)
 	local say = function(text, progress)
 		if type(text) ~= "string" then
@@ -277,6 +316,8 @@ function LoadWindUI(timeout, onStatus)
 	local cached, cacheInfo = readCache()
 	if cached then
 		say("读取本地缓存（" .. tostring(cacheInfo) .. "）…", 0.2)
+		local patched = installIconHttpCache()
+		say(patched and "缓存已读，执行库（图标走本地缓存）…" or "缓存已读，执行库（初始化图标）…", 0.15)
 		local okLib, lib = pcall(function()
 			return loadstring(cached)()
 		end)
@@ -290,6 +331,8 @@ function LoadWindUI(timeout, onStatus)
 	else
 		say("缓存不可用：" .. tostring(cacheInfo), 0.22)
 	end
+
+	pcall(installIconHttpCache)
 
 	-- 2) 六源并发竞速
 	timeout = tonumber(timeout) or 18
@@ -2622,7 +2665,7 @@ local Window = OrionLib:MakeWindow({
 
 local HomeTab = Window:MakeTab({ Name = "主页", Icon = "home" })
 local H_Left, H_Right = HomeTab:AddSection({ Name = "快捷功能" }), HomeTab:AddSection({ Name = "系统状态与信息" })
-H_Left:AddLabel("当前版本：v1.8.7 / wui v0.3.15（ER 全透视 / 防摔倒 / 无敌外链 / 怪物逼近提醒）")
+H_Left:AddLabel("当前版本：v1.8.7 / wui v0.3.16（ER 全透视 / 防摔倒 / 无敌外链 / 怪物逼近提醒）")
 H_Left:AddLabel("🌟 此脚本由 AI 配合制作，不要倒卖，已停止开源")
 H_Left:AddButton({ Name = "一键复制作者 UID", Callback = function() local ok = pcall(function() setclipboard("3493115679738813") end) if ok then OrionLib:MakeNotification({ Name = "复制成功", Content = "作者 UID 已复制！", Time = 4 }) else OrionLib:MakeNotification({ Name = "复制失败", Content = "执行器不支持剪贴板。", Time = 4 }) end end })
 H_Left:AddButton({ Name = "一键重进当前服务器", Confirm = "会重连当前服务器，确定重进？", Callback = function() OrionLib:MakeNotification({ Name = "服务器", Content = "正在尝试重新连接...", Time = 3 }) task.wait(1) game:GetService("TeleportService"):Teleport(game.PlaceId, LocalPlayer) end })
