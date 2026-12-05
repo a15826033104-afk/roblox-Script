@@ -7,18 +7,19 @@ local CONFIG = {
     IntroText    = "ER_47 脚本加载器",
     WindowIcon   = "rbxassetid://8834748103",
 
-    -- 公告（窗口打开后第一屏显示）
+    -- 署名（窗口打开后显示在标题下方第一行）
+    Signature    = "ER_47",
+
+    -- 公告（署名下方紧接显示）
     Announce = {
         Title = "公告",
         Lines = {
-            "ER_47 脚本加载器",
-            "署名：ER_47",
             "多脚本统一入口，点按钮加载，同一地址不重复执行",
         },
     },
 
     -- UI 库（Orion 或任何同 API 的 Orion 衍生版）
-    UILibrary    = "https://gitee.com/RobloxMolilu/GhostlyPilotRBX/raw/master/baloksxinui.lua",
+    UILibrary    = "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/UI.lua",
 
     -- 通知
     NotifyTime   = 3,
@@ -47,9 +48,6 @@ local CONFIG = {
             },
         },
     },
-
-    -- 页脚（署名 / 联系方式），留 nil 就不显示
-    Footer = { Text = "署名", Value = "ER_47", Copy = true },
 }
 
 -- ============================ 以下不用改 ============================
@@ -89,8 +87,22 @@ local Window = OrionLib:MakeWindow({
 local MainTab = Window:MakeTab({ Name = "脚本", Icon = "home" })
 local CacheTab = Window:MakeTab({ Name = "运行记录", Icon = "list" })
 
--- 3) 执行器：去重 + 报错隔离，失败可重试
+-- 3) 署名：标题下方第一行（置于所有 Section 之前）
+if CONFIG.Signature and #tostring(CONFIG.Signature) > 0 then
+    MainTab:AddLabel("署名：" .. tostring(CONFIG.Signature))
+end
+
+-- 4) 执行器：去重 + 报错隔离，失败可重试
 local loaded, history, loadedCount = {}, {}, 0
+local CountLabel, totalItems = nil, 0
+
+local function RefreshCount()
+    if CountLabel then
+        pcall(function()
+            CountLabel:Set("本窗口已加载：" .. tostring(loadedCount) .. " / 共 " .. tostring(totalItems))
+        end)
+    end
+end
 
 local function ExecuteScript(url)
     if type(url) ~= "string" or #url == 0 then return false, "URL 为空" end
@@ -117,10 +129,11 @@ local function ExecuteScript(url)
         table.insert(history, { url = url, ok = false, t = os.time(), err = tostring(err) })
         notify("加载失败", tostring(err):sub(1, 90), 5)
     end
+    RefreshCount()
     return ok, err
 end
 
--- 4) 公告
+-- 5) 公告（紧接署名行下方）
 if CONFIG.Announce and CONFIG.Announce.Lines then
     MainTab:AddSection({ Name = CONFIG.Announce.Title or "公告" })
     for _, line in ipairs(CONFIG.Announce.Lines) do
@@ -128,10 +141,11 @@ if CONFIG.Announce and CONFIG.Announce.Lines then
     end
 end
 
--- 5) 按 CONFIG 生成按钮
+-- 6) 按 CONFIG 生成按钮
 for _, section in ipairs(CONFIG.Sections or {}) do
     MainTab:AddSection({ Name = section.Name or "未命名分组" })
     for _, item in ipairs(section.Items or {}) do
+        totalItems = totalItems + 1
         local label = item.Name or "未命名"
         if item.Note and #item.Note > 0 then
             label = label .. "  ·  " .. item.Note
@@ -146,29 +160,8 @@ for _, section in ipairs(CONFIG.Sections or {}) do
     end
 end
 
--- 6) 页脚（可选）
-if CONFIG.Footer and CONFIG.Footer.Value then
-    MainTab:AddSection({ Name = CONFIG.Footer.Text or "联系" })
-    local value = tostring(CONFIG.Footer.Value)
-    MainTab:AddLabel(value)
-    if CONFIG.Footer.Copy ~= false then
-        MainTab:AddButton({
-            Name = "复制 " .. value,
-            Icon = "rbxassetid://3944703587",
-            Callback = function()
-                if type(setclipboard) ~= "function" then
-                    notify("复制失败", "执行器不支持剪贴板", 3)
-                    return
-                end
-                setclipboard(value)
-                notify("已复制", value, 2)
-            end,
-        })
-    end
-end
-
--- 7) 运行记录页 + 退出
-CacheTab:AddLabel("本窗口共加载：" .. tostring(loadedCount))
+-- 7) 运行记录页
+CountLabel = CacheTab:AddLabel("本窗口已加载：0 / 共 " .. tostring(totalItems))
 
 CacheTab:AddButton({
     Name = "打印运行记录到控制台",
@@ -184,6 +177,23 @@ CacheTab:AddButton({
         notify("已输出", #history .. " 条记录，见控制台", 3)
     end,
 })
+
+-- 署名复制收在记录页，主页只留一行署名，保持干净
+if CONFIG.Signature and #tostring(CONFIG.Signature) > 0 then
+    local value = tostring(CONFIG.Signature)
+    CacheTab:AddButton({
+        Name = "复制署名：" .. value,
+        Icon = "rbxassetid://3944703587",
+        Callback = function()
+            if type(setclipboard) ~= "function" then
+                notify("复制失败", "执行器不支持剪贴板", 3)
+                return
+            end
+            setclipboard(value)
+            notify("已复制", value, 2)
+        end,
+    })
+end
 
 CacheTab:AddButton({
     Name = "退出并销毁窗口",
