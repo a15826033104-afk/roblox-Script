@@ -157,27 +157,57 @@ local function CreateStartCard()
 end
 
 
--- ===================== WindUI 加载器：单源直连（你仓库 raw） =====================
--- 不做本地缓存、不做镜像竞速：一次 HttpGet，raw 通常 1 秒内回来
--- 失败即立刻回退 OrionLib，不拖时间
--- 用法：local WindUI, meta = LoadWindUI(12, function(text, progress) end)
+-- ===================== WindUI 加载器：三级回退（仓库 raw → 镜像 → 代理） =====================
+-- 串行尝试，谁先成功用谁；每一级都把失败原因带回来，卡片上能直接看到
+-- 用法：local WindUI, meta = LoadWindUI(8, function(text, progress) end)
 
-local WIND_URL = "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/wind.lua"
+local SOURCES = {
+	{ name = "仓库 raw", url = "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/wind.lua" },
+	{ name = "仓库 jsD", url = "https://cdn.jsdelivr.net/gh/a15826033104-afk/roblox-Script@main/wind.lua" },
+	{ name = "仓库 proxy", url = "https://gh-proxy.com/https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/wind.lua" },
+}
+
 local MIN_BYTES = 150000
-local FETCH_TIMEOUT = 12
+local PER_SOURCE_TIMEOUT = 8
 
 local function looksLikeWindUI(v)
 	return type(v) == "table" and (type(v.CreateWindow) == "function" or type(v.Window) == "table")
 end
 
+-- 单次取文本：先 game:HttpGet，两种签名都试，再退到 request/syn.request
+local function rawGet(url)
+	local ok, res = pcall(function()
+		return game:HttpGet(url, true)
+	end)
+	if ok and type(res) == "string" then return res end
+	local err1 = tostring(res)
+
+	ok, res = pcall(function()
+		return game:HttpGet(url)
+	end)
+	if ok and type(res) == "string" then return res end
+	local err2 = tostring(res)
+
+	local req = (syn and syn.request) or (http and http.request) or http_request or request
+	if type(req) == "function" then
+		local ok3, resp = pcall(req, { Url = url, Method = "GET" })
+		if ok3 and type(resp) == "table" and type(resp.Body) == "string" then
+			return resp.Body
+		end
+		return nil, "request 失败（" .. tostring(resp) .. "）"
+	end
+
+	return nil, err1 ~= tostring(nil) and err1 or err2
+end
+
 local function fetchWithTimeout(url, seconds)
-	local done, body = false, nil
+	local done, body, err = false, nil, nil
 	task.spawn(function()
-		local ok, res = pcall(function()
-			return game:HttpGet(url, true)
-		end)
-		if ok and type(res) == "string" then
-			body = res
+		local ok, res, e = pcall(rawGet, url)
+		if ok then
+			body, err = res, e
+		else
+			err = tostring(res)
 		end
 		done = true
 	end)
@@ -186,7 +216,10 @@ local function fetchWithTimeout(url, seconds)
 		task.wait(0.05)
 		waited = waited + 0.05
 	end
-	return body
+	if not done then
+		return nil, string.format("超时 %ds", seconds)
+	end
+	return body, err
 end
 
 function LoadWindUI(timeout, onStatus)
@@ -206,28 +239,37 @@ function LoadWindUI(timeout, onStatus)
 	end
 
 	local t0 = os.clock()
-	timeout = tonumber(timeout) or FETCH_TIMEOUT
-	say("连接仓库 wind.lua…", 0.3)
+	timeout = tonumber(timeout) or PER_SOURCE_TIMEOUT
+	local perSource = math.min(timeout, PER_SOURCE_TIMEOUT)
+	local lastErr = "未知"
 
-	local body = fetchWithTimeout(WIND_URL, math.min(timeout, FETCH_TIMEOUT))
-	if type(body) ~= "string" or #body < MIN_BYTES then
-		say("仓库直连失败（返回 " .. tostring(body and #body or "nil") .. " 字节）", 0.5)
-		return nil, { winner = "直连失败", bytes = body and #body or 0, ms = math.floor((os.clock() - t0) * 1000) }
+	for i, src in ipairs(SOURCES) do
+		local tag = string.format("(%d/%d) %s", i, #SOURCES, src.name)
+		say("连接 " .. tag .. "…", 0.2 + (i - 1) * 0.15)
+
+		local body, err = fetchWithTimeout(src.url, perSource)
+		if type(body) ~= "string" then
+			lastErr = string.format("%s：%s", src.name, tostring(err))
+			say(tag .. " 失败：" .. tostring(err), 0.2 + (i - 1) * 0.15)
+		elseif #body < MIN_BYTES then
+			lastErr = string.format("%s：内容过小 %dB", src.name, #body)
+			say(tag .. " 内容异常 " .. #body .. "B", 0.2 + (i - 1) * 0.15)
+		else
+			local okLib, lib = pcall(function()
+				return loadstring(body)()
+			end)
+			if okLib and looksLikeWindUI(lib) then
+				_G.__WindUI = lib
+				local ms = math.floor((os.clock() - t0) * 1000)
+				say(string.format("%s 成功（%d KB / %d ms）", src.name, math.floor(#body / 1024), ms), 1)
+				return lib, { winner = src.name, bytes = #body, ms = ms, cached = false }
+			end
+			lastErr = string.format("%s：执行失败 %s", src.name, tostring(lib))
+			say(tag .. " 执行失败：" .. tostring(lib), 0.2 + (i - 1) * 0.15)
+		end
 	end
 
-	say("解析 WindUI…", 0.85)
-	local okLib, lib = pcall(function()
-		return loadstring(body)()
-	end)
-	if not (okLib and looksLikeWindUI(lib)) then
-		say("WindUI 执行失败：" .. tostring(lib), 0.85)
-		return nil, { winner = "执行失败", bytes = #body, ms = math.floor((os.clock() - t0) * 1000) }
-	end
-
-	_G.__WindUI = lib
-	local ms = math.floor((os.clock() - t0) * 1000)
-	say(string.format("仓库直连成功（%d KB / %d ms）", math.floor(#body / 1024), ms), 1)
-	return lib, { winner = "仓库 raw", bytes = #body, ms = ms, cached = false }
+	return nil, { winner = "全部失败", bytes = 0, ms = math.floor((os.clock() - t0) * 1000), reason = lastErr }
 end
 
 -- ===================== OrionLib → WindUI 兼容层 =====================
@@ -528,7 +570,9 @@ if WindUI then
 end
 
 if not OrionLib then
-	StartCard:status("直连失败，回退 OrionLib（10 秒内）…", 0.9)
+	local __why = tostring((WINDUI_META and WINDUI_META.reason) or "未知原因")
+	warn("[WindUI] 三源均失败：" .. __why)
+	StartCard:status("WindUI 三源均失败，回退 OrionLib：" .. __why:sub(1, 40), 0.9)
 	local FALLBACK_URL = "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/UI.lua"
 	local body = fetchWithTimeout(FALLBACK_URL, 10)
 	if body then
@@ -543,7 +587,7 @@ if not OrionLib then
 	if not OrionLib then
 		__loadDone = true
 		StartCard:fail("WindUI 与 Orion 均加载失败，请检查网络后重置")
-		warn("[加载失败] 仓库直连失败，Orion 回退也失败。已保留在游戏内，未踢人。")
+		warn("[加载失败] WindUI 三源均失败，Orion 回退也失败。已保留在游戏内，未踢人。")
 		OrionLib = { MakeNotification = function() end, MakeWindow = function() error("UI 未加载") end }
 		__loadDone = true
 		return
