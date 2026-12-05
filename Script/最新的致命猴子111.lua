@@ -75,8 +75,6 @@ local Config = {
 	RainbowESP = false,
 	ShowDistance = false,
 	TracerFromTop = false,
-	CandyRainbow = false,
-	CandyShowDistance = false,
 	MonsterRainbow = false,
 	MonsterShowDistance = false,
 	ScrapRainbow = false,
@@ -100,7 +98,6 @@ local Config = {
 	DeathEffectEn = false,
 	DisableWalkTo = false,
 	LiquidESP = false,
-	CandyESP = false,
 }
 
 local function updateDamageScriptState()
@@ -406,7 +403,6 @@ local MonkeyESPCache = {}
 local ScrapESPCache = {}
 local RecyclerESPCache = {}
 local LiquidESPCache = {}
-local CandyESPCache = {}
 local noclipPartsCache = {}
 local lastNightVis = false
 local lastSpeedApplied = nil
@@ -1021,35 +1017,6 @@ local TargetMonkeys = {
 	["Fearful"] = true,
 }
 
-local function CreateCandyESP(obj)
-	if not obj or not obj.Parent then return end
-	if obj:FindFirstChild("Candy_Highlight_ESP") then return end
-
-	local hl = Instance.new("Highlight")
-	hl.Name = "Candy_Highlight_ESP"
-	hl.FillColor = Color3.fromRGB(255, 100, 200)
-	hl.OutlineColor = Color3.fromRGB(255, 255, 255)
-	hl.Parent = obj
-
-	local billboard = Instance.new("BillboardGui")
-	billboard.Name = "Candy_Text_ESP"
-	billboard.Size = UDim2.new(0, 100, 0, 30)
-	billboard.AlwaysOnTop = true
-	billboard.Adornee = obj:IsA("BasePart") and obj or obj:FindFirstChildOfClass("BasePart")
-	billboard.Parent = obj
-
-	local label = Instance.new("TextLabel")
-	label.Size = UDim2.new(1, 0, 1, 0)
-	label.BackgroundTransparency = 1
-	label.Text = "Candy"
-	label.TextColor3 = Color3.fromRGB(255, 100, 200)
-	label.TextSize = 12
-	label.Font = Enum.Font.SourceSansBold
-	label.TextStrokeTransparency = 0
-	label.Parent = billboard
-	CandyESPCache[obj] = label
-end
-
 local function CreateMonsterESP(model)
 	if not model:FindFirstChild("Monkey_Highlight_ESP") then
 		local hl = Instance.new("Highlight")
@@ -1280,40 +1247,6 @@ tVisual:AddToggle({
 
 tVisual:AddSection({ Name = "游戏类Esp" })
 tVisual:AddToggle({
-	Name = "糖果Esp",
-	Callback = function(v)
-		Config.CandyESP = v
-		if v then
-			local candiesFolder = workspace:FindFirstChild("Candies")
-			if candiesFolder then
-				for _, obj in ipairs(candiesFolder:GetChildren()) do
-					if obj.Name == "Candy" then
-						CreateCandyESP(obj)
-					end
-				end
-			end
-		else
-			for obj, _ in pairs(CandyESPCache) do
-				local hl = obj:FindFirstChild("Candy_Highlight_ESP")
-				local tx = obj:FindFirstChild("Candy_Text_ESP")
-				if hl then hl:Destroy() end
-				if tx then tx:Destroy() end
-			end
-			table.clear(CandyESPCache)
-			local candiesFolder = workspace:FindFirstChild("Candies")
-			if candiesFolder then
-				for _, o in ipairs(candiesFolder:GetChildren()) do
-					local hl = o:FindFirstChild("Candy_Highlight_ESP")
-					local tx = o:FindFirstChild("Candy_Text_ESP")
-					if hl then hl:Destroy() end
-					if tx then tx:Destroy() end
-				end
-			end
-		end
-	end,
-})
-
-tVisual:AddToggle({
 	Name = "开关怪物Esp",
 	Callback = function(v)
 		Config.MonkeyESP = v
@@ -1442,16 +1375,6 @@ tESPSet:AddDropdown({
 	Options = {"从下方", "从上方"},
 	Default = "从下方",
 	Callback = function(v) Config.TracerFromTop = (v == "从上方") end,
-})
-
-tESPSet:AddSection({ Name = "糖果" })
-tESPSet:AddToggle({
-	Name = "糖果彩虹色",
-	Callback = function(v) Config.CandyRainbow = v end,
-})
-tESPSet:AddToggle({
-	Name = "糖果显示距离",
-	Callback = function(v) Config.CandyShowDistance = v end,
 })
 
 tESPSet:AddSection({ Name = "怪物" })
@@ -2732,50 +2655,6 @@ task.spawn(function()
 		end
 
 		task.wait(0.3)
-	end
-end)
-
-task.spawn(function()
-	while true do
-		if Config.CandyESP then
-			local hrp = LPlr.Character and LPlr.Character:FindFirstChild("HumanoidRootPart")
-			local candiesFolder = workspace:FindFirstChild("Candies")
-			if candiesFolder then
-				for _, obj in ipairs(candiesFolder:GetChildren()) do
-					if obj.Name == "Candy" and not CandyESPCache[obj] then
-						CreateCandyESP(obj)
-					end
-				end
-			end
-			if Config.CandyShowDistance and hrp then
-				for obj, label in pairs(CandyESPCache) do
-					if not obj.Parent then
-						CandyESPCache[obj] = nil
-					elseif label and label.Parent then
-						local pos = obj:IsA("BasePart") and obj.Position or (obj:IsA("Model") and obj:GetPivot().Position)
-						if pos then
-							local col = Config.CandyRainbow and Color3.fromHSV((tick() % 5) / 5, 1, 1) or Color3.fromRGB(255, 100, 200)
-							label.TextColor3 = col
-							label.Text = string.format("Candy [%.0fm]", (pos - hrp.Position).Magnitude)
-							local hl = obj:FindFirstChild("Candy_Highlight_ESP")
-							if hl then hl.FillColor = col end
-						end
-					end
-				end
-			elseif Config.CandyRainbow then
-				local col = Color3.fromHSV((tick() % 5) / 5, 1, 1)
-				for obj, label in pairs(CandyESPCache) do
-					if not obj.Parent then
-						CandyESPCache[obj] = nil
-					else
-						if label then label.TextColor3 = col end
-						local hl = obj:FindFirstChild("Candy_Highlight_ESP")
-						if hl then hl.FillColor = col end
-					end
-				end
-			end
-		end
-		task.wait(0.5)
 	end
 end)
 
