@@ -1,1 +1,0 @@
-loadstring(game:HttpGet("https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/UI.lua"))() 
