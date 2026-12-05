@@ -30,24 +30,24 @@ local CONFIG = {
     -- Item 支持字段：Name(必填) / Url(必填) / Icon / Note(备注，会拼到按钮文字后)
     Sections = {
         {
-            Name = "致命猿猴 · v1.8.6",
+            Name = "致命猿猴 · v1.8.7",
             Items = {
                 {
                     Name = "Orion 版",
                     Url  = "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/orion.lua",
-                    Note = "主线 · 147KB",
+                    Note = "主线 · 155KB",
                     Icon = "shield",
                 },
                 {
                     Name = "WindUI 版",
                     Url  = "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/windui.lua",
-                    Note = "v0.3.13 · 171KB",
+                    Note = "v0.3.15 · 176KB",
                     Icon = "star",
                 },
                 {
                     Name = "ERUI 版",
                     Url  = "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/erUI.lua",
-                    Note = "测试线 · 161KB",
+                    Note = "测试线 · 165KB",
                     Icon = "user",
                 },
             },
@@ -119,6 +119,7 @@ local CacheTab = Window:MakeTab({ Name = "运行记录", Icon = "refresh-cw" })
 
 -- 4) 执行器：去重 + 报错隔离，失败可重试
 local loaded, history, loadedCount = {}, {}, 0
+local autoDestroy = false   -- 注入成功后自动销毁本 UI
 local CountLabel, totalItems = nil, 0
 
 local function RefreshCount()
@@ -149,6 +150,14 @@ local function ExecuteScript(url)
         loadedCount = loadedCount + 1
         table.insert(history, { url = url, ok = true, t = os.time() })
         notify("加载成功", "第 " .. loadedCount .. " 个脚本已注入", CONFIG.NotifyTime)
+        if autoDestroy then
+            -- 留一点时间让通知画出来，再把本面板整个销毁
+            task.delay(0.8, function()
+                pcall(function()
+                    if OrionLib and type(OrionLib.Destroy) == "function" then OrionLib:Destroy() end
+                end)
+            end)
+        end
     else
         loaded[url] = nil                       -- 失败允许重试
         table.insert(history, { url = url, ok = false, t = os.time(), err = tostring(err) })
@@ -187,6 +196,14 @@ end
 
 -- 7) 运行记录页
 CountLabel = CacheTab:AddLabel("本窗口已加载：0 / 共 " .. tostring(totalItems))
+
+CacheTab:AddToggle({
+    Name = "注入脚本后自动销毁本 UI",
+    Default = false,
+    Callback = function(v)
+        autoDestroy = v and true or false
+    end,
+})
 
 CacheTab:AddButton({
     Name = "打印运行记录到控制台",
