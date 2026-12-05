@@ -16,7 +16,7 @@ local CONFIG = {
         Lines = {
             "所有脚本统一从这里进：点一次加载，同一地址不会重复执行",
             "失败可直接再点一次重试",
-            "三版均已同步速度修改；Orion / WindUI 标题改为 ER SCRIPT",
+            "Orion / WindUI 窗口标题为 ER SCRIPT · 主线，与下方独立版区分",
         },
     },
 
@@ -30,7 +30,7 @@ local CONFIG = {
     -- Item 支持字段：Name(必填) / Url(必填) / Icon / Note(备注，会拼到按钮文字后)
     Sections = {
         {
-            Name = "致命猿猴 · v1.8.5",
+            Name = "致命猿猴 · v1.8.6",
             Items = {
                 {
                     Name = "Orion 版",
@@ -41,7 +41,7 @@ local CONFIG = {
                 {
                     Name = "WindUI 版",
                     Url  = "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/windui.lua",
-                    Note = "v0.3.12 · 171KB",
+                    Note = "v0.3.13 · 171KB",
                     Icon = "star",
                 },
                 {
@@ -60,6 +60,17 @@ local CONFIG = {
                     Url  = "https://raw.githubusercontent.com/a15826033104-afk/chuang/main/%E7%AA%97%E8%84%9A%E6%9C%AC.lua",
                     Note = "Fluent",
                     Icon = "file-code",
+                },
+            },
+        },
+        {
+            Name = "其他脚本",
+            Items = {
+                {
+                    Name = "最新的致命猴子111",
+                    Url  = "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/Script/%E6%9C%80%E6%96%B0%E7%9A%84%E8%87%B4%E5%91%BD%E7%8C%B4%E5%AD%90111.lua",
+                    Note = "ER SCRIPT · 72KB",
+                    Icon = "skull",
                 },
             },
         },
