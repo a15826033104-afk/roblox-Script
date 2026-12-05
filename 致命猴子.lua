@@ -1,10 +1,10 @@
 local CONFIG = {
     -- 窗口
-    WindowName   = "ER_47 脚本加载器",
+    WindowName   = "ER_47 脚本面板",
     ConfigFolder = "ER_47_Loader",
     SaveConfig   = false,
     IntroEnabled = true,
-    IntroText    = "ER_47 脚本加载器",
+    IntroText    = "ER_47 脚本面板",
     WindowIcon   = "rbxassetid://8834748103",
 
     -- 署名（窗口打开后显示在标题下方第一行）
@@ -14,7 +14,8 @@ local CONFIG = {
     Announce = {
         Title = "公告",
         Lines = {
-            "多脚本统一入口，点按钮加载，同一地址不重复执行",
+            "所有脚本统一从这里进：点一次加载，同一地址不会重复执行",
+            "失败可直接再点一次重试",
         },
     },
 
@@ -28,22 +29,32 @@ local CONFIG = {
     -- Item 支持字段：Name(必填) / Url(必填) / Icon / Note(备注，会拼到按钮文字后)
     Sections = {
         {
-            Name = "ER 脚本",
+            Name = "致命猿猴 · v1.8.0",
             Items = {
                 {
-                    Name = "ERorion版",
+                    Name = "Orion 版",
                     Url  = "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/orion.lua",
-                    Icon = "rbxassetid://3944703587",
+                    Note = "主线 · 144KB",
                 },
                 {
-                    Name = "ERwindUI",
+                    Name = "WindUI 版",
                     Url  = "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/windui.lua",
-                    Icon = "rbxassetid://3944703587",
+                    Note = "毛玻璃 · 163KB",
                 },
                 {
-                    Name = "ERUI",
+                    Name = "ERUI 版",
                     Url  = "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/erUI.lua",
-                    Icon = "rbxassetid://3944703587",
+                    Note = "已搁置",
+                },
+            },
+        },
+        {
+            Name = "窗脚本",
+            Items = {
+                {
+                    Name = "窗脚本",
+                    Url  = "https://raw.githubusercontent.com/a15826033104-afk/chuang/main/%E7%AA%97%E8%84%9A%E6%9C%AC.lua",
+                    Note = "Fluent",
                 },
             },
         },
