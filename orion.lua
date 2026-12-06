@@ -1905,7 +1905,7 @@ local Window = OrionLib:MakeWindow({
 
 local HomeTab = Window:MakeTab({ Name = "主页", Icon = "home" })
 local H_Left, H_Right = HomeTab:AddSection({ Name = "快捷功能" }), HomeTab:AddSection({ Name = "系统状态与信息" })
-H_Left:AddLabel("当前版本：v1.8.14（ER 全透视 / 防摔倒 / 无敌外链 / 怪物逼近提醒）")
+H_Left:AddLabel("当前版本：v1.8.15（ER 全透视 / 防摔倒 / 无敌外链 / 怪物逼近提醒）")
 H_Left:AddDropdown({
     Name = "界面主题",
     Options = { "深蓝", "紫罗兰" },
@@ -3877,25 +3877,118 @@ task.spawn(function()
 end)
 
 
--- ===================== 环境检测：靠行为证明，不靠全局变量名 =====================
--- 只判断“函数存不存在”没有意义：网页模拟器、假注入器都能造一堆同名空壳。
--- 这里全部要求真实执行一遍并核对结果，跑不出来的就不算。
+-- ===================== 环境检测：三层证明，只认真实副作用 =====================
+-- 为什么要有第一层：只查“函数在不在 / 返回值形状对不对”全都能被照抄。
+-- 假注入器（网页模拟器、壳）能给你一个 getgc 返回 600 条假表、getconnections 返回假连接、
+-- debug.getupvalue 在它自己的 Lua VM 里也是真的。所以必须看“副作用”：
+-- 拦不拦得住真实 namecall、钩不钩得住引擎 C 函数、堆里有没有我们刚建的表、网络能不能拿到仓库原文。
 local EnvCheck = (function()
 	local R = {
-		Roblox = false, Executor = false, MemoryProof = false,
-		Head = "未知", Passed = 0, Total = 0,
-		Details = {}, Hard = {}, Verdict = "",
+		Roblox = false, Executor = false, Head = "未知",
+		Engine = {}, Inject = {}, Hard = {},
+		Passed = 0, Total = 0, Verdict = "",
 	}
 	local function add(list, name, ok, why)
-		table.insert(list, { name = name, ok = ok, why = why })
+		table.insert(list, { name = name, ok = ok, why = (not ok) and tostring(why) or nil })
+	end
+	local function okCount(list)
+		local n = 0
+		for _, d in ipairs(list) do if d.ok then n = n + 1 end end
+		return n
 	end
 
-	-- ---------- 第一层：Roblox 客户端本体 ----------
+	-- ================= 第 0 层：注入实证（副作用，最难伪造） =================
+	local function proofHookMeta()
+		if type(hookmetamethod) ~= "function" then return "无 hookmetamethod" end
+		if type(getrawmetatable) ~= "function" then return "无 getrawmetatable" end
+		local fired = 0
+		local oldNC
+		oldNC = hookmetamethod(game, "__namecall", function(self, ...)
+			fired = fired + 1
+			return oldNC(self, ...)
+		end)
+		if type(oldNC) ~= "function" then return "hookmetamethod 没交回原函数" end
+		local callOk, callErr = pcall(function()
+			workspace:FindFirstChild("Camera")
+			game:GetService("Players")
+		end)
+		local restoreOk = pcall(function()
+			local mt = getrawmetatable(game)
+			if type(setreadonly) == "function" then pcall(setreadonly, mt, false) end
+			rawset(mt, "__namecall", oldNC)
+			if type(setreadonly) == "function" then pcall(setreadonly, mt, true) end
+		end)
+		if not callOk then return "拦截期间引擎调用直接报错" end
+		if fired < 1 then return "钩子一次都没被真实 namecall 触发（假元方法）" end
+		if not restoreOk then return "元方法还原失败" end
+		return true
+	end
+
+	local function proofHookCFunc()
+		if type(hookfunction) ~= "function" then return "无 hookfunction" end
+		if type(game.GetService) ~= "function" then return "取不到 game.GetService" end
+		local calls = 0
+		local orig = hookfunction(game.GetService, function(self, name)
+			calls = calls + 1
+			return orig(self, name)
+		end)
+		if type(orig) ~= "function" then return "hookfunction 没交回原函数" end
+		local svcOk, svc = pcall(function() return game.GetService(game, "ReplicatedStorage") end)
+		pcall(function() if type(restorefunction) == "function" then restorefunction(orig) end end)
+		if calls < 1 then return "引擎 C 函数没被钩住（假 hookfunction）" end
+		if not svcOk or not (svc and svc.ClassName == "ReplicatedStorage") then return "钩住期间返回值异常" end
+		return true
+	end
+
+	local function proofGcIdentity()
+		if type(getgc) ~= "function" then return "无 getgc" end
+		local probe = { er47 = os.clock() }
+		local found = false
+		local listed = false
+		for _, v in next, getgc(true) do
+			listed = true
+			if rawequal(v, probe) then found = true break end
+		end
+		probe = nil
+		if not listed then return "getgc 返回空表" end
+		if not found then return "堆里找不到刚刚创建的表（getgc 是伪造的）" end
+		return true
+	end
+
+	local function proofNetwork()
+		if type(game.HttpGet) ~= "function" then return "无 game:HttpGet" end
+		local url = "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/README.md?v="
+			.. tostring(math.floor(os.clock() * 1000) % 100000)
+		local ok, body = pcall(function() return game:HttpGet(url) end)
+		if not ok then return "请求失败：" .. tostring(body):sub(1, 60) end
+		if type(body) ~= "string" or #body == 0 then return "返回为空" end
+		local clean = tostring(body):gsub("%s", "")
+		if not clean:find("禁止更改脚本署名", 1, true) then return "内容与仓库不一致（被拦截或喂了假数据）" end
+		return true
+	end
+
+	for _, t in ipairs({
+		{ "__namecall 拦截实证", proofHookMeta },
+		{ "引擎 C 函数钩子", proofHookCFunc },
+		{ "getgc 堆身份核对", proofGcIdentity },
+		{ "网络回源核对", proofNetwork },
+	}) do
+		local ok, res = pcall(t[2])
+		local pass = (ok and res == true)
+		add(R.Inject, t[1], pass, ok and res or res)
+	end
+	local injectOk = 0
+	for _, d in ipairs(R.Inject) do if d.ok then injectOk = injectOk + 1 end end
+	local injectA = R.Inject[1] and R.Inject[1].ok
+	local injectB = R.Inject[2] and R.Inject[2].ok
+	local injectSide = (R.Inject[3] and R.Inject[3].ok) or (R.Inject[4] and R.Inject[4].ok)
+	R.Executor = (injectA == true) and (injectB == true) and (injectSide == true)
+
+	-- ================= 第 1 层：Roblox 客户端本体 =================
 	local function probeInstance()
 		local p = Instance.new("Part")
 		if typeof(p) ~= "Instance" then error("typeof 不是 Instance") end
 		if p.ClassName ~= "Part" then error("ClassName 不对") end
-		if typeof(p.Size) ~= "Vector3" then error("Size 不是 Vector3") end
 		p.Size = Vector3.new(4, 1, 2)
 		if math.abs(p.Size.X - 4) > 1e-3 then error("属性写入无效") end
 		p.Anchored = true
@@ -3904,13 +3997,12 @@ local EnvCheck = (function()
 		return true
 	end
 	local function probeMath()
-		if math.abs((Vector3.new(0, 10, 0) - Vector3.new(0, 0, 0)).Magnitude - 10) > 1e-4 then error("Vector3 长度错误") end
+		if math.abs((Vector3.new(0, 10, 0)).Magnitude - 10) > 1e-4 then error("Vector3 长度错误") end
 		local c = CFrame.new(1, 2, 3)
 		if math.abs(c.Position.X - 1) > 1e-4 or math.abs(c.Position.Z - 3) > 1e-4 then error("CFrame 错误") end
 		local u = UDim2.new(0, 100, 0, 50)
 		if u.X.Offset ~= 100 or u.Y.Offset ~= 50 then error("UDim2 错误") end
-		local col = Color3.fromRGB(10, 20, 30)
-		if math.abs(col.R - 10 / 255) > 1e-3 then error("Color3 错误") end
+		if math.abs(Color3.fromRGB(10, 20, 30).R - 10 / 255) > 1e-3 then error("Color3 错误") end
 		return true
 	end
 	local function probeHeartbeat()
@@ -3949,125 +4041,79 @@ local EnvCheck = (function()
 	}) do
 		local ok, res = pcall(t[2])
 		local pass = (ok and res == true)
-		add(R.Details, t[1], pass, pass and nil or tostring(res))
+		add(R.Engine, t[1], pass, ok and res or res)
 	end
-	local engineOk = 0
-	for _, d in ipairs(R.Details) do if d.ok then engineOk = engineOk + 1 end end
-	R.Roblox = engineOk >= 4
+	R.Roblox = okCount(R.Engine) >= 4
 
-	-- ---------- 第二层：执行器“有实” ----------
-	local function hard(name, fn, memory)
+	-- ================= 第 2 层：辅助信号（只做参考，不参与判定） =================
+	local function hard(name, fn)
 		local ok, res = pcall(fn)
 		local pass = (ok and res == true)
-		add(R.Hard, name, pass, pass and nil or tostring(res))
-		if pass and memory then R.MemoryProof = true end
+		add(R.Hard, name, pass, ok and res or res)
 	end
-
-	hard("getgc 内存表", function()
+	hard("getgc 条目数", function()
 		if type(getgc) ~= "function" then return "无 getgc" end
-		local t = getgc(true)
-		if type(t) ~= "table" then return "返回不是 table" end
 		local n = 0
-		for _ in next, t do n = n + 1 if n > 500 then break end end
-		if n <= 500 then return "条目过少(" .. n .. ")，疑似空壳表" end
+		for _ in next, getgc(true) do n = n + 1 if n > 500 then break end end
+		if n <= 500 then return "条目过少(" .. n .. ")" end
 		return true
-	end, true)
-
+	end)
 	hard("getconnections 信号", function()
 		if type(getconnections) ~= "function" then return "无 getconnections" end
 		local list = getconnections(game:GetService("RunService").Heartbeat)
 		if type(list) ~= "table" or #list == 0 then return "Heartbeat 连接为空" end
-		local one = list[1]
-		if type(one) ~= "table" and type(one) ~= "userdata" then return "连接对象异常" end
-		local okFn, fnv = pcall(function() return one.Function end)
-		if not okFn or fnv == nil then return "拿不到 Function" end
 		return true
-	end, true)
-
-	hard("getrawmetatable 元表", function()
-		if type(getrawmetatable) ~= "function" then return "无 getrawmetatable" end
-		local mt = getrawmetatable(game)
-		if type(mt) ~= "table" then return "元表不是 table" end
-		if type(setreadonly) == "function" then pcall(setreadonly, mt, false) end
-		local idx, nc = rawget(mt, "__index"), rawget(mt, "__namecall")
-		if type(setreadonly) == "function" then pcall(setreadonly, mt, true) end
-		if type(idx) ~= "function" then return "__index 不是函数" end
-		if type(nc) ~= "function" then return "__namecall 不是函数" end
-		return true
-	end, true)
-
+	end)
 	hard("debug 闭包内省", function()
 		if type(debug) ~= "table" or type(debug.getupvalue) ~= "function" then return "无 debug.getupvalue" end
-		local marker = "ER47_ENV_PROBE"
+		local marker = "ER47"
 		local function probe() return marker end
 		local nm, val = debug.getupvalue(probe, 1)
-		if nm ~= "marker" then return "upvalue 名不对：" .. tostring(nm) end
-		if val ~= "ER47_ENV_PROBE" then return "upvalue 值不对" end
+		if nm ~= "marker" or val ~= "ER47" then return "读不出闭包变量" end
 		return true
-	end, true)
-
+	end)
 	hard("newcclosure 调用", function()
 		if type(newcclosure) ~= "function" then return "无 newcclosure" end
 		local f = newcclosure(function(a, b) return a + b end)
-		if type(f) ~= "function" then return "返回不是函数" end
-		if f(2, 3) ~= 5 then return "调用结果不对" end
+		if type(f) ~= "function" or f(2, 3) ~= 5 then return "调用结果不对" end
 		return true
-	end, false)
-
+	end)
 	hard("loadstring 动态执行", function()
 		if type(loadstring) ~= "function" then return "无 loadstring" end
 		local f = loadstring("return 6*7")
-		if type(f) ~= "function" then return "编译失败" end
-		if f() ~= 42 then return "执行结果不对" end
+		if type(f) ~= "function" or f() ~= 42 then return "执行结果不对" end
 		return true
-	end, false)
-
-	hard("hookfunction 自测", function()
-		if type(hookfunction) ~= "function" then return "无 hookfunction" end
-		local function target(x) return x end
-		local hooked = hookfunction(target, function(x) return x * 2 end)
-		local got = target(5)
-		pcall(function()
-			if type(restorefunction) == "function" then restorefunction(hooked) end
-		end)
-		if got ~= 10 then return "钩子未生效(" .. tostring(got) .. ")" end
-		return true
-	end, false)
-
+	end)
 	hard("getgenv 全局穿透", function()
 		if type(getgenv) ~= "function" then return "无 getgenv" end
 		local t = getgenv()
 		if type(t) ~= "table" then return "返回不是 table" end
-		t.__ER47_ENV_PROBE = 12345
-		local back = getgenv().__ER47_ENV_PROBE
-		t.__ER47_ENV_PROBE = nil
-		if back ~= 12345 then return "写入后读不回" end
+		t.__ER47_PROBE = 12345
+		local back = getgenv().__ER47_PROBE
+		t.__ER47_PROBE = nil
+		if back ~= 12345 then return "写入读不回" end
 		return true
-	end, false)
-
+	end)
 	R.Total = #R.Hard
-	for _, h in ipairs(R.Hard) do if h.ok then R.Passed = R.Passed + 1 end end
-	R.Executor = R.Passed >= 3 and R.MemoryProof
+	R.Passed = okCount(R.Hard)
 
-	-- 名字只用于显示，可能是假的
+	-- 名字只显示，不参与判断
 	local okn, nm = pcall(function() return identifyexecutor() end)
 	if not (okn and type(nm) == "string" and #nm > 0) then
 		okn, nm = pcall(function() return getexecutorname() end)
 	end
 	if okn and type(nm) == "string" and #nm > 0 then R.Head = nm .. "（名称可伪造）" end
 
-	local function countOk(list)
-		local n = 0
-		for _, d in ipairs(list) do if d.ok then n = n + 1 end end
-		return n
+	local firstFail = ""
+	for _, d in ipairs(R.Inject) do
+		if not d.ok then firstFail = d.name .. "：" .. tostring(d.why or "失败") break end
 	end
 	if not R.Roblox then
-		R.Verdict = string.format("❌ 不是真 Roblox 客户端（引擎探针 %d/5）", countOk(R.Details))
+		R.Verdict = string.format("❌ 不是真 Roblox 客户端（引擎 %d/5）", okCount(R.Engine))
 	elseif not R.Executor then
-		R.Verdict = string.format("❌ 伪执行器/普通客户端（硬证明 %d/%d，内存级%s）",
-			R.Passed, R.Total, R.MemoryProof and "有" or "无")
+		R.Verdict = string.format("❌ 假注入器（注入实证 %d/4）%s", injectOk, firstFail ~= "" and ("｜" .. firstFail) or "")
 	else
-		R.Verdict = string.format("✅ 真执行器 %s｜硬证明 %d/%d", R.Head, R.Passed, R.Total)
+		R.Verdict = "✅ 真注入器 " .. R.Head .. "｜注入实证 " .. injectOk .. "/4"
 	end
 	return function() return R end
 end)
@@ -4076,28 +4122,24 @@ local MiscEnv = TabMisc:AddSection({ Name = "环境检测" })
 local EnvLabel = MiscEnv:AddLabel("环境检测：未运行")
 local function RunEnvCheck(silent)
 	local r = EnvCheck()
-	local lines = { "[环境检测] " .. r.Verdict, "[环境检测] Roblox=" .. tostring(r.Roblox) .. " 执行器=" .. tostring(r.Executor) }
-	for _, d in ipairs(r.Details) do
-		table.insert(lines, string.format("[环境检测] %s %s%s", d.ok and "OK" or "NG", d.name, d.why and ("｜" .. d.why) or ""))
+	local lines = { "[环境检测] " .. r.Verdict }
+	local function dump(tag, list)
+		for _, d in ipairs(list) do
+			table.insert(lines, string.format("[环境检测] %s %s·%s%s", d.ok and "OK" or "NG", tag, d.name, d.why and ("｜" .. tostring(d.why)) or ""))
+		end
 	end
-	for _, h in ipairs(r.Hard) do
-		table.insert(lines, string.format("[环境检测] %s %s%s", h.ok and "OK" or "NG", h.name, h.why and ("｜" .. h.why) or ""))
-	end
+	dump("注入", r.Inject); dump("引擎", r.Engine); dump("辅助", r.Hard)
 	for _, t in ipairs(lines) do print(t) end
 	pcall(function() EnvLabel:Set(r.Verdict) end)
 	if not silent then
 		pcall(function()
-			OrionLib:MakeNotification({
-				Name = "环境检测",
-				Content = string.format("%s｜引擎 %d/5｜硬证明 %d/%d", r.Verdict, (function() local n = 0 for _, d in ipairs(r.Details) do if d.ok then n = n + 1 end end return n end)(), r.Passed, r.Total),
-				Time = 8,
-			})
+			OrionLib:MakeNotification({ Name = "环境检测", Content = r.Verdict, Time = 8 })
 		end)
 	end
 	return r
 end
 MiscEnv:AddButton({ Name = "★ 检测当前环境", Callback = function() RunEnvCheck(false) end })
-MiscEnv:AddButton({ Name = "清掉检测标记", Callback = function() pcall(function() if getgenv then getgenv().__ER47_ENV_PROBE = nil end end) OrionLib:MakeNotification({ Name = "环境检测", Content = "测试标记已清理", Time = 3 }) end })
+MiscEnv:AddButton({ Name = "打印完整检测报告", Callback = function() RunEnvCheck(true) end })
 task.delay(2, function() pcall(function() RunEnvCheck(true) end) end)
 
 OrionLib:Init()
