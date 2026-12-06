@@ -16,7 +16,7 @@ local CONFIG = {
         Lines = {
             "所有脚本统一从这里进：点一次加载，同一地址不会重复执行",
             "失败可直接再点一次重试",
-            "Orion / WindUI 窗口标题为 ER SCRIPT · 主线，与下方独立版区分",
+            "Orion / WindUI 战斗页都有「加载反NPC」，Orion 版开场会弹 15 秒提示",
         },
     },
 
@@ -30,18 +30,18 @@ local CONFIG = {
     -- Item 支持字段：Name(必填) / Url(必填) / Icon / Note(备注，会拼到按钮文字后)
     Sections = {
         {
-            Name = "致命猿猴 · v1.8.7",
+            Name = "致命猿猴 · v1.8.11",
             Items = {
                 {
                     Name = "Orion 版",
                     Url  = "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/orion.lua",
-                    Note = "主线 · 155KB",
+                    Note = "Orion · 154KB",
                     Icon = "shield",
                 },
                 {
                     Name = "WindUI 版",
                     Url  = "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/windui.lua",
-                    Note = "v0.3.15 · 176KB",
+                    Note = "v0.3.19 · 179KB",
                     Icon = "star",
                 },
                 {
@@ -71,6 +71,24 @@ local CONFIG = {
                     Url  = "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/Script/%E6%9C%80%E6%96%B0%E7%9A%84%E8%87%B4%E5%91%BD%E7%8C%B4%E5%AD%90111.lua",
                     Note = "ER SCRIPT · 72KB",
                     Icon = "skull",
+                },
+                {
+                    Name = "money.lua",
+                    Url  = "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/money.lua",
+                    Note = "刷钱 · 102KB",
+                    Icon = "zap",
+                },
+                {
+                    Name = "godmode.lua",
+                    Url  = "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/godmode.lua",
+                    Note = "无敌 · 37KB",
+                    Icon = "shield",
+                },
+                {
+                    Name = "Below.lua",
+                    Url  = "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/Below.lua",
+                    Note = "固定在NPC下方 · 11KB",
+                    Icon = "map",
                 },
             },
         },
