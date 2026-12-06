@@ -109,8 +109,11 @@ local OrionLib = (function()
         skull          = "rbxassetid://7734068338"
     }
 
+    -- 取不到图标时的最终兜底（Orion 库原值）
+    local DEFAULT_ICON = "rbxassetid://7734053426"
+
     local function GetIcon(IconName)
-        if type(IconName) ~= "string" then return "" end
+        if type(IconName) ~= "string" then return DEFAULT_ICON end
         if IconName:find("rbxassetid://") or IconName:find("rbxthumb://") or IconName:find("http") then
             return IconName
         end
@@ -118,7 +121,7 @@ local OrionLib = (function()
         if Alias and Icons[Alias] ~= nil then return Icons[Alias] end
         if Icons[IconName] ~= nil then return Icons[IconName] end
         if FallbackIcons[IconName] ~= nil then return FallbackIcons[IconName] end
-        return "rbxassetid://7734053426"
+        return DEFAULT_ICON
     end
 
     local Orion = Instance.new("ScreenGui") 
