@@ -1,3 +1,10 @@
+-- 启动静默：构建期的回调通知全部丢弃，只留开场一条
+_G.__wuiQuiet = true
+
+-- ===================== 启动卡（WindUI 分支专用） =====================
+-- 右下角小卡片：显示加载阶段 / 缓存命中 / 来源 / 耗时，成功后自动淡出
+-- 不依赖任何 UI 库，纯 Instance 构建；CoreGui 被禁时自动退到 PlayerGui
+
 local function CreateStartCard()
 	local Players = game:GetService("Players")
 	local TweenService = game:GetService("TweenService")
@@ -455,6 +462,7 @@ local function BuildOrionShim(WindUI)
 
 	--＝＝＝＝＝ 通知 ＝＝＝＝＝
 	local function pushNotify(title, content, duration)
+		if _G.__wuiQuiet then return end
 		local cfg = {
 			Title = tostring(title or "提示"),
 			Content = tostring(content or ""),
@@ -2661,7 +2669,7 @@ local Window = OrionLib:MakeWindow({
 
 local HomeTab = Window:MakeTab({ Name = "主页", Icon = "home" })
 local H_Left, H_Right = HomeTab:AddSection({ Name = "快捷功能" }), HomeTab:AddSection({ Name = "系统状态与信息" })
-H_Left:AddLabel("当前版本：v1.8.11 / wui v0.3.19（ER 全透视 / 防摔倒 / 无敌外链 / 怪物逼近提醒）")
+H_Left:AddLabel("当前版本：v1.8.12 / wui v0.3.20（ER 全透视 / 防摔倒 / 无敌外链 / 怪物逼近提醒）")
 H_Left:AddLabel("🌟 此脚本由 AI 配合制作，不要倒卖，已停止开源")
 H_Left:AddButton({ Name = "一键复制作者 UID", Callback = function() local ok = pcall(function() setclipboard("3493115679738813") end) if ok then OrionLib:MakeNotification({ Name = "复制成功", Content = "作者 UID 已复制！", Time = 4 }) else OrionLib:MakeNotification({ Name = "复制失败", Content = "执行器不支持剪贴板。", Time = 4 }) end end })
 H_Left:AddButton({ Name = "一键重进当前服务器", Confirm = "会重连当前服务器，确定重进？", Callback = function() OrionLib:MakeNotification({ Name = "服务器", Content = "正在尝试重新连接...", Time = 3 }) task.wait(1) game:GetService("TeleportService"):Teleport(game.PlaceId, LocalPlayer) end })
@@ -4623,6 +4631,18 @@ task.spawn(function()
 end)
 
 OrionLib:Init()
+
+-- 构建结束，解除静默；之后只剩开场这一条
+task.delay(1.2, function()
+    _G.__wuiQuiet = false
+end)
+
+-- 开场提示：UI 出来之后只弹这一次，持续 15 秒
+task.delay(1.5, function()
+    pcall(function()
+        OrionLib:MakeNotification({ Name = "ER SCRIPT", Content = "ER_47 is not gaygay🤔", Time = 15 })
+    end)
+end)
 
 
 -- ===================== 外观（主题 / 毛玻璃 / 对话框演示） =====================
