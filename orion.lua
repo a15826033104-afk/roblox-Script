@@ -21,6 +21,15 @@ if not success or not OrionLib then
     return
 end
 
+-- ===== 启动静默：界面构建时开关会拿默认值跑一遍回调，别让它一进游戏就刷一屏通知 =====
+local __startupQuiet = true
+local __realNotify = OrionLib.MakeNotification
+OrionLib.MakeNotification = function(a, b)
+    local cfg = (type(b) == "table") and b or a
+    if __startupQuiet then return end
+    return __realNotify(OrionLib, cfg)
+end
+
 OrionLib:MakeNotification({ Name = "加载成功", Content = "云端 UI 引擎已就绪，0 秒启动！", Time = 5 })
 
 -- ===================== 核心功能服务 =====================
@@ -1896,7 +1905,7 @@ local Window = OrionLib:MakeWindow({
 
 local HomeTab = Window:MakeTab({ Name = "主页", Icon = "home" })
 local H_Left, H_Right = HomeTab:AddSection({ Name = "快捷功能" }), HomeTab:AddSection({ Name = "系统状态与信息" })
-H_Left:AddLabel("当前版本：v1.8.11（ER 全透视 / 防摔倒 / 无敌外链 / 怪物逼近提醒）")
+H_Left:AddLabel("当前版本：v1.8.12（ER 全透视 / 防摔倒 / 无敌外链 / 怪物逼近提醒）")
 H_Left:AddDropdown({
     Name = "界面主题",
     Options = { "深蓝", "紫罗兰" },
@@ -3869,8 +3878,13 @@ end)
 
 OrionLib:Init()
 
+-- 构建结束，解除静默；之后只剩开场这一条
+task.delay(1.2, function()
+    __startupQuiet = false
+end)
+
 -- 开场提示：UI 出来之后只弹这一次，持续 15 秒
-task.delay(0.4, function()
+task.delay(1.5, function()
     pcall(function()
         OrionLib:MakeNotification({
             Name = "ER SCRIPT",
