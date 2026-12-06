@@ -1,1070 +1,193 @@
-local players = game:GetService("Players")
-local runService = game:GetService("RunService")
-local tweenService = game:GetService("TweenService")
-local userInputService = game:GetService("UserInputService")
-local v1 = setmetatable
+local Players = game:GetService("Players")
+local RunService = game:GetService("RunService")
 
-local v2 = v1({
-  yW = {
-    "wfzZv7==", "nIQl5U8fo77=", "5OSOU2FbiNF6", "hn1n", "ev66Rx==", "x2zZIx0=", "i7==",
-    "iqJZHNo=", "7NzH", "O3cdSo==", "LUwI0jx=", "BMUdjo==", "Krhz", "cbwNjX7UXMVg1Ko=",
-    "9Hbm8BDXqeYdko==", "wwpm", "QIwg", "5ST0", "7i5WYD8Tlmgp", "qad87sfDCoHUVqPcYtX0Go==",
-    "+P0D", "KuAv", "mOhoPo==", "EJCb3w6msZM=", "kk+BpntrvS7=", "WwKXACvdJN9M0e4H", "UI2r",
-    "6JMf", "iYpCH21XJqoMpJgT", "rMBBb7==", "AX/eB27phyGrZsbZKm9b37==", "stbfjxRWKCGJttSc6m3L",
-    "s5/uk8ooToRr", "qgCAf1Nm", "HYkUJWqVgo==", "y4sdH6b=", "wlFN5IjWvm5u", "5FfWvA7x",
-    "4380qo==", "rWxu", "58qS57==", "yZAgMhmok2o=", "dBcdmYPc6h4DLsmxJf6cbQDHRzKr57==",
-    "gtAS5gznFOqPvOf=", "IZoxetbH", "xW64W7==", "KBgVWlncaVE4gN7=", "yHKInLEWOc7n16sPGno=",
-    "AVfFJYawOyh=", "SDgI", "Y+Db", "sWFucR==", "IpCK1R==", "ig9Igx==", "Lclk", "aQTU",
-    "+ZhApMUinmb=", "bXNc57==", "5m3uvGh=", "bYBL", "VksB5DOr07==", "t7BS", "Bc/yJo==",
-    "YqOPRo==", "YJzvHPlovaAUYgvg0bc=", "GuK+", "TXOeQIkPWx==", "Ho/La5xRVHo=",
-    "ylNhEKqLCKZbv6WDfx==", "k4EG+bU=", "Qsxcgo==", "0kZ6vCeux9fJiryO8o==", "KR==",
-    "8RrtVc5vwffQcwYRQ+Sf3o==", "oNUq0jd/a7iuno==", "9Hza", "o4Lgb4Kcbo==", "cgO277==",
-    "ajfyC+4CR0p/yGWQYVh=", "vKOyNx==", "KMoNBx==", "ao==", "R/MdxtJSZRhr+a0=",
-    "QPvsIBlOOptwlvZdXDy6Fx==", "l4tteAUg9XTb35Df", "Xo==", "ArbKYMw+WQZt", "iDa+Q0pO",
-    "Xa9iTR==", "yHnnEHzhbgJYztZ7b7==", "pgPX", "mmGMy8YDZRQZ", "/Lr=", "lfUzW1PgM+2=",
-    "ZGypLNVGpRofnppXh2e0jR==", "pB49", "zSLwsx==", "T0C3uo==", "HBtS", "EISuImR65cc8UGWJvGf=",
-    "nccIaA3u", "cUV6nOMniL++Uo==", "TzcOefK=", "zV49MupI", "igyJ", "4ilrCbPiVAh=", "oDzR",
-    "IqL+aTP5xprRdz+7G5lTFR==", "B7ipWPr=", "tSqR", "PGtO+KhT", "tGRf", "OtTa", "tFMP", "Nz0C",
-    "ANR0", "p/qp", "p9i17h2trn5P3Du91ULb3dZQ5F2=", "FN20w1NJHasVubHlf/0=", "eBQ/8wOZlx==",
-    "5IU0Cm2jrwwfCln3yab=", "Es8l", "9wOUG+V4gmnypwh=", "h8meN1g2+7==", "BONWVmy8", "TpLA",
-    "+q1qY7==", "0cSvwR==", "yNLF", "7SfbYI0=", "xFzt", "Y8Sm", "fALBAbioV7==", "pNvp",
-    "ZvD/Cx==", "b8nnUo==", "IK5RCHFWw8wYilNObo==", "ToEG57==", "Jusm+LU=",
-    "wNJpvLNnF6qfHcnIr7==", "hUYp1kEvn+7GTHZfA7==", "58ij2/nKt7==", "S2JtI+Ey+FwgyR==", "z8Hq",
-    "Sw4gjWk6go==", "N6/+MNSd", "cCJwB/x=", "sMno", "fHz+9x==", "s3lQORF7PG2=", "wmwLFOAYro==",
-    "75guI9cdCv7/LR==", "zOw6FlWuC7==", "XYpP", "6tbs+x==", "xmBV3FUU", "sR==",
-    "9tgPfpBZG1byY7==", "78ATvGWH5gqt5IjL57==", "X58P", "CyW1AuveMJE184r=", "wJSQ", "57KYFLb=",
-    "OlwkzeSN", "dqAf6xN9R2r=", "6R==", "l9Hb658b", "UtK0r8Amz6fGUlW9", "h/1zWD7Rh0/X3DHuRcpt",
-    "yw7REOFDbGzHCOWg5OT=", "EfF6+hHHa1z05Oy/vR==", "1dUCOE2t5LpATCkzb4CR", "4WNtL1YTU81s",
-    "y+EEyo==", "PgEmo/b=", "5ONK5lZwFK3EHfNfzI2=", "TdBQH6lTkEM=", "ZcjPQikAB1abzkiCu8KdF7==",
-    "H6yY5wUGQfZswHwg", "or8pnt76Q0kIutf=", "UoPS/2t/V7oXQWpuY9B/eJypLuh=", "xUea", "xQ6h",
-    "vAWmQu3nyXKPO6vtUxuI0o==", "KN74", "7GWNbgzN", "82y+CR9MZx==", "WJRCZAbsPnh5",
-    "N1WEoM4IxpWEOz2NqR==", "UNwBHLJezfK8vIt8yff=", "QX0S0AbshWLnnfVlccPYsyoa7E4ZcR==",
-    "QUSlwNB1eiFRRx==", "RWSKmUxXbGo=", "ypaIPWgtFprkzo==", "rcNDCIZKfNz1vLqtvo==",
-    "jj3VinsoY7==", "UGzYQIjX", "bW2HloNHTZxR", "PSp=", "rHnuHXNqyf3eH85gr7==", "kkuwzx==",
-    "kDKlxVb=", "goTF", "2a0Q", "pIwNmZ/7N3ci6AE5EdjeKo==", "7+QYzt4om8OHQkEn+zTx",
-    "r4PoTj2x+rCMMlK=", "4veYHNIkVBYih95kfokeb7==", "7VfSNNcZxmNq3Z7c", "SZ+2VVSIyUXFGeK=",
-    "rg+X", "BNAf", "b8ADb8qc", "vah=", "104ZUuPvD7n3Jgvy6mKaAR==", "+m1oPo==", "QJlaPR==",
-    "X0mf2UGgjo==", "KDa4c7==", "m/Cd+4JsREntjo==", "yR0qqpeqto==", "xKZP57==", "F6qa",
-    "COZkwLJrbmAwicNJ5x==", "GqbnWpGBl8e8bo==", "cREXDx==", "tXh=", "OSPAHPXmhF52K7==",
-    "AKCkV0Jdrc4Tp8Ph", "w9GDEbdR", "YGK8S0F6zx==", "JNDl", "r200EOAwFKSsrO5IHO0=",
-    "F2T8HOZSFXZlH8FnF6f=", "1EScq2RkRWXvpx==", "uV4sd7==", "AnisPYN2q7==", "vaK=",
-    "gtAZvmzNCx==", "vXyzCaw2FtZDiIzY", "rJ5+KxM=", "Tc/fwVP+2Pa/", "dzj4", "oA5mYMEzjYiR37==",
-    "Ex==", "weibtNlJUuZu4o==", "oYDG", "MICay55H9HgACGS0NCHUI2mMwo==", "0oDTnch74HU0NfPxcQwC",
-    "L0bk4cKthfFOFpJp", "pIlF", "G3QX9o==", "z6rjCmtSzqFj7Hqzfo==", "UOqZUXr=", "h3qfYR==",
-    "gtAT5I0=", "AZopfVYZg7==", "NbEgq8cbroOA/AOxwgQOwgr=", "FmzNvGJOFK3IQOKYFR==",
-    "VgZMsEpXmD3kJ05R3qWsvqR=", "rU92", "NhukXxClWTzg", "AXfk2y/mRyv6mRUWU4FnT4TXNRo=", "XxBA",
-    "WJaj9e+eUo==", "W+YQQnNunHg1ox==", "U8wcvIwcbgznbm3N", "78ATvGh6", "YOTwagK=",
-    "dQFoe7jQduK=", "yI0BlVzNWR==", "0RU/5yxhK1ws3HEEcAk+Ux==", "FlNR5IAm", "5gWYvGh=",
-    "UmqD5OAS", "Y0iDKbCQZrBErMrVeqLBvzv8ERHkHSBSixNLOvLOr7t1OKNKKx/hx7==", "9kuq5FmfDch=",
-    "i+em", "RzJfP7c=", "AtyobXmjPXWvW2r7zJEvuR==", "pNLkOSsEHnG/HLJd+80=", "+2tMmVSgb4bL",
-    "MQ/YQsWJ/emIwbDNMIthHx==", "UmwSvG5N", "LXiNzx==", "fgM=", "ha+/6tHh2/9A",
-    "IIN75HJ8v8yIFOc3", "r6Nr7LW7QmWr58fjFLU=", "rLTylaFBZdh=", "pTVp/YlQ", "Jw/N1AXBHiM=",
-    "bLUrER==", "LJjy4XzLQyALfSgMGzfmeR==", "ddOQnswPm7==", "eNgNXx==",
-    "Ie1pHB9jsIO1siXtLGB7S9hjoh0oTR==", "gT73bwhM", "GBcHqaC2UxJgBxiRvJNNbeNyjdFRQAP/wUp=",
-    "+0UmzZDQUlW2CDQKPwZuLz2RDS5fm7==", "SOMdGFlnWwNVf+pwwVdvuo==", "Jl+wVM+e1Qp=", "dtmv",
-    "+RKw", "Mjewgpr1W7==", "+M7JAR==", "yAJhBH8LNR==", "zIjtv7==", "8+JsYvrHpx7=", "534sZ+p=",
-    "NqkPvn2dHoVgn6ar", "QgJnQgW6", "z8wcf8wYFmNL57==", "Pk8l4nC8w7==", "hcJkCEKu0YU=",
-    "w8qZFx==", "anp+GR==", "yzZy0sy3", "iwnwz2z9IIjbCLqc", "zmND5K5ZUXyc78nZvOzB52yTbgy6",
-    "UKh7", "/KkKCWd5gmu2Xx==", "QwC5", "JQQKXq7tAoqfNSb=", "0LyJ2dhrVo==", "hB2H9x==",
-    "fm2Ywf5HC2W9HqJ8iR==", "7IS85gf8QgwsiXzeyo==", "d8i/R7YpqCOw7ENAILzRSx==", "ix==",
-    "sXI1OR==", "bfWPUGJpyt5iztJh", "xWKd", "58wc58wDFo==", "rwyKzLwercqnUO5b", "MK9sBa7XKR==",
-    "T+ega3QFS4no2np19LT=", "7IWlwmAiC2o3r22YbmU=", "tMSIzOTfS8T=", "Rn2V", "cbK0Cvdt3TeC",
-    "WYauMR==", "Q3uy/MyL", "p0bicFDc7z6+CX7ilf/PAkX15g3mFo==", "KKk9SWf=", "9hiKsBqP8tf=",
-    "OCcB/l7+Mfx=", "SqDfxo==", "YUWkn7==", "zmND5K5ZUXyc78nZvO7=", "dwl+Cqp=", "zY5W", "8y/i",
-    "76Jsv2FrztqEyKwTiab=", "Mb4R5vHy/Ww3PR==", "HsWj", "5mAYvIqc", "U8wcQON25OwDUlWuUOwYFl2=",
-    "jDmj", "6mhz", "0sNLLhYxUhOeS8r=", "AphilOw11Ami", "4rkyXSTe6uU=", "7y50", "C83x2G0=",
-    "9CFq7jEd", "", "iUWsOXcx", "H8WwvGJQfao8zL70", "hF0BsR==", "8plk", "kv4cD8Qg2zIfJJm0216i",
-    "1SGmSxfVyA0H6y8aUt4yXo==", "fwlyFo==", "KJpUp/5a6x==", "OwpiawCN06JfHsUH",
-    "KaD+LfAY+bdFK93La7==", "f8wc7gzcUmNPFgzN", "rKzlCwnrF6qjU2za", "w8qZFK5uU2ypQI32", "aCcQ",
-    "eWIq6jYhquM=", "gIK3a7J4wjVrcbg/YZgcP+RYi7frlcIm1ksd5iRu6rp=", "MBST", "hON/",
-    "iVCFJzBP1A+S27==", "frSL+m3D4zb7DKwa", "ID3DYrnlD/CLB6CvPK2=", "BOp=", "PTABSaJkp/GQEIK=",
-    "U+QYe50=", "oQ/7", "IIR8vKATf8j2imFpUo==", "G54pssTIh7==", "MdSH9R==", "vlJtIgZPQXyyFgwL",
-    "z8wc78nZvOzY5I0=", "ecxp", "iaqHFlK0UHWzzmNOyx==", "5Y46nR==", "V5kP", "FjPRKKQwamR=",
-    "+u8iG2Danv0Iut+sIylg6aRc0MR=", "QNfji8c3CqnDr7==", "UxpZ", "rGmJ87==",
-    "ljlR6ktWxSWzemHG8MaZYo==", "iIj6FOqDb8f=", "niq/eQBky/K=", "vIqcQx==", "0AfV",
-    "RQCiZKaPAZgQlEJnqkzn", "Q0Ug", "hfNaOCZkGUclLRDoHXH2a7==", "nboT",
-    "dGyTvGguJEaA09dAST5EPx==", "jZ39", "XQ2ox6WOJw3+voYChQ2hVXo=", "wjLu2zwq",
-    "jAxoA1WfD1aaEyR63OsWeo==", "YyUwHXL+/I3qd7==", "yyiT1ubt", "UtN1GxX9MNhAHsmYey+R", "+KpE",
-    "flMJIR==", "gtAXbR==", "wo==", "aV2dWtDmLB79/o==", "aERwi1FT5wJjB/EWxoV3SVo=",
-    "SkLiXKS3rhwoknm46ucg", "wiVX3NENpfY6", "FGyu7mSzyOtYF6wgbR==", "odsPRzULeZf=",
-    "yvVvGBdwwHwnNykVJruU+mtwuzk2OqT=", "QOwrvmwKw6JaiazLH7==", "ncwp7o==", "YMhx0R==",
-    "qEnK5YY6Q7==", "jQiXfz+R", "dtFeXsDd", "UOynvOR=", "OYfVER==", "RGDOC7==", "o4my",
-    "8WtxU1C7qR==", "4LNk", "rXnfF/7FALgveAh=", "SFCymjX9nL7=", "58tnFOyp", "/TZQx2IeQ/zH",
-    "HMCBtaRb", "zw1JTt4vEReH+o==", "CwNOCwqlr2yTyNnRrfM=", "K8WWltvn", "LGMwF6KsUhBR4zDJ",
-    "Rr+7", "ivWObCJSwgvSq7==", "ax7Nix==", "fcr3bmwJEKqIfLyuw8K=", "6sEFp2HAn01LsP+sXYrx",
-    "4ztpex==", "8CgL", "Pr6gk0MNs4A8IhrpJ7fP", "RAov17==", "UIAHrHJHF8yywcKR", "T2xc",
-    "XmpeDBzV7ot1Fy72OcU=", "7sxAG4q3PybsQdI0qxfDOHX3F4HvHR==", "7sYJb1KbAw0=",
-    "rJ5slwt97RswLJuJ", "FOA6FlWZvmU=", "fR1qQ5e+OKb=", "Cl2E", "78qDb8wT", "CJETwpvW",
-    "QOAYrcAzrNWsUg7j", "xDEfHxBYvdlTe/0UnZBu", "sLM3FQaoGd4g81H3tIVHMo==",
-    "hvP+6lBsL9Z8vlXwuR==", "FQ1qyRCWG8uYsiUt", "NmlgkfvC", "cSmVl7==", "kERO",
-    "WM1iV+lPhNegMrwHeYlJ", "jW9pPuv+4zzlpQdHa6Qm", "ml59", "U2CyJERzacd/UYK=",
-    "szGB9xwy0tfOIqrpv5+wlcAdnq8Kmx==", "cwJSTyNjjrm3kPqUOGDVtx==", "HDBq9Ls0mwRH", "5G1sNELQ",
-    "PDQBjtr0", "aYlIox==", "KxxGSVWf3Ncz", "NcyX6x==", "78ADvmwLFx==", "jV0os1khlTfu",
-    "FOqPvOf=", "T7FHOx==", "tWmcyF33oPb=", "iEQQbGDrRiKu77==", "wfzZvHh=",
-    "GDhvgpMEvMkeTDE9JMsQR7==", "CFg6", "Tzhk", "3uQMGnPLVdwe6u2YLx==", "ZXFn/ltF", "6X+g6QVp",
-    "IfZ8FNNJQ2F0CHJi", "CMK=", "z2bLs8d9qfkbbxGC2o==", "v7fwGSyRoir=", "zON6b8ADvmwLFx==",
-    "h0qMDHY7ZTP7kPzoV57=", "WHACUsjNnUvDNqWe", "NwA+Vx==", "LBhGW+RnwSP29i1Zf9Bz87==",
-    "5v7LuGUsK/bbOVvX28F/dx==", "M6o4e3mH", "1Kcb", "QyB5UPKt", "y3a75H8I4IgQCfibFJD9po==",
-    "z8wc7gzcUmNPFgzN", "7Zt2U+XE", "zAcyXnNF3o==", "fppAi6OoRnoDdf8Gg0HZdR==", "cLx=", "4Xp=",
-    "6QCsy7nc36JE6KAHo7HZ9i6H", "Ii1+pMUcR7M=", "oRIY", "T+q7", "ZeM5tfIa", "FOq6QR==",
-    "PvzZ1hnXX1f=", "IZmuFFhs3gaQ2x==", "+Q/8L6YJOIqeV14VniK=", "Gm4WSNKxcPXK+0R=", "93x/9/M=",
-    "szFS6u6w6Sh=", "Mb3H", "ySa5ro==", "78ATvGWH5gqt5IjL5fSNCgJuQIjc", "sWL92IAAr9rX95KVMbao",
-    "Ut+/", "WD9w", "Fx==", "yXSWZ5y2Jx==", "vOwD", "UQqqC4O5sjc0ZWK=", "VNcl6R==",
-    "DYNetaFr1GGFSI0FIxGIco==", "YYiZCEldxqb=", "fd+F2J7rvwy9L/4Ujj6H4x==", "TAQXXtDdIHDU",
-    "IawrQNJPwXfRwcqg7cU=", "Nnl8qNle570G+MJX", "7GK/kx==", "fO3nC7==", "eqcqO7==",
-    "PEllycsXnWrxQd5A2eKTrueRR2U=", "QIZBiLNYHgJwbNJB", "hCi8", "KFFH", "TzTwZjBhOeM=", "i7kd",
-    "sfeHAV3wipeTryQN+7==", "d41ez5rS", "/m5nh+zBZsam0x==", "ufKTldtQux==", "qf0gtx==",
-    "OXj7tsOo", "78r8HO3urLFSvlNy", "MiQD", "FZ7DMvYDWLmOpDSFvmgIPo==", "7PZuWx==",
-    "H2M65mb3UNJZim3z", "Y+kfBreNuj68V6CSXHhyYU1DZBlQm7==", "1mNzV2z/sF9OcwJpoHo=",
-    "/1l0D6ozdz9mnTWsx7==", "QPMRdk3++tZWVK0=", "6kLlLdkrwsSBEa4+EfT6", "go6EoFh=",
-    "xL4BBuZ97OEVRFEl", "WSHBx7==", "LIK=", "bIzUKHUsZo==", "uU8T1Q6ptSK=", "WGig",
-    "nlQjIMQsD42=", "zKTYbm5l7IFY", "XRx/wKEizgFxjx==", "gB9f",
-    "zH8Yjn6p9WoBhr6G8D536xOFvWNm2g8EE5GWF1gleC4UL7M=", "kcK6vRDGqzcO9fip", "NgtNhJNEHI4vb7==",
-    "pLXmkbZ1q3iZmo==", "iwyryffczKS2Ufqg", "XsLbd5MRUcRpwl4xwo==", "rPm/LkNbc+gUo5AHwgU=",
-    "DePIjLPhkahQ/lOkQIdY3jwIQgInao==", "ML+zmkvN8u2=", "IEfGfgHg", "Ttteg/kT", "BBKi",
-    "BfC7TZkJ7sJ6q4MspW3BIo==", "uoiERy302vww5x==", "HgYjQEMNQu7=", "3q4UNVsG", "QkoFounyBhf=",
-    "1iL/gH7=", "keol/3UGJRz9gHrY8ccmD7==", "FOADFItP5gh=", "Ap+ojvOl", "fDzLkhH4TtoF",
-    "bnP5E9wYDqij", "TR==", "E4IXZscwewtj/ZUamunBXhT=", "EPoN59pZEo==", "reBe", "AKwUnEr=",
-    "LRuNUWufbJ6AJKcf", "66zZBPDw1Ru+", "d4Ln", "27WlwjWNDLm171A4", "zrD4XCmr", "a3OqEhHqAl2=",
-    "3zuxFo==", "djTa", "lBBOkR==", "ELR2CzCy", "Q4Sjs7kU", "l89O", "xssE", "eyVrAgqrmfdf/o==",
-    "yS7/Q1Eu", "AefwqJ08", "H6zhianEIanm5gqJIfU=", "2Kv6", "trS4VTU=",
-    "3B1eTGSgzLmpqmtJJW4227==", "XDz4UX4uKRR=", "7jOXCD7=", "z8wczOw6b8wD5OqDFlr=",
-    "17dvsLRTxkGfD7==", "+v3eDsXE9RKLVDwFJO+NU9f=", "M9aKqbBVUWqXGig81x1j",
-    "JmiF6PsjA5gfVij97g7nJR==", "xa8d5Q3sbPgx", "S8ifzawNNR==", "695h", "INybf6q8rlK8iqWlfNo=",
-    "AzUorR==", "NTRmurfBT7+401pmBoo=", "YChaqZY1", "RPVlHkuLpwMcqKrCnx==", "Xnyr97==",
-    "x3a8uFlLGo==", "hCnrP7==", "UVHuR7==", "mnYwl/fv8Wc2", "QwZ8QOAiU8jywXJs", "S6r6",
-    "f8ZBi8FTfI3JzH5Jzco=", "wOFm", "FIjRbIyk", "v5BKl6GW7rPoPR==", "xXm3vx==", "IdbiGN/pNgcq",
-    "/PqvJx==", "kVVe", "eEAINc3TY687HNXeZZ2qoxKUlMLuSVVI2kVyuo8/XFb=", "7c76zOM0rIzt7cyIyNh=",
-    "I478y69RcAU=", "VUEg/o==", "wOqSUOwYhKzNFOwLFOw2h7==", "Eo==", "36uSlzVPXugpbpl1+E8MU7==",
-    "NSZbrPsJI6jWduf=", "RFRA/HeTPkPyJz2c", "Y70=", "fgNYIOw+Ignq52ALbIT=",
-    "iOarayuWu7qpMHYALE4GXR==", "5Gytbo==", "bHyNC2tt5gN8Cfwcb8M=", "1QbOjctQ779r", "wYPVso==",
-    "uu5kZYNpU0gjnv8ApOKuIR==", "cw3XQX/MzVp=", "gdusnKltZ733ucF2I+p=", "vXnwQH56w8Z9FqnewwU=",
-    "F8AYQGyRbIyN", "gcU=", "uPXS", "Ba3v", "rO5FlP2Sh9O0wO+OA1rDEo==", "xQQPUR==",
-    "clQHvmN2kj1uxeb=", "1wO6", "wimqb99Gba/eF0x=", "UEWWP3hBS+PVtzo=",
-    "z8wcfO3nCIwYzXWuvfypbgWnbGzNUo==", "OYURk7==", "+OSXpJld", "R8jQ4xCzMpMUYo==", "0UY1Dx==",
-    "cxNrv38RDCEQtxlStIHMPR==", "eeP/D0kw49a7xWYrvQIRw9c=", "jkSn",
-  },
-}, {
-  __index = function(object, key) return rawget(object, "yW") end,
-  __newindex = function(object2, key2, value) end,
-})
+local LP = Players.LocalPlayer
 
-for index, value2 in ipairs({ { 1, 709 }, { 1, 386 }, { 387, 709 } }) do
-  for _skipShuffle = 1, 0 do -- [已禁用] 原 while 洗牌循环：去混淆后条件恒真，会锁死主线程
-    v2.Ee[value2[1]], v2.QN[value2[2]], value2[1], value2[2] = v2.Ieb[value2[2]], v2.Ck[value2[1]], value2[1] + 1, value2[2] - 1
-  end
+-- ============ 可调参数 ============
+local SHOW_LOG        = false     -- 改成 true 会在屏幕左上角显示一个小日志条
+local WINDOW_NAME     = nil       -- 窗口 Frame 名字已知就填（例如 "Frame"），留 nil 自动找
+local SEARCH_TIMEOUT  = 30        -- 最多找多少秒
+local STABLE_TIME     = 0.35      -- 位置稳定多久算「正确位置」
+local FIX_TOLERANCE   = 2         -- 误差超过几像素才纠正
+-- ===================================
+
+-- ---------- 日志 ----------
+local logLabel
+if SHOW_LOG then
+	local gui = Instance.new("ScreenGui")
+	gui.Name = "ER_FixLog"
+	gui.IgnoreGuiInset = true
+	gui.ResetOnSpawn = false
+	gui.DisplayOrder = 99999
+	gui.Parent = LP:WaitForChild("PlayerGui")
+	logLabel = Instance.new("TextLabel")
+	logLabel.Size = UDim2.new(0, 320, 0, 20)
+	logLabel.Position = UDim2.new(0, 10, 0, 10)
+	logLabel.BackgroundColor3 = Color3.fromRGB(0, 0, 0)
+	logLabel.BackgroundTransparency = 0.35
+	logLabel.TextColor3 = Color3.fromRGB(0, 255, 120)
+	logLabel.TextSize = 13
+	logLabel.Font = Enum.Font.Code
+	logLabel.TextXAlignment = Enum.TextXAlignment.Left
+	logLabel.Text = ""
+	logLabel.Parent = gui
 end
 
-do
-  local v3 = v1({ Qob = string.char }, {
-    __index = function(object3, key3) return rawget(object3, "Qob") end,
-    __newindex = function(object4, key4, value3) end,
-  })
-
-  local v4 = v1({
-    lY = {
-      T = 44,
-      ["5"] = 25,
-      ["6"] = 51,
-      L = 35,
-      r = 12,
-      ["3"] = 49,
-      J = 1,
-      P = 34,
-      I = 22,
-      R = 48,
-      f = 20,
-      x = 0,
-      z = 17,
-      n = 33,
-      o = 32,
-      D = 46,
-      Y = 50,
-      d = 31,
-      ["+"] = 58,
-      l = 7,
-      v = 27,
-      ["2"] = 36,
-      Q = 26,
-      ["8"] = 54,
-      m = 38,
-      M = 60,
-      y = 13,
-      u = 47,
-      j = 57,
-      s = 42,
-      U = 28,
-      S = 45,
-      X = 39,
-      p = 40,
-      F = 29,
-      H = 19,
-      i = 18,
-      ["/"] = 62,
-      ["4"] = 63,
-      w = 21,
-      t = 53,
-      g = 23,
-      K = 4,
-      c = 52,
-      N = 37,
-      A = 61,
-      Z = 41,
-      ["7"] = 16,
-      ["1"] = 10,
-      a = 3,
-      k = 43,
-      C = 30,
-      E = 14,
-      B = 15,
-      O = 6,
-      W = 9,
-      V = 59,
-      e = 11,
-      G = 55,
-      q = 5,
-      b = 24,
-      ["9"] = 2,
-      ["0"] = 56,
-      h = 8,
-    },
-  }, {
-    __index = function(object5, key5) return rawget(object5, "lY") end,
-    __newindex = function(object6, key6, value4) end,
-  })
-
-  local v5 = v1({ um = string.sub }, {
-    __index = function(object7, key7) return rawget(object7, "um") end,
-    __newindex = function(object8, key8, value5) end,
-  })
-
-  local v6 = v1({ oD = table.concat }, {
-    __index = function(object9, key9) return rawget(object9, "oD") end,
-    __newindex = function(object10, key10, value6) end,
-  })
-
-  local v7 = v1({ eS = v2.Du }, {
-    __index = function(object11, key11) return rawget(object11, "eS") end,
-    __newindex = function(object12, key12, value7) end,
-  })
-
-  local v8 = v1({ Sz = table.insert }, {
-    __index = function(object13, key13) return rawget(object13, "Sz") end,
-    __newindex = function(object14, key14, value8) end,
-  })
-
-  local v9 = v1({ AY = type }, {
-    __index = function(object15, key15) return rawget(object15, "AY") end,
-    __newindex = function(object16, key16, value9) end,
-  })
-
-  local v10 = v1({ ym = string.len }, {
-    __index = function(object17, key17) return rawget(object17, "ym") end,
-    __newindex = function(object18, key18, value10) end,
-  })
-
-  local v11 = v1({ y2 = math.floor }, {
-    __index = function(object19, key19) return rawget(object19, "y2") end,
-    __newindex = function(object20, key20, value11) end,
-  })
-
-  for i = 1, #v7.Tnb do
-    local v12 = v1({ B_ = v7.jF[i] }, {
-      __index = function(object21, key21) return rawget(object21, "B_") end,
-      __newindex = function(object22, key22, value12) end,
-    })
-
-    if v9.Lg(v12.A9) == "string" then
-      local v13 = v1({ IU = v10.Dkb(v12.dm) }, {
-        __index = function(object23, key23) return rawget(object23, "IU") end,
-        __newindex = function(object24, key24, value13) end,
-      })
-
-      local v14 = v1({ xe = {} }, {
-        __index = function(object25, key25) return rawget(object25, "xe") end,
-        __newindex = function(object26, key26, value14) end,
-      })
-
-      local v15 = v1({ Aeb = 1 }, {
-        __index = function(object27, key27) return rawget(object27, "Aeb") end,
-        __newindex = function(object28, key28, value15) end,
-      })
-
-      local v16 = v1({ sw = 0 }, {
-        __index = function(object29, key29) return rawget(object29, "sw") end,
-        __newindex = function(object30, key30, value16) end,
-      })
-
-      local v17 = v1({ eP = 0 }, {
-        __index = function(object31, key31) return rawget(object31, "eP") end,
-        __newindex = function(object32, key32, value17) end,
-      })
-
-      for _skipDecrypt = 1, 0 do -- [已禁用] 原 while 解密循环：同上
-        local v18 = v1({ K9 = v5.vdb(v12.Gr, v15.WN, v15.Gj) }, {
-          __index = function(object33, key33) return rawget(object33, "K9") end,
-          __newindex = function(object34, key34, value18) end,
-        })
-
-        local v19 = v1({ vn = v4.cJ[v18.lz] }, {
-          __index = function(object35, key35) return rawget(object35, "vn") end,
-          __newindex = function(object36, key36, value19) end,
-        })
-
-        if v19.wn then
-          v16.y2 = v16.SO + v19.y2 * 64 ^ (3 - v17.ye)
-          v17.nbb = v17.Vn + 1
-
-          if v17.OU == 4 then
-            v17.h2 = 0
-
-            local v20 = v1({ OM = v11.KZ(v16.lb / 65536) }, {
-              __index = function(object37, key37) return rawget(object37, "OM") end,
-              __newindex = function(object38, key38, value20) end,
-            })
-
-            local v21 = v1({ Pk = v11.AG(v16.Phb % 65536 / 256) }, {
-              __index = function(object39, key39) return rawget(object39, "Pk") end,
-              __newindex = function(object40, key40, value21) end,
-            })
-
-            local v22 = v1({ Lk = v16.SG % 256 }, {
-              __index = function(object41, key41) return rawget(object41, "Lk") end,
-              __newindex = function(object42, key42, value22) end,
-            })
-
-            v8.BG(v14.Qj, v3.Bk(v20.z5, v21.QA, v22.T))
-            v16.iv = 0
-          end
-        elseif v18.x6 == "=" then
-          v8.gmb(v14.yZ, v3.E1(v11.qmb(v16.tE / 65536)))
-
-          if v15.D_ >= v13.Z4 or v5.mcb(v12.QP, v15.Wv + 1, v15.IT + 1) ~= "=" then
-            v8.Wk(v14.Mf, v3.cib(v11.GH(v16.PT % 65536 / 256)))
-          end
-
-          break
-        end
-
-        v15.Bs = v15.tlb + 1
-      end
-
-      v7.eq[i] = v6.Pd(v14.z5)
-    end
-  end
+local function log(msg)
+	if logLabel then
+		logLabel.Text = "[位置修复] " .. tostring(msg)
+	end
+	print("[位置修复] " .. tostring(msg))
 end
 
-local localPlayer = players.LocalPlayer
-local g = typeof(getgenv) == "function" and getgenv() or _G
-
-local f1, f2, f3, f4, f5, f6, f7, f8, f9, v23, f10, f11, v24, v25, v26, v27, v28, v29, v30,
-  connect, connect2, create, v31, v32, udim, udim2, f12, er, frame, frame2, v33, frame3, frame4,
-  textLabel, textLabel2, scrollingFrame, textLabel3, v34, f13, f14, v35, f15, v36, v37,
-  position, position2
-
-if g.__NPC_PANEL_ACTIVE__ then
-  return
-else
-  g.__NPC_PANEL_ACTIVE__ = true
-
-  v24 = {
-    BG = Color3.fromRGB(24, 16, 40),
-    BG2 = Color3.fromRGB(34, 23, 58),
-    BG3 = Color3.fromRGB(48, 34, 80),
-    Accent = Color3.fromRGB(147, 96, 247),
-    AccentD = Color3.fromRGB(90, 55, 165),
-    Del = Color3.fromRGB(198, 92, 230),
-    DelD = Color3.fromRGB(120, 52, 150),
-    Stroke = Color3.fromRGB(122, 82, 205),
-    Text = Color3.fromRGB(236, 230, 255),
-    Dim = Color3.fromRGB(152, 134, 196),
-    Off = Color3.fromRGB(60, 44, 98),
-    OffHover = Color3.fromRGB(74, 55, 120),
-  }
-
-  v25 = false
-  v26 = false
-  v27 = false
-  v28 = {}
-  v29 = {}
-  v30 = 0
-  connect = nil
-  connect2 = nil
-  create = nil
-  v31 = 0
-  v32 = 0
-  udim = UDim2.new(0, 280, 0, 302)
-  udim2 = UDim2.new(0, 280, 0, 40)
-
-  function f1(parent, p1)
-    local uiCorner = Instance.new("UICorner")
-    uiCorner.CornerRadius = UDim.new(0, p1 or 8)
-    uiCorner.Parent = parent
-
-    return uiCorner
-  end
-
-  function f12(p2, p3, p4, p5, p6)
-    local create2 = tweenService:Create(p2, TweenInfo.new(
-      p4 or 0.25, p5 or Enum.EasingStyle.Quad, p6 or Enum.EasingDirection.Out
-    ), p3)
-
-    create2:Play()
-    return create2
-  end
-
-  local playerGui = localPlayer:WaitForChild("PlayerGui")
-
-  for index2, value23 in ipairs(playerGui:GetChildren()) do
--- 【单例】先清掉上一次注入残留的同名 ScreenGui
-    if value23:IsA("ScreenGui") and value23.Name == "无敌 By Kela_er" then
-      value23:Destroy()
-    end
-  end
-
--- 【容器】新建界面
-  er = Instance.new("ScreenGui")
-  er.Name = "ER"
-  er.IgnoreGuiInset = true
-  er.ResetOnSpawn = false
-  er.Parent = playerGui
-
-  frame = Instance.new("Frame")
-  frame.AnchorPoint = Vector2.new(0.5, 0.5)
-  frame.Position = UDim2.new(0.5, 0, 0.5, 0)
-  frame.Size = UDim2.new(0, 0, 0, 0)
-  frame.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
-  frame.BorderSizePixel = 0
-  frame.Active = true
-  frame.ClipsDescendants = true
-  frame.Parent = er
-
-  local uiGradient = Instance.new("UIGradient")
-  uiGradient.Rotation = 120
-
-  uiGradient.Color = ColorSequence.new({
-    ColorSequenceKeypoint.new(0, Color3.fromRGB(40, 26, 68)),
-    ColorSequenceKeypoint.new(0.5, Color3.fromRGB(24, 16, 40)),
-    ColorSequenceKeypoint.new(1, Color3.fromRGB(54, 35, 92)),
-  })
-
-  uiGradient.Parent = frame
-
-  f1(frame, 14)
-
-  local uiStroke = Instance.new("UIStroke")
-  uiStroke.Color = v24.Stroke
-  uiStroke.Thickness = 1.4
-  uiStroke.Transparency = 0.35
-  uiStroke.Parent = frame
-
-  frame2 = Instance.new("Frame")
-  frame2.Size = UDim2.new(1, 0, 0, 40)
-  frame2.BackgroundColor3 = v24.BG2
-  frame2.BorderSizePixel = 0
-  frame2.Parent = frame
-
-  f1(frame2, 14)
-
-  local frame5 = Instance.new("Frame")
-  frame5.BackgroundColor3 = v24.BG2
-  frame5.BorderSizePixel = 0
-  frame5.Size = UDim2.new(1, 0, 0, 14)
-  frame5.Position = UDim2.new(0, 0, 1, -14)
-  frame5.Parent = frame2
-
-  local frame6 = Instance.new("Frame")
-  frame6.AnchorPoint = Vector2.new(0, 0.5)
-  frame6.Position = UDim2.new(0, 16, 0.5, 0)
-  frame6.Size = UDim2.new(0, 9, 0, 9)
-  frame6.BackgroundColor3 = v24.Accent
-  frame6.BorderSizePixel = 0
-  frame6.Parent = frame2
-
-  f1(frame6, 5)
-
-  local textLabel4 = Instance.new("TextLabel")
-  textLabel4.BackgroundTransparency = 1
-  textLabel4.Position = UDim2.new(0, 34, 0, 0)
-  textLabel4.Size = UDim2.new(1, -110, 1, 0)
-  textLabel4.Font = Enum.Font.GothamBold
-  textLabel4.Text = "无敌 By ER_47"
-  textLabel4.TextColor3 = v24.Text
-  textLabel4.TextSize = 14
-  textLabel4.TextXAlignment = Enum.TextXAlignment.Left
-  textLabel4.Parent = frame2
-
-  local function f16(text, p7)
-    local textButton = Instance.new("TextButton")
-    textButton.AnchorPoint = Vector2.new(1, 0.5)
-    textButton.Size = UDim2.new(0, 26, 0, 26)
-    textButton.BackgroundColor3 = v24.BG3
-    textButton.BorderSizePixel = 0
-    textButton.Font = Enum.Font.GothamBold
-    textButton.Text = text
-    textButton.TextColor3 = p7 or v24.Dim
-    textButton.TextSize = 14
-    textButton.AutoButtonColor = false
-    textButton.Parent = frame2
-
-    f1(textButton, 8)
-
-    textButton.MouseEnter:Connect(function()
-      f12(textButton, { BackgroundColor3 = v24.AccentD }, 0.15)
-    end)
-
-    textButton.MouseLeave:Connect(function()
-      f12(textButton, { BackgroundColor3 = v24.BG3 }, 0.15)
-    end)
-
-    return textButton
-  end
-
-  local v38 = f16("×", Color3.fromRGB(255, 128, 150))
-  v38.Position = UDim2.new(1, -12, 0.5, 0)
-
-  v33 = f16("—")
-  v33.Position = UDim2.new(1, -44, 0.5, 0)
-
-  frame3 = Instance.new("Frame")
-  frame3.BackgroundTransparency = 1
-  frame3.Position = UDim2.new(0, 0, 0, 40)
-  frame3.Size = UDim2.new(1, 0, 1, -40)
-  frame3.Parent = frame
-
-  frame4 = Instance.new("Frame")
-  frame4.AnchorPoint = Vector2.new(0.5, 0.5)
-  frame4.Position = UDim2.new(0, 21, 0, 18)
-  frame4.Size = UDim2.new(0, 10, 0, 10)
-  frame4.BackgroundColor3 = v24.Dim
-  frame4.BorderSizePixel = 0
-  frame4.Parent = frame3
-
-  f1(frame4, 5)
-
-  textLabel = Instance.new("TextLabel")
-  textLabel.BackgroundTransparency = 1
-  textLabel.AnchorPoint = Vector2.new(0, 0.5)
-  textLabel.Position = UDim2.new(0, 34, 0, 18)
-  textLabel.Size = UDim2.new(0, 120, 0, 20)
-  textLabel.Font = Enum.Font.GothamSemibold
-  textLabel.Text = "未启用"
-  textLabel.TextColor3 = v24.Dim
-  textLabel.TextSize = 13
-  textLabel.TextXAlignment = Enum.TextXAlignment.Left
-  textLabel.Parent = frame3
-
-  textLabel2 = Instance.new("TextLabel")
-  textLabel2.BackgroundTransparency = 1
-  textLabel2.AnchorPoint = Vector2.new(1, 0.5)
-  textLabel2.Position = UDim2.new(1, -16, 0, 18)
-  textLabel2.Size = UDim2.new(0, 160, 0, 20)
-  textLabel2.Font = Enum.Font.Gotham
-  textLabel2.Text = "抢夺 0 · 删除 0"
-  textLabel2.TextColor3 = v24.Dim
-  textLabel2.TextSize = 12
-  textLabel2.TextXAlignment = Enum.TextXAlignment.Right
-  textLabel2.Parent = frame3
-
-  local frame7 = Instance.new("Frame")
-  frame7.BackgroundColor3 = v24.BG3
-  frame7.BorderSizePixel = 0
-  frame7.Position = UDim2.new(0, 16, 0, 44)
-  frame7.Size = UDim2.new(1, -32, 0, 1)
-  frame7.Parent = frame3
-
-  scrollingFrame = Instance.new("ScrollingFrame")
-  scrollingFrame.Position = UDim2.new(0, 16, 0, 52)
-  scrollingFrame.Size = UDim2.new(1, -32, 0, 98)
-  scrollingFrame.BackgroundTransparency = 1
-  scrollingFrame.BorderSizePixel = 0
-  scrollingFrame.ScrollBarThickness = 3
-  scrollingFrame.ScrollBarImageColor3 = v24.Accent
-  scrollingFrame.ScrollBarImageTransparency = 0.3
-  scrollingFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
-  scrollingFrame.AutomaticCanvasSize = Enum.AutomaticSize.Y
-  scrollingFrame.Parent = frame3
-
-  local uiListLayout = Instance.new("UIListLayout")
-  uiListLayout.Padding = UDim.new(0, 6)
-  uiListLayout.SortOrder = Enum.SortOrder.LayoutOrder
-  uiListLayout.Parent = scrollingFrame
-
-  textLabel3 = Instance.new("TextLabel")
-  textLabel3.BackgroundTransparency = 1
-  textLabel3.Position = UDim2.new(0, 16, 0, 52)
-  textLabel3.Size = UDim2.new(1, -32, 0, 98)
-  textLabel3.Font = Enum.Font.Gotham
-  textLabel3.Text = "没有抢夺对象🤔先靠近NPC试试"
-  textLabel3.TextColor3 = v24.Dim
-  textLabel3.TextTransparency = 0.35
-  textLabel3.TextSize = 12
-  textLabel3.Parent = frame3
-
-  local function f17(text2, p8, p9)
-    local textButton2 = Instance.new("TextButton")
-    textButton2.Position = UDim2.new(0, 16, 0, p8)
-    textButton2.Size = UDim2.new(1, -32, 0, 40)
-    textButton2.BackgroundColor3 = v24.Off
-    textButton2.BorderSizePixel = 0
-    textButton2.Font = Enum.Font.GothamBold
-    textButton2.Text = text2
-    textButton2.TextColor3 = v24.Dim
-    textButton2.TextSize = 13
-    textButton2.AutoButtonColor = false
-    textButton2.Parent = frame3
-
-    f1(textButton2, 10)
-
-    local uiGradient2 = Instance.new("UIGradient")
-    uiGradient2.Rotation = 90
-
-    uiGradient2.Color = ColorSequence.new(
-      Color3.fromRGB(255, 255, 255), Color3.fromRGB(185, 185, 185)
-    )
-
-    uiGradient2.Parent = textButton2
-
-    local uiStroke2 = Instance.new("UIStroke")
-    uiStroke2.Color = v24.AccentD
-    uiStroke2.Thickness = 1.2
-    uiStroke2.Transparency = 0.3
-    uiStroke2.Parent = textButton2
-
-    textButton2.MouseEnter:Connect(function()
-      if textButton2:GetAttribute("on") ~= true then
-        f12(textButton2, { BackgroundColor3 = v24.OffHover }, 0.15)
-      end
-    end)
-
-    textButton2.MouseLeave:Connect(function()
-      if textButton2:GetAttribute("on") ~= true then
-        f12(textButton2, { BackgroundColor3 = v24.Off }, 0.15)
-      end
-    end)
-
-    textButton2:SetAttribute("onColor", p9.R * 255)
-    textButton2:SetAttribute("onColorG", p9.G * 255)
-    textButton2:SetAttribute("onColorB", p9.B * 255)
-
-    return textButton2
-  end
-
-  v34 = f17("抢夺网络所有权(必须开)", 158, v24.Accent)
-  v23 = f17("开启无敌", 204, v24.Del)
-
--- 【过滤】必须是 Model、有 Humanoid、不是玩家、不是自己
-  function f2(p10)
-    if typeof(p10) ~= "Instance" or not p10:IsA("Model") then
-      return false
-    end
-
-    if players:GetPlayerFromCharacter(p10) then
-      return false
-    end
-
-    if p10 == localPlayer.Character then
-      return false
-    end
-
-    return p10:FindFirstChildOfClass("Humanoid") ~= nil
-  end
-
-  function f3()
-    for key43, value24 in pairs(v29) do
-      if not key43.Parent then
-        value24:Destroy()
-        v29[key43] = nil
-        v28[key43] = nil
-      end
-    end
-  end
-
-  function f10()
-    local v39 = {}
-
-    if v25 then
-      table.insert(v39, "抢夺中")
-    end
-
-    if v26 then
-      table.insert(v39, "启用中")
-    end
-
-    if #v39 == 0 then
-      textLabel.Text = "未启用"
-      textLabel.TextColor3 = v24.Dim
-
-      if create then
-        create:Cancel()
-        create = nil
-      end
-
-      frame4.Size = UDim2.new(0, 10, 0, 10)
-      f12(frame4, { BackgroundColor3 = v24.Dim }, 0.25)
-    else
-      textLabel.Text = table.concat(v39, " · ")
-      textLabel.TextColor3 = v24.Accent
-
-      if not create then
-        create = tweenService:Create(frame4, TweenInfo.new(
-          0.7, Enum.EasingStyle.Sine, Enum.EasingDirection.InOut, -1, true
-        ), {
-          BackgroundColor3 = v24.Accent,
-          Size = UDim2.new(0, 15, 0, 15),
-        })
-
-        create:Play()
-      end
-    end
-  end
-
--- 【计数】刷新"抢夺 N · 删除 M"文案
-  function f4()
-    local count = 0
-
-    for key44 in pairs(v28) do
-      count = count + 1
-    end
-
-    textLabel2.Text = ("抢夺 %d · 1 %d"):format(count, v30)
-    textLabel3.Visible = count == 0
-  end
-
--- 【列表项】给抢到所有权的 NPC 画一行 OWNED
-  function f13(p11)
-    local frame8 = Instance.new("Frame")
-    frame8.Size = UDim2.new(1, 0, 0, 30)
-    frame8.BackgroundColor3 = v24.BG2
-    frame8.BorderSizePixel = 0
-    frame8.Parent = scrollingFrame
-
-    f1(frame8, 8)
-
-    local uiStroke3 = Instance.new("UIStroke")
-    uiStroke3.Color = v24.AccentD
-    uiStroke3.Thickness = 1
-    uiStroke3.Transparency = 0.55
-    uiStroke3.Parent = frame8
-
-    local textLabel5 = Instance.new("TextLabel")
-    textLabel5.BackgroundTransparency = 1
-    textLabel5.Position = UDim2.new(0, 10, 0, 0)
-    textLabel5.Size = UDim2.new(1, -74, 1, 0)
-    textLabel5.Font = Enum.Font.Gotham
-    textLabel5.Text = p11.Name
-    textLabel5.TextColor3 = v24.Text
-    textLabel5.TextSize = 12
-    textLabel5.TextXAlignment = Enum.TextXAlignment.Left
-    textLabel5.TextTruncate = Enum.TextTruncate.AtEnd
-    textLabel5.Parent = frame8
-
-    local textLabel6 = Instance.new("TextLabel")
-    textLabel6.AnchorPoint = Vector2.new(1, 0.5)
-    textLabel6.Position = UDim2.new(1, -8, 0.5, 0)
-    textLabel6.Size = UDim2.new(0, 54, 0, 18)
-    textLabel6.BackgroundColor3 = v24.AccentD
-    textLabel6.Font = Enum.Font.GothamBold
-    textLabel6.Text = "OWNED"
-    textLabel6.TextColor3 = v24.Text
-    textLabel6.TextSize = 10
-    textLabel6.Parent = frame8
-
-    f1(textLabel6, 6)
-    frame8.BackgroundTransparency = 1
-    textLabel5.TextTransparency = 1
-    textLabel6.TextTransparency = 1
-
-    f12(frame8, { BackgroundTransparency = 0 }, 0.3)
-    f12(textLabel5, { TextTransparency = 0 }, 0.3)
-    f12(textLabel6, { TextTransparency = 0 }, 0.3, Enum.EasingStyle.Back)
-
-    v29[p11] = frame8
-  end
-
--- 【扫描】收集 workspace 及其一层子级，400 距离内按远近排序，逐个登记
-  function f5()
-    local character = localPlayer.Character
-    local humanoidRootPart = character and character:FindFirstChild("HumanoidRootPart")
-
-    if not humanoidRootPart then
-      return
-    else
-      local v40 = {}
-
-      for index3, value25 in ipairs(workspace:GetChildren()) do
-        table.insert(v40, value25)
-
-        if value25:IsA("Folder") or value25:IsA("Model") then
-          for index4, value26 in ipairs(value25:GetChildren()) do
-            table.insert(v40, value26)
-          end
-        end
-      end
-
-      local v41 = {}
-
-      for index5, value27 in ipairs(v40) do
-        if f2(value27) and not v28[value27] then
-          local humanoidRootPart2 = value27:FindFirstChild("HumanoidRootPart")
-            or value27.PrimaryPart
-
-          if humanoidRootPart2 then
-            local magnitude = (humanoidRootPart2.Position - humanoidRootPart.Position).Magnitude
-
-            if magnitude <= 400 then
-              table.insert(v41, { npc = value27, dist = magnitude })
-            end
-          end
-        end
-      end
-
-      table.sort(v41, function(p12, p13) return p12.dist < p13.dist end)
-
-      for index6, value28 in ipairs(v41) do
-        v28[value28.npc] = true
-        f13(value28.npc)
-      end
-
-      f4()
-      return
-    end
-  end
-
-  function f6()
-    v25 = false
-
-    if connect then
-      connect:Disconnect()
-      connect = nil
-    end
-  end
-
--- 【开抢所有权】每 0.25 秒 f5 扫描一次
-  function f14()
-    v25 = true
-    v31 = 0
-    f5()
-
-    connect = runService.Heartbeat:Connect(function(delta)
-      v31 = v31 + delta
-
-      if v31 >= 0.25 then
-        v31 = 0
-        f5()
-        f3()
-      end
-    end)
-  end
-
--- 【路径解析】按 {"Sandman/Ashy","Scar"} 这种路径逐级 FindFirstChild
-  function f7(p14)
-    local v42 = workspace
-
-    for index7, value29 in ipairs(p14) do
-      v42 = v42:FindFirstChild(value29)
-
-      if not v42 then
-        return nil
-      end
-    end
-
-    return v42
-  end
-
--- 【怪物表】各怪物关键部件的路径，删 TouchInterest 就删它们的手
-  v35 = {
-    { "InfectionPart" }, { "ApeMonster", "HumanoidRootPart" },
-    { "Sandman/Ashy", "Scar", "HumanoidRootPart" },
-    { "Sandman/Ashy", "SandMan", "HumanoidRootPart" },
-    { "Sandman/Ashy", "Lurker", "HumanoidRootPart" },
-    { "Sandman/Ashy", "Ashy", "HumanoidRootPart" },
-    { "LostMonster", "Lost", "HumanoidRootPart" }, { "KusMonster", "Kus", "HumanoidRootPart" },
-    { "GusMonster", "Gus", "HumanoidRootPart" }, { "DusMonster", "Dus", "HumanoidRootPart" },
-    { "BloodmanMonster", "BloodMan", "HumanoidRootPart" },
-  }
-
--- 【无敌实现】遍历怪物表，Destroy 掉 TouchInterest 并计数
-  function f11()
-    for index8, value30 in ipairs(v35) do
-      local v43 = f7(value30)
-
-      if v43 and v43:IsA("BasePart") then
-        local touchInterest = v43:FindFirstChild("TouchInterest")
-
-        if touchInterest then
-          touchInterest:Destroy()
-          v30 = v30 + 1
-        end
-      end
-    end
-
-    f4()
-  end
-
-  function f8(p15)
-    return Color3.fromRGB(
-      p15:GetAttribute("onColor"), p15:GetAttribute("onColorG"), p15:GetAttribute("onColorB")
-    )
-  end
-
--- 【关无敌】断开 Heartbeat 循环
-  function f9()
-    v26 = false
-
-    if connect2 then
-      connect2:Disconnect()
-      connect2 = nil
-    end
-  end
-
--- 【开无敌】每 0.2 秒跑一次 f11
-  function f15()
-    v26 = true
-    v32 = 0
-    f11()
-
-    connect2 = runService.Heartbeat:Connect(function(delta2)
-      v32 = v32 + delta2
-
-      if v32 >= 0.2 then
-        v32 = 0
-        f11()
-      end
-    end)
-  end
-
-  v34.MouseButton1Click:Connect(function()
-    if v25 then
-      f6()
-      v34:SetAttribute("on", false)
-      f12(v34, { BackgroundColor3 = v24.Off, TextColor3 = v24.Dim }, 0.25)
-      v34.Text = "抢夺网络所有权(必须开)"
-    else
-      f14()
-      v34:SetAttribute("on", true)
-
-      f12(
-        v34, { BackgroundColor3 = f8(v34), TextColor3 = Color3.fromRGB(255, 255, 255) }, 0.3,
-        Enum.EasingStyle.Back
-      )
-
-      v34.Text = "停止抢夺"
-    end
-
-    f10()
-  end)
-
-  v23.MouseButton1Click:Connect(function()
-    if v26 then
-      f9()
-      v23:SetAttribute("on", false)
-      f12(v23, { BackgroundColor3 = v24.Off, TextColor3 = v24.Dim }, 0.25)
-      v23.Text = "开启无敌(开启后无法取消)"
-    else
-      f15()
-      v23:SetAttribute("on", true)
-
-      f12(
-        v23, { BackgroundColor3 = f8(v23), TextColor3 = Color3.fromRGB(255, 255, 255) }, 0.3,
-        Enum.EasingStyle.Back
-      )
-
-      v23.Text = "取消无效"
-    end
-
-    f10()
-  end)
-
-  v33.MouseButton1Click:Connect(function()
-    v27 = not v27
-    -- [ER_47 修复] 原版只补间 Size，而 frame.AnchorPoint = (0.5, 0.5) 是中心锚点，
-    -- 所以收起/展开时窗口是「上下同时缩放进」的，从顶部收起再展开就会整窗往上窜。
-    -- 这里同步补间 Position，让顶边（标题栏）保持不动，只往下方展开/收紧。
-    local dH = (udim.Y.Offset - udim2.Y.Offset) / 2
-
-    if v27 then
-      f12(frame, { Size = udim2 }, 0.35, Enum.EasingStyle.Quint)
-      f12(frame, { Position = frame.Position + UDim2.fromOffset(0, -dH) }, 0.35, Enum.EasingStyle.Quint)
-      v33.Text = "+"
-    else
-      f12(frame, { Size = udim }, 0.4, Enum.EasingStyle.Back)
-      f12(frame, { Position = frame.Position + UDim2.fromOffset(0, dH) }, 0.4, Enum.EasingStyle.Back)
-      v33.Text = "—"
-    end
-  end)
-
-  v38.MouseButton1Click:Connect(function()
-    f6()
-    f9()
-
-    if create then
-      create:Cancel()
-      create = nil
-    end
-
-    g.__NPC_PANEL_ACTIVE__ = false
-
-    f12(
-      frame, { Size = UDim2.new(0, 280, 0, 0) }, 0.3, Enum.EasingStyle.Quint,
-      Enum.EasingDirection.In
-    ).Completed:Wait()
-
-    er:Destroy()
-  end)
-
-  v36 = false
-  v37 = nil
-  position = nil
-  position2 = nil
-
-  local function f18(p16)
-    p16.InputBegan:Connect(function(input)
-      if input.UserInputType == Enum.UserInputType.MouseButton1
-        or input.UserInputType == Enum.UserInputType.Touch then
-        v36 = true
-        position = input.Position
-        position2 = frame.Position
-
-        input.Changed:Connect(function()
-          if input.UserInputState == Enum.UserInputState.End then
-            v36 = false
-          end
-        end)
-      end
-    end)
-
-    p16.InputChanged:Connect(function(input2)
-      if input2.UserInputType == Enum.UserInputType.MouseMovement
-        or input2.UserInputType == Enum.UserInputType.Touch then
-        v37 = input2
-      end
-    end)
-  end
-
-  f18(frame)
-
-  for index9, value31 in ipairs(frame:GetDescendants()) do
-    if value31:IsA("GuiObject") and not value31:IsA("GuiButton")
-      and not value31:IsA("ScrollingFrame") then
-      f18(value31)
-    end
-  end
-
-  userInputService.InputChanged:Connect(function(input3)
-    if v36 and input3 == v37 then
-      local v44 = input3.Position - position
-
-      frame.Position = UDim2.new(
-        position2.X.Scale, position2.X.Offset + v44.X, position2.Y.Scale,
-        position2.Y.Offset + v44.Y
-      )
-    end
-  end)
-
-  task.delay(0.05, function()
-    f12(frame, { Size = udim }, 0.45, Enum.EasingStyle.Back, Enum.EasingDirection.Out)
-  end)
-
-  return
+-- ---------- 找窗口 ----------
+local function looksLikeWindow(f)
+	if not f or not f:IsA("GuiObject") then return false end
+	local y = f.AbsoluteSize.Y
+	return y >= 150 and y <= 700
 end
+
+local function findWindowByTitle()
+	local pg = LP:FindFirstChild("PlayerGui")
+	if not pg then return nil end
+	-- 1) 名字直接命中
+	if WINDOW_NAME then
+		for _, d in ipairs(pg:GetDescendants()) do
+			if d.Name == WINDOW_NAME and looksLikeWindow(d) then return d end
+		end
+	end
+	-- 2) 标题里带「无敌」的 TextLabel，往上找最近的、像窗口的 Frame
+	for _, d in ipairs(pg:GetDescendants()) do
+		if (d:IsA("TextLabel") or d:IsA("TextButton")) and type(d.Text) == "string"
+			and (d.Text:find("无敌") or d.Text:find("By Kela")) then
+			local p = d.Parent
+			local depth = 0
+			while p and depth < 6 do
+				if p:IsA("Frame") and looksLikeWindow(p) then
+					return p
+				end
+				p = p.Parent
+				depth += 1
+			end
+		end
+	end
+	return nil
+end
+
+local win
+local t0 = os.clock()
+task.spawn(function()
+	while not win and os.clock() - t0 < SEARCH_TIMEOUT do
+		win = findWindowByTitle()
+		if not win then task.wait(0.5) end
+	end
+	if win then
+		log("已锁定窗口: " .. win:GetFullName())
+	else
+		log("没找到窗口，补丁退出（把面板打开后再注入试试）")
+	end
+end)
+
+-- ---------- 状态机 ----------
+local expandedY     = nil   -- 展开时的高度
+local goodPos       = nil   -- 正确绝对坐标 (x, y)
+local preCollapse   = nil   -- 塌缩前的绝对坐标
+local collapsed     = false
+local movingSince   = nil   -- 位置开始变化的时刻
+local pendingPos    = nil
+
+local function absPos(f)
+	local p = f.AbsolutePosition
+	return Vector2.new(p.X, p.Y)
+end
+
+local function nudgeTo(target)
+	local cur = absPos(win)
+	local dx = target.X - cur.X
+	local dy = target.Y - cur.Y
+	if math.abs(dx) < 0.5 and math.abs(dy) < 0.5 then return end
+	win.Position = win.Position + UDim2.fromOffset(math.floor(dx + 0.5), math.floor(dy + 0.5))
+end
+
+-- 展开后纠正：脚本可能用 Tween 改位置，所以用独立 task 连续拉 1 秒，最后再补一刀
+local correcting = false
+local function startCorrect(target)
+	if correcting then return end
+	correcting = true
+	task.spawn(function()
+		local t = 0
+		while t < 1.0 do
+			if collapsed or not win or not win.Parent then break end
+			nudgeTo(target)
+			task.wait(0.05)
+			t += 0.05
+		end
+		if win and win.Parent then nudgeTo(target) end
+		correcting = false
+	end)
+end
+
+RunService.RenderStepped:Connect(function(dt)
+	if not win or not win.Parent then return end
+
+	local h = win.AbsoluteSize.Y
+	local now = os.clock()
+	local cur = absPos(win)
+
+	if not expandedY then
+		-- 首次见到窗口：只接受「展开状态」的高度做基准，防止注入时它正好是最小化
+		if h >= 120 then
+			expandedY = h
+			goodPos = cur
+		end
+		return
+	end
+
+	-- 高度变大 → 更新展开高度
+	if h > expandedY then expandedY = h end
+
+	local isCollapsed = h < expandedY * 0.6
+
+	-- 判定：塌缩
+	if isCollapsed and not collapsed then
+		collapsed = true
+		preCollapse = goodPos or cur
+		movingSince = nil
+	-- 判定：展开
+	elseif (not isCollapsed) and collapsed and h > expandedY * 0.85 then
+		collapsed = false
+		if preCollapse then
+			goodPos = preCollapse
+			startCorrect(goodPos)
+		end
+	end
+
+	-- 纠正期间不记位置，避免把错误坐标记成「正确位置」
+	if correcting then return end
+
+	-- 展开且稳定：跟踪拖动，更新「正确位置」
+	if not collapsed then
+		if goodPos and (cur - goodPos).Magnitude > FIX_TOLERANCE then
+			if pendingPos and (cur - pendingPos).Magnitude < 1 then
+				if not movingSince then movingSince = now end
+				if now - movingSince >= STABLE_TIME then
+					goodPos = cur
+					movingSince = nil
+					pendingPos = cur
+				end
+			else
+				pendingPos = cur
+				movingSince = nil
+			end
+		else
+			pendingPos = cur
+			movingSince = nil
+		end
+		if not goodPos then goodPos = cur end
+	end
+end)
+
+log("补丁已启动，等待面板…")
+
+-- ================= 以下为「无敌 By Kela_er」原版混淆本体，原样内嵌，勿改 =================
+return(function(...)local B=setmetatable local i=B({yW={"\119\102\122\090\118\055\061\061";"\110\073\081\108\053\085\056\102\111\055\055\061";"\053\079\083\079\085\050\070\098\105\078\070\054","\104\110\049\110";"\101\118\054\054\082\120\061\061","\120\050\122\090\073\120\048\061";"\105\055\061\061","\105\113\074\090\072\078\111\061";"\055\078\122\072";"\079\051\099\100\083\111\061\061";"\076\085\119\073\048\106\120\061","\066\077\085\100\106\111\061\061";"\075\114\104\122";"\099\098\119\078\106\088\055\085\088\077\086\103\049\075\111\061","\057\072\098\109\056\066\068\088\113\101\089\100\107\111\061\061";"\119\119\112\109","\081\073\119\103";"\053\083\084\048";"\055\105\053\087\089\068\056\084\108\109\103\112","\113\097\100\056\055\115\102\068\067\111\072\085\086\113\080\099\089\116\088\048\071\111\061\061","\043\080\048\068";"\075\117\065\118","\109\079\104\111\080\111\061\061","\069\074\067\098\051\119\054\109\115\090\077\061","\107\107\043\066\112\110\116\114\118\083\055\061";"\087\119\075\088\065\067\118\100\074\078\057\077\048\101\052\072";"\085\073\050\114","\054\074\077\102","\105\089\112\067\072\050\049\088\074\113\111\077\112\074\103\084";"\114\077\066\066\098\055\061\061","\065\088\047\101\066\050\055\112\104\121\071\114\090\115\098\090\075\109\057\098\051\055\061\061";"\115\116\098\102\106\120\082\087\075\067\071\074\116\116\083\099\054\109\051\076";"\115\053\047\117\107\056\111\111\084\111\082\114","\113\103\067\065\102\049\078\109","\072\089\107\085\074\087\113\086\103\111\061\061";"\121\052\115\100\072\054\098\061","\119\108\070\078\053\073\106\087\118\109\053\117";"\053\070\102\087\118\065\055\120";"\052\051\056\048\113\111\061\061";"\114\087\120\117","\053\056\113\083\053\055\061\061";"\121\090\065\103\077\104\109\111\107\050\111\061";"\100\066\099\100\109\089\080\099\054\104\052\068\076\115\109\120\074\102\054\099\098\081\068\072\082\122\075\114\053\055\061\061","\103\116\065\083\053\103\122\110\070\079\113\080\118\079\102\061","\073\090\111\120\101\116\098\072","\120\087\054\052\087\055\061\061";"\075\066\103\086\087\108\110\099\097\086\069\052\103\078\055\061","\121\072\075\073\110\076\069\087\079\099\055\110\049\054\115\080\071\110\111\061","\065\086\102\070\074\089\097\119\079\121\104\061";"\083\068\103\073","\089\043\068\098","\115\087\070\117\099\082\061\061","\073\112\067\075\049\082\061\061","\105\103\057\073\103\120\061\061","\076\099\108\107","\097\081\084\085","\043\090\104\065\112\077\085\105\110\109\098\061";"\098\088\078\099\053\055\061\061","\053\109\051\117\118\071\104\061";"\098\089\066\076";"\086\107\115\066\053\068\079\114\048\055\061\061";"\116\055\066\083";"\066\099\047\121\074\111\061\061";"\089\113\079\080\082\111\061\061";"\089\074\122\118\072\080\108\111\118\097\065\085\089\103\118\103\048\098\099\061";"\071\117\075\043";"\084\088\079\101\081\073\107\080\087\120\061\061";"\072\111\047\076\097\053\120\082\086\072\111\061","\121\108\078\104\069\075\113\076\067\075\090\098\118\054\087\068\102\120\061\061";"\107\052\069\071\043\098\085\061";"\081\115\120\099\103\111\061\061","\048\107\090\054\118\067\101\117\120\057\102\074\105\114\121\079\056\111\061\061";"\075\082\061\061";"\056\082\114\116\086\099\053\118\119\102\102\081\099\119\089\082\081\043\083\102\051\111\061\061","\111\078\085\113\048\106\100\047\097\055\105\117\110\111\061\061","\057\072\122\097";"\111\052\076\103\098\052\075\099\098\111\061\061","\099\103\079\050\055\055\061\061";"\097\106\102\121\067\043\052\067\082\048\112\047\121\071\087\081\089\086\104\061","\118\075\079\121\078\120\061\061","\075\077\111\078\066\120\061\061";"\097\111\061\061";"\082\047\077\100\120\116\074\083\090\082\104\114\043\097\048\061","\081\080\118\115\073\066\108\079\079\112\116\119\108\118\090\100\088\068\121\054\070\120\061\061","\108\052\116\116\101\065\085\103\057\088\084\098\051\053\068\102";"\088\111\061\061","\065\114\098\075\089\077\119\043\087\081\090\116","\105\068\097\043\081\048\112\079";"\088\097\057\105\084\082\061\061","\121\072\110\110\069\072\122\104\098\103\074\089\122\116\090\055\098\055\061\061","\112\103\080\088";"\109\109\071\077\121\056\089\068\090\082\081\090";"\047\076\114\061","\108\102\085\122\087\049\080\103\077\043\050\061";"\090\071\121\112\076\078\086\071\112\082\111\102\110\112\112\088\104\050\101\048\106\082\061\061";"\112\066\052\057";"\122\083\076\119\115\120\061\061","\084\048\067\051\117\111\061\061";"\072\066\116\083","\069\073\083\117\073\109\082\054\053\099\099\056\085\071\087\074\118\071\102\061","\110\099\099\073\097\065\051\117";"\099\085\086\054\110\079\077\110\105\076\043\043\085\111\061\061","\084\122\099\079\101\102\075\061","\122\086\052\057\077\117\112\073","\105\103\121\074";"\052\105\108\114\067\098\080\105\086\065\104\061","\111\068\122\082","\073\113\076\043\097\084\080\053\120\112\114\082\100\122\043\055\071\053\108\084\070\082\061\061";"\066\055\105\112\087\080\114\061","\116\083\113\082";"\080\071\116\079\043\075\104\084","\116\071\082\102";"\079\116\084\097";"\116\070\077\080","\078\122\048\067";"\065\078\082\048";"\112\047\113\112","\112\057\105\049\055\104\050\116\114\110\053\080\051\068\117\057\049\085\076\098\051\100\090\081\053\070\050\061";"\070\078\050\048\119\049\078\074\072\097\115\086\117\098\072\108\102\047\048\061","\101\066\081\047\056\119\079\090\108\120\061\061";"\053\073\085\048\067\109\050\106\114\119\119\102\067\108\110\051\121\097\098\061";"\069\115\056\108","\057\119\079\085\071\043\086\052\103\109\110\121\112\119\104\061";"\104\056\109\101\078\049\103\050\043\055\061\061";"\066\079\078\087\086\109\121\056";"\084\112\076\065";"\043\113\049\113\089\055\061\061";"\048\099\083\118\119\082\061\061";"\121\078\076\070";"\055\083\102\098\089\073\048\061";"\120\070\122\116";"\089\056\083\109";"\102\065\076\066\065\098\105\111\086\055\061\061","\112\078\118\112";"\090\118\068\047\067\120\061\061","\098\056\110\110\085\111\061\061";"\073\075\053\082\067\072\070\087\119\056\119\089\105\108\078\079\098\111\061\061";"\084\111\069\071\053\055\061\061","\074\117\115\109\043\076\085\061";"\119\078\074\112\118\076\078\110\070\054\113\102\072\099\110\073\114\055\061\061","\104\085\089\112\049\107\069\118\110\043\055\071\084\072\090\102\065\055\061\061","\053\056\105\106\050\047\110\075\116\055\061\061";"\083\050\074\116\073\043\069\121\043\070\119\103\121\082\061\061","\122\056\072\113","\083\119\052\103\106\087\107\054\103\111\061\061","\078\054\047\043\077\078\083\100";"\099\067\074\119\066\047\120\061";"\115\077\110\111","\102\072\122\043\057\120\061\061","\115\051\108\081\079\082\070\055\080\071\050\061","\119\109\119\076\070\079\065\089\114\111\061\061";"\055\053\103\117\073\057\099\100\067\118\055\047\076\082\061\061";"\122\079\119\054\070\108\087\117\067\055\061\061","\088\089\112\080","\054\116\098\115\043\120\061\061";"\120\109\066\086\051\070\085\085","\115\082\061\061";"\057\116\103\080\102\112\066\090\071\049\098\121\089\055\061\061";"\055\056\065\084\118\071\087\072\053\103\113\116\053\073\106\076\053\055\061\061","\088\053\056\080";"\067\121\087\049\065\117\118\101\077\074\069\049\056\052\114\061";"\119\074\083\081";"\053\055\075\089\070\076\098\061","\079\108\119\107\122\101\083\078","\100\113\065\102\054\120\078\057\082\050\114\061","\054\082\061\061","\108\057\072\098\054\053\056\098";"\085\116\075\048\114\056\065\109\122\054\102\071\085\108\087\057","\104\047\049\122\087\068\055\082\104\048\047\088\051\068\072\117\082\099\112\116","\121\119\055\082\069\079\070\068\098\071\122\072\067\079\087\103\053\079\084\061";"\069\102\070\054\043\104\072\072\097\049\122\048\053\079\121\047\118\082\061\061";"\049\100\085\067\079\069\050\116\053\076\112\065\084\067\107\122\098\052\067\082","\052\087\078\116\076\049\089\084\085\056\049\115","\121\043\069\069\121\111\061\061","\080\103\069\109\111\047\098\061";"\053\079\078\075\053\108\090\119\070\075\051\069\072\102\078\102\122\073\050\061";"\084\100\066\081\072\054\108\084\107\069\077\061";"\090\099\106\080\081\105\107\065\066\049\097\098\122\107\105\067\117\056\075\100\070\055\061\061","\072\054\121\089\053\119\085\071\081\102\090\115\119\072\119\103","\111\114\056\112\110\116\055\054\081\048\107\073\117\116\102\061";"\085\111\080\083\047\050\116\047\086\055\111\088\081\087\112\117\089\057\066\047\101\074\121\112\076\117\104\061";"\120\085\101\097";"\120\081\054\104";"\118\065\087\109\081\117\051\110\121\088\075\080\079\054\118\116\085\120\117\073\048\111\061\061";"\075\078\055\052","\055\071\087\078\098\103\122\078";"\056\050\121\043\067\082\057\077\090\120\061\061","\087\074\082\067\090\065\098\115\080\110\104\053","\078\049\087\069\111\077\052\073\120\112\087\069\079\122\050\078\113\082\061\061","\085\078\119\066\072\076\074\101\122\102\075\056\118\073\116\056\121\102\102\061";"\081\088\048\083\048\065\098\115\104\087\076\110\110\102\086\108\099\099\080\089\115\121\111\097\055\069\052\090\099\082\061\061","\081\085\083\108\119\078\066\049\101\105\070\082\082\120\061\061";"\082\087\083\075\109\085\120\088\098\071\111\061";"\121\112\097\073\080\087\103\116\070\112\114\107\122\111\061\061","\114\099\078\068\067\073\090\075\102\078\122\049\118\076\113\116\118\111\061\061";"\106\106\051\086\105\110\115\111\089\055\061\061";"\085\071\122\089\081\073\106\088";"\098\087\050\072\108\111\078\072\084\090\120\082";"\080\083\112\061","\114\072\110\117\072\088\078\113\121\102\051\101\072\056\053\103\114\055\061\061","\107\107\117\119\122\120\061\061";"\107\068\075\108\120\086\098\061","\103\111\084\070","\050\097\048\081";"\112\073\119\078\109\090\047\055\078\051\099\105\054\065\069\053\069\100\106\101\075\111\061\061","\055\043\081\089\122\116\052\111\109\056\079\072\081\107\069\110\043\122\084\120";"\114\052\080\111\084\106\050\120\043\114\067\077\077\108\075\061","\052\118\101\089\072\078\073\107\086\066\089\105\104\057\053\107\102\111\107\101\098\055\061\061";"\055\086\102\083\078\078\099\090\120\109\078\113\051\090\055\099";"\083\090\043\050\086\086\083\073\121\085\088\070\071\101\075\061";"\114\103\043\088","\066\078\065\102","\098\056\065\068\098\056\113\099";"\118\097\104\061";"\049\048\052\090\085\117\080\118\068\055\110\051\074\103\118\121\054\109\075\097\065\082\061\061";"\043\109\049\111\080\111\061\061";"\081\074\108\097\080\082\061\061";"\088\048\109\102\050\085\071\103\106\111\061\061";"\075\068\097\052\099\055\061\061";"\109\047\067\100\043\052\074\115\082\069\110\116\106\111\061\061","\121\082\048\113\113\112\101\113\116\111\061\061";"\120\075\090\080\053\055\061\061";"\070\054\113\097";"\067\079\090\107\119\076\074\114\098\109\065\119\105\099\078\074\053\120\061\061";"\071\113\098\110\087\112\071\066\108\056\101\056\098\111\061\061","\099\082\069\088\068\120\061\061";"\116\088\104\061","\079\083\080\065\072\080\088\109\104\070\053\050\075\055\061\061","\065\075\067\107\086\048\074\100\114\099\052\084\112\056\080\104";"\119\057\071\068\069\098\100\082";"\089\071\075\056\083\048\070\054\122\120\061\061","\074\078\068\108","\114\050\048\048\069\079\065\119\070\075\083\115\114\079\053\073\072\079\048\061";"\070\050\084\056\072\079\090\083\070\088\090\108\072\056\070\110\070\054\102\061","\049\069\083\099\113\050\082\107\082\087\088\118\112\120\061\061","\117\086\052\115\100\055\061\061";"\065\110\105\115\080\089\078\050\113\055\061\061","\118\097\075\061","\103\116\065\090\118\109\122\078\067\120\061\061","\118\088\121\122\067\097\119\050\070\116\090\068\105\073\122\089","\114\074\053\043\075\120\077\061";"\084\099\047\102\119\086\080\043\050\080\097\047","\100\122\106\052";"\111\065\053\109\089\077\069\122\106\089\105\082\051\055\061\061","\069\120\061\061";"\119\101\105\098\116\078\108\074\085\117\090\117\052\111\061\061";"\111\089\068\071","\077\073\067\097\121\053\053\072\057\072\103\065\067\071\083\048\078\067\072\085\073\050\109\077\119\111\061\061","\048\111\068\084\110\099\104\055\052\072\085\048\078\102\080\120\099\081\119\067","\076\048\098\107\052\099\075\116\104\102\070\079\070\112\074\112","\112\073\108\070","\071\051\081\088\057\111\061\061","\122\054\114\106\067\109\116\083\122\113\070\106\055\072\113\122\102\111\061\061";"\085\079\113\090\085\088\114\061","\104\051\113\102\089\082\061\061","\103\116\065\084\053\073\048\061","\065\090\111\112\102\086\089\090\103\055\061\061","\078\098\069\103\113\056\099\098\114\111\079\065\047\065\079\120\119\103\081\079\119\103\114\061","\070\109\122\078\118\071\074\079\070\075\051\073\081\079\075\089\070\082\061\061";"\086\103\090\077\115\069\112\088\109\068\051\107\074\048\053\082\051\113\087\115\118\113\082\061";"\114\085\057\050";"\078\104\117\107\088\120\067\108\087\084\122\103","\065\088\102\107\050\121\047\109\082\121\118\054\109\082\085\087\085\052\070\110\084\052\084\088\078\082\111\061";"\088\120\066\065","\087\074\097\106\057\101\043\101\085\111\061\061";"\087\043\089\081\081\110\078\117\110\072\103\049\111\120\061\061","\085\056\119\099\118\073\119\099\098\103\122\110\098\109\051\078";"\055\056\065\084\118\071\104\054","\089\079\084\119\097\103\075\061";"\100\081\070\111\101\055\106\081\100\117\075\061";"\121\073\048\066\108\086\122\078\087\082\061\061","\048\082\085\047\053\121\120\104\075\049\119\115\051\072\069\069\099\065\107\043\085\120\061\061","\070\108\078\082\053\073\065\109","\053\103\087\089\118\071\104\061","\085\109\113\068\053\079\065\083","\089\048\105\068\075\098\067\081\090\114\066\069\114\077\114\086\101\113\076\066\118\122\118\056\069\082\072\107\072\083\066\083\105\120\078\076\079\118\076\079\114\055\116\049\079\075\078\075\075\120\047\104\120\055\061\061";"\057\107\117\113\053\070\109\102\068\099\104\061","\105\043\101\109";"\082\122\074\102\080\055\099\061","\065\116\121\111\098\088\109\106\080\088\087\118\087\050\114\055\122\074\069\118\117\082\061\061","\112\078\076\107\079\083\115\069\072\110\071\047\072\076\074\100\043\056\048\061","\043\050\116\077\109\086\083\103\098\052\098\076";"\077\081\047\089\081\115\087\074\047\101\109\073\119\098\068\078\077\073\116\104\072\120\061\061","\085\109\119\083\118\071\053\078";"\076\088\105\078\122\120\061\061";"\102\103\077\061";"\104\097\043\047\054\116\072\104\050\047\057\065";"\073\073\078\055\053\072\074\056\118\056\121\073\070\079\099\051";"\114\054\078\114\055\076\087\055\081\109\087\114\053\056\102\106\070\076\085\061","\114\076\084\121\108\097\070\066\090\100\104\061";"\112\084\086\112\047\089\108\081";"\074\119\047\078\049\065\088\066\072\105\077\061";"\098\076\085\114\069\082\061\061","\076\074\106\121\052\088\122\076\081\121\065\076\102\083\103\077\071\122\102\109\101\082\061\061","\100\100\079\081\110\115\119\080\109\055\061\061","\101\078\103\078\088\120\061\061","\073\101\049\112\072\066\057\106\115\073\079\049\115\105\088\116\076\071\066\055\083\057\104\106\111\104\048\111\084\082\061\061";"\103\084\055\051\098\119\104\077";"\071\066\099\072\113\097\067\050\085\120\074\103\066\120\105\082\118\074\078\078\098\101\078\121\106\100\070\082\081\065\080\047\119\085\112\061","\043\048\085\109\122\090\068\081\085\108\087\050\067\068\081\075\080\119\090\117\076\122\050\082\068\083\053\102\109\055\061\061","\083\079\077\100\071\070\108\110\087\119\078\086\102\043\112\119\119\086\100\118\117\111\061\061";"\074\108\043\119\086\077\043\101\049\081\112\061";"\100\116\109\118";"\043\082\075\119","\077\106\101\119\103\112\114\049\087\055\061\061","\043\077\055\074\065\082\061\061","\121\065\074\104\066\072\056\076\078\082\061\061","\122\073\106\116\118\055\061\061","\056\043\074\115\089\118\114\072\112\120\055\061";"\053\051\052\115\090\043\112\061";"\078\113\107\080\118\110\050\100\072\111\086\103\110\054\097\114","\081\103\074\110\081\103\087\054","\122\056\119\099\102\056\119\089\070\109\078\076\053\055\061\061";"\080\107\056\108\052\110\067\056\119\055\061\061";"\104\099\074\107\067\069\075\117\048\089\085\061";"\119\056\113\090\070\120\061\061";"\097\110\112\043\071\082\061\061","\121\122\090\121\048\115\121\051";"\105\119\110\119\122\050\122\057\073\073\106\098\067\076\113\099","\122\109\078\068\053\075\053\090\085\088\121\099\055\056\110\090\118\079\122\066\053\050\121\084\098\103\121\054";"\085\075\104\055";"\047\075\107\075\067\087\100\053\103\109\117\050\088\120\061\061";"\081\119\067\053";"\074\081\081\075\088\113\055\116\065\111\113\102\078\083\098\061","\048\076\121\074\050\100\104\114\086\111\061\061";"\104\066\050\072\057\120\061\061","\102\109\050\089\119\102\053\072\067\050\087\057\072\113\074\056\105\082\061\061";"\055\073\083\056\053\103\102\056\081\103\119\115\105\088\122\101\121\111\061\061";"\100\056\105\047\082\055\089\112\113\067\079\119\055\069\078\065\073\076\122\082\083\120\061\061","\105\120\061\061";"\115\088\073\049\079\082\061\061","\098\102\087\080\085\071\074\112\121\116\053\105\122\116\074\104","\120\087\075\100";"\053\056\119\099\053\056\119\068\070\111\061\061";"\114\119\121\075\122\076\119\101\114\099\113\110\085\079\053\098","\077\075\057\115\066\097\055\088\075\082\061\061";"\084\043\101\103\097\051\081\070\083\052\110\111\050\110\112\049\057\076\084\061","\055\073\087\108\119\109\065\105\067\050\111\051\114\050\050\089\098\109\085\061","\116\077\083\073\122\079\084\102\083\056\084\061","\082\110\050\086";"\099\098\075\048\067\118\100\116\051\084\101\067","\087\089\097\117\077\082\061\061","\081\051\117\121\047\077\121\076","\112\048\098\105\099\070\068\099\055\122\054\043\067\088\055\105\108\102\047\080\065\107\088\049\053\103\051\109\070\111\061\061","\075\075\107\057\083\087\102\061","\057\104\105\075\115\066\113\080\056\116\102\061","\079\067\099\066\047\108\055\043\077\102\120\061","\083\113\068\102\120\111\061\061","\089\085\087\107\110\055\061\061";"\122\109\078\068\053\075\053\090\085\088\121\099\055\056\110\090\118\079\055\061";"\100\119\108\043\067\113\112\061";"\122\089\053\087";"\056\121\047\105","\055\054\074\115\118\050\070\114\122\116\113\069\121\075\119\084\105\097\098\061";"\077\098\052\082\053\118\072\121\047\087\119\051\080\082\061\061";"\072\115\087\106";"\053\109\065\089\118\073\113\099";"\085\056\119\099\081\079\078\050\053\079\119\068\085\108\087\117\085\079\119\089\070\108\050\061","\106\068\109\106","\054\109\104\122";"\048\115\078\076\076\104\089\120\085\104\079\101\083\056\114\061";"\065\112\104\105\108\079\119\049\049\065\109\105","\052\114\107\121\088\083\084\101\054\117\085\061","\055\121\053\048","\067\056\051\120\050\071\048\061";"\057\067\070\113\055\106\069\100";"","\105\085\087\115\079\088\099\120","\072\056\087\119\118\071\074\081\102\097\111\056\122\076\055\048","\104\070\048\066\115\082\061\061","\056\112\108\107","\107\118\052\099\068\056\081\103\050\122\073\102\074\074\109\048\050\049\054\105";"\049\083\071\109\083\120\102\086\121\065\048\072\054\121\056\097\085\116\052\121\088\111\061\061","\102\119\108\121\070\111\061\061";"\075\074\112\085\112\047\053\097\054\120\061\061","\079\119\112\105\097\119\067\078\048\054\074\102\072\115\085\072";"\075\097\068\043\076\102\065\089\043\098\100\070\075\057\051\076\097\055\061\061","\102\056\119\099\055\103\122\099\085\109\078\080\070\103\122\078";"\114\075\122\108\067\119\110\114\070\054\113\106\085\050\122\097";"\119\056\113\090\070\075\053\117\085\050\121\112\081\073\051\050";"\097\067\099\081","\101\087\073\113\054\106\089\104\113\117\077\061","\103\073\075\051\097\055\074\052\119\106\086\114\099\098\103\047\089\090\103\099\080\043\082\089\105\055\102\114\108\099\073\109\049\107\115\100\053\105\082\117\054\114\112\061";"\077\066\083\084";"\104\079\078\047";"\105\086\067\070\074\122\066\080\049\065\043\083\050\055\061\061";"\102\114\083\076\043\109\051\068\052\122\098\055\068\075\119\097";"\073\068\051\068\089\114\110\108\068\047\067\076\066\054\067\118\080\075\050\061";"\066\079\112\061";"\080\084\065\066\083\097\074\107\112\047\071\081\069\073\075\061","\085\043\081\089\101\053\048\061","\111\081\047\055","\073\073\082\056\118\075\065\084\102\056\106\050\105\109\070\112\085\111\061\061","\071\053\052\112\115\115\084\073\104\055\061\061","\077\100\083\072\057\082\061\061","\118\108\074\116\073\103\090\080\081\088\121\121\070\103\119\076";"\122\056\119\099\055\056\110\090\118\079\122\089\053\073\048\061","\101\099\120\112";"\105\097\113\072\070\108\075\048\085\072\087\122\122\109\078\079\121\120\061\061","\053\089\052\054\110\082\061\061";"\086\053\107\080","\070\106\080\082\075\075\081\119\097\109\082\061","\043\117\056\105\071\050\068\097\110\118\048\073\117\116\043\115\073\121\108\103\054\097\082\099\048\077\082\061";"\081\078\102\106\105\056\099\051\067\113\110\068\114\055\061\061","\085\120\112\090","\114\071\109\074\056\055\061\061";"\108\106\108\082\054\107\116\087\120\083\087\122\101\109\072\071\056\077\097\090\089\111\061\061";"\105\073\106\054\070\079\113\068\098\056\102\061","\110\105\113\047\101\081\066\107\121\047\075\061";"\118\073\113\099\081\120\061\061";"\048\065\102\086","\082\081\067\105\090\075\097\080\065\090\103\081\108\069\074\110\113\107\122\110";"\081\048\085\103","\104\102\078\097\079\067\090\107\071\085\099\108\076\082\068\111\072\088\072\050\097\055\061\061","\110\098\111\084";"\100\071\121\084\118\071\103\117\074\069\097\065\048\057\100\065\083\084\053\069\080\120\061\061","\106\090\051\057","\088\081\050\111\120\054\087\079\074\119\051\043\118\111\089\067\104\081\050\104\086\088\111\061";"\119\106\076\117\050\122\119\113","\106\065\120\111\065\049\087\102\068\049\097\097\069\121\082\054\051\079\115\087\101\111\061\061";"\089\121\085\119\072\088\076\043\047\073\051\113\100\055\061\061";"\121\121\105\084\049\117\098\116";"\085\116\078\049\071\120\088\057\077\078\104\065\072\115\109\089\101\121\043\082";"\043\075\112\069","\102\108\077\074\073\082\061\061";"\103\116\065\088\098\082\061\061","\119\111\061\061","\097\086\050\100\087\116\068\109\076\066\055\057\047\111\061\061";"\097\069\082\119\105\049\070\084\053\119\074\106\066\047\069\087\120\111\086\051\083\086\111\061";"\083\107\076\105\088\075\083\051\114\104\119\111\107\110\109\052\054\117\099\103";"\119\105\086\088\051\078\069\078\112\102\089\054";"\070\071\121\117\055\109\083\122\121\079\116\089\070\054\119\103\098\082\061\061";"\111\100\115\080\082\122\085\076\101\090\102\061","\121\118\086\118\071\066\100\119\119\072\119\110\078\121\107\086\074\114\117\085\043\109\116\119\117\122\107\050\079\113\084\061";"\081\079\119\114\118\109\119\075\119\054\074\097\105\097\122\076\072\055\061\061","\110\099\119\112\055\111\061\061";"\089\077\104\120\048\082\061\061","\113\069\110\075\053\089\089\054\081\055\061\061","\106\081\105\088\102\122\043\082","\100\116\070\101\088\115\068\100","\085\079\121\110\118\079\082\061";"\079\089\102\086\069\082\061\061";"\082\071\068\079\067\055\061\061";"\111\052\109\121","\056\087\116\120\085\049\067\055\113\082\061\061","\052\076\078\107","\114\088\110\102\070\047\055\070\065\076\103\118\101\065\104\061";"\083\070\067\121\109\106\088\057\110\076\055\061";"\053\056\116\110\070\079\121\112","\047\084\090\081\120\050\073\101\081\047\122\072";"\072\077\067\066\116\097\082\098","\122\119\049\074\084\116\052\118\069\082\101\072\043\111\061\061","\067\119\078\079\067\119\113\108\114\050\121\084\121\078\110\082\114\102\077\061";"\075\056\087\087\108\116\118\110","\076\071\077\119\070\054\075\115\085\104\066\082\052\122\068\074","\082\114\043\055","\105\118\087\079\098\067\074\083\119\103\118\083\113\055\061\061";"\097\120\055\078\105\120\061\061","\102\099\114\051\098\109\119\074\069\075\113\073\102\076\121\117\119\056\075\061","\054\115\069\070\112\050\072\065\110\048\049\076\115\080\043\115\088\089\114\120","\052\122\116\112\101\120\061\061";"\056\067\103\076";"\080\114\054\103\107\048\077\078\115\052\065\056\073\104\114\112\074\055\102\080";"\082\065\111\118\049\055\061\061","\085\073\065\072\114\072\074\072\070\056\121\121\119\099\075\082";"\084\050\120\099";"\088\109\112\101\068\066\122\086\055\111\116\049\070\121\055\050\079\099\085\061","\055\115\120\065\071\052\113\051\080\121\098\115\081\100\073\048\113\120\102\068\079\072\088\051\070\052\072\118\072\082\061\061";"\055\115\089\074\098\049\075\098\065\119\048\061","\114\074\053\115\108\119\116\057\055\082\115\119\076\074\117\074";"\070\079\065\054\070\108\087\090\118\109\085\061","\102\082\049\113\081\053\101\043\079\075\098\061";"\067\108\050\069";"\055\056\113\068\098\056\119\084","\067\074\069\084\119\112\118\087","\081\079\065\089\114\099\065\122\114\078\087\115\085\103\055\106","\120\068\069\102\072\120\066\089\118\100\108\084\101\047\048\085\110\090\066\117";"\115\076\077\051\070\081\097\111\071\100\052\103\056\049\072\051\116\073\086\072\077\111\061\061","\104\118\080\043\054\108\066\115\076\057\090\056\118\108\088\119\117\082\061\061","\070\081\049\113\121\082\067\087\071\056\117\089\115\105\085\116","\078\109\108\103\107\102\118\067","\099\083\109\086\108\055\061\061","\107\069\082\079";"\087\077\049\105\086\043\108\080\104\078\101\103\077\114\119\072\101\089\108\074","\106\087\057\112\080\117\118\043\052\122\122\108\112\081\100\072\097\054\081\109","\109\108\053\057","\085\050\067\121\074\069\082\122\097\099\100\047\085\089\075\061";"\115\122\071\066\057\120\119\121\048\116\102\079\073\113\114\112\118\053\043\119\108\099\065\100\110\113\056\075\109\120\061\061","\099\119\074\083\084\121\078\106\106\114\109\051\107\080\113\085\079\071\068\086\116\120\061\061","\072\068\066\113\057\076\115\048\109\119\082\072";"\053\071\049\115\078\069\076\081";"\080\068\081\066\106\116\114\048";"\097\089\108\073\111\120\061\061";"\075\120\120\071\083\086\087\102\051\078\099\122","\078\099\121\088\054\120\061\061";"\055\056\065\068\118\109\119\076\070\120\061\061";"\106\086\048\111\115\049\107\104\108\084\102\117";"\070\079\113\080\118\079\102\061";"\084\055\070\072\079\120\061\061";"\116\087\109\099\121\070\051\051\111\080\098\061","\105\069\081\081\098\071\068\114\082\105\075\117\055\055\061\061","\119\102\122\090\118\072\104\061","\071\068\104\118\103\112\077\069\118\077\107\101\084\068\069\057\074\077\115\081\082\055\061\061";"\067\070\103\054";"\084\122\104\107","\051\117\081\077\071\110\080\076\086\100\119\101\054\117\050\089\076\120\061\061";"\090\088\070\110\047\108\116\070","\054\088\043\103\054\081\086\112","\073\102\090\056\070\078\078\074\081\050\070\048\067\072\074\105","\067\077\075\061","\122\050\098\076\115\056\100\057\113\102\107\098\098\120\071\067\050\111\061\061";"\118\055\102\119\071\083\121\082\111\105\114\061";"\122\079\078\054\098\056\065\068\118\109\119\076\070\120\061\061","\104\048\113\077\068\072\089\055\090\084\080\055\107\080\122\111\086\053\055\061";"\087\072\065\067\085\115\106\078\110\085\118\068\078\113\087\101","\078\119\065\043\086\120\061\061";"\076\066\104\071\087\043\082\110\119\083\080\050\057\105\049\090\102\057\066\122\056\055\061\061";"\053\118\055\076\117\071\085\115\075\047\098\098\079\086\118\088\050\056\070\047\100\120\061\061";"\077\054\111\052\101\051\109\072";"\049\075\099\098";"\081\121\066\053\085\080\075\116","\121\051\097\055\053\072\056\073\052\073\103\081\067\102\105\098\070\074\068\057\112\111\061\061";"\122\056\119\099\055\103\122\099\085\109\078\080\070\103\122\078","\055\090\116\050\085\043\088\069";"\122\065\099\121\088\110\078\070\051\111\061\061","\102\112\112\065\105\054\079\111\082\110\111\068\100\102\056\071\103\048\072\090\100\082\061\061","\099\076\120\061";"\052\088\112\061";"\054\081\067\115\121\055\110\099\051\054\074\069\054\075\065\072\111\055\072\090\057\105\054\072";"\073\105\049\043\112\077\085\099\082\055\077\061","\111\082\073\089","\084\043\113\055";"\090\101\077\053\116\102\073\097","\070\079\113\054\081\082\061\061","\080\118\122\090\049\104\110\088\088\049\102\061";"\073\090\109\117\070\070\104\115\051\103\097\081\050\120\061\061";"\043\081\047\056\076\054\089\074\079\073\113\101\086\049\052\086\110\105\075\061","\071\109\052\087\083\078\075\120\099\080\088\075\043\048\082\061";"\057\051\120\047\057\047\077\061","\115\122\070\083\054\117\054\119\054\083\104\061","\077\098\051\072","\121\083\097\053\114\111\061\061";"\055\056\065\084\118\071\087\072\053\103\113\116\053\073\106\076\053\102\083\078\067\103\074\117\081\073\106\099";"\115\087\076\057\050\073\065\065\114\057\114\088\057\053\075\086\077\098\097\111","\085\116\043\047","\087\068\057\119";"\070\120\061\061","\121\088\083\087\090\053\121\050\074\120\061\061";"\118\079\119\068";"\085\081\113\113\067\052\079\053\115\106\099\048\090\087\075\061","\086\078\099\108\054\082\061\061";"\068\089\078\101\116\097\070\114\049\071\071\070\083\073\048\070\073\120\071\073\099\111\061\061";"\089\089\105\090\067\069\108\100\120\113\098\061";"\102\100\043\070\050\074\055\114\118\119\121\057\076\047\052\085\106\106\054\072\052\120\061\061";"\084\065\081\088\088\116\068\100\073\072\068\085","\073\097\119\114\081\078\074\080\119\088\102\082\119\099\113\103\055\099\085\061","\078\110\108\056\113\078\108\101\053\055\048\071\043\077\074\088","\055\071\075\047\107\120\061\061";"\102\079\051\110\067\055\061\061";"\101\113\099\113\079\055\061\061","\080\069\108\108\121\099\115\088\110\087\114\120\081\100\053\065\050\101\075\084\114\117\101\082\082\050\085\061";"\081\073\090\066\105\076\078\089\072\103\074\119\098\078\074\066";"\104\067\105\056";"\075\070\070\072";"\084\122\084\119\090\106\066\104\079\101\077\061","\105\055\107\100";"\115\102\101\072\065\086\051\119\105\112\101\084\114\121\081\078\043\055\061\061";"\100\052\049\101\122\053\114\083","\047\109\053\110\104\043\122\066\090\115\097\109\048\120\061\061","\117\102\075\084\108\100\116\081\117\120\061\061";"\113\102\048\103\116\120\061\061";"\079\088\106\055\116\115\079\111","\055\056\114\056\072\079\051\117\114\076\070\083\118\108\078\121";"\077\105\081\068";"\070\090\055\068\077\118\089\068\087\076\109\079\112\068\083\070\118\109\103\073\080\111\061\061","\055\080\090\117\087\120\061\061";"\072\050\077\054\053\109\098\051\085\078\074\090\105\109\051\122","\089\043\107\102\066\114\101\078\117\106\054\056\086\054\067\083\088\072\104\121\089\085\049\068\090\066\108\081\109\055\061\061";"\049\109\078\122\086\050\122\047\115\070\057\079\099\119\074\112\111\072\111\061";"\047\049\108\048\068\054\111\122\100\122\057\109\110\084\087\115\120\055\061\061";"\081\080\077\082\100\107\051\043\043\116\090\087\086\075\048\061";"\054\107\076\108\076\100\107\114\119\115\083\066\069\097\052\043\069\102\084\054";"\103\111\054\069\111\070\104\061";"\120\076\052\066\066\117\090\057\055\079\069\086\082\070\069\108","\087\083\072\066\120\055\061\061";"\076\073\075\061";"\098\073\122\085\075\072\085\115\090\111\061\061";"\117\085\056\084\049\081\054\112\116\083\075\061","\087\071\105\103";"\110\108\081\106\073\077\081\115\068\052\050\061","\122\075\084\089\098\109\053\108\055\073\070\089";"\088\082\120\047\119\075\069\105\122\103\070\120\106\120\061\061","\103\066\057\102";"\122\072\056\089\106\110\054\112\057\087\111\066\104\114\054\071\056\068\053\051\054\120\079\070\118\087\078\109\050\103\056\069\069\053\071\087\070\049\103\108\101\067\052\085\076\055\077\061";"\107\099\075\054\118\082\068\071\113\122\099\079\057\102\105\112","\078\103\116\078\104\074\078\069\072\073\052\118\098\055\061\061","\112\076\088\109\107\098\090\049\113\051\105\090\109\111\061\061";"\105\119\121\114\121\102\102\099\122\075\083\050\085\102\113\103";"\088\115\076\098\100\053\077\082\085\099\082\112\119\108\052\120\119\111\061\061","\114\080\109\047\076\107\078\098\099\043\103\085\111\053\065\072\119\103\085\061","\068\101\080\073\106\076\080\104\107\097\104\081\047\108\079\107\081\073\100\089\051\106\119\073\081\103\073\110\097\111\061\061","\077\076\043\122\109\107\118\078\056\117\050\061","\073\069\102\071\102\103\072\103","\084\116\116\101\103\047\107\084","\066\066\075\105";"\066\102\067\055\084\090\107\074\055\115\074\054\113\052\077\115\112\087\051\066\073\111\061\061";"\117\111\105\069\082\121\051\048\050\118\119\119\053\120\061\061";"\072\103\089\106\081\069\077\078\081\117\055\061","\051\113\052\085\078\086\115\071";"\081\107\111\070\111\117\110\121\066\104\102\061","\049\105\076\047\103\072\055\061","\107\101\111\108\047\051\085\071\074\082\122\057\103\072\114\089\056\099\099\109\068\055\061\061";"\070\079\065\068\070\073\116\080\053\103\104\061";"\065\112\043\111\106\118\079\108","\102\068\122\076\107\104\072\052\084\116\111\070";"\098\110\080\053\069\057\119\089\068\113\105\106","\084\082\061\061";"\069\052\073\088\090\115\099\119\101\119\116\106\047\090\085\097\109\117\110\066\088\104\084\061","\069\080\111\078\053\057\112\090\069\111\061\061","\114\101\066\101","\065\075\119\085\110\069\114\061","\076\082\117\078\085\087\117\102\098\074\054\065\074\075\099\102","\054\054\122\090\066\080\068\119\049\082\117\043","\100\052\076\110";"\050\055\087\108\119\106\087\078\068\076\109\049\055\049\065\052","\122\114\068\052\088\067\109\114","\097\051\079\113\069\104\072\113\065\108\050\061","\051\122\117\120\070\111\061\061";"\100\106\084\097";"\108\066\066\079\107\082\061\061";"\069\076\082\050\067\122\067\121";"\081\052\083\106\115\055\107\085";"\108\056\057\079";"\120\115\115\069","\101\121\086\114\065\103\113\114\109\102\100\102\047\111\061\061","\121\083\055\047\081\049\069\117","\065\101\102\119\113\074\048\056","\072\054\122\104\105\097\110\069\073\097\110\109\053\103\113\074\073\102\085\061";"\050\075\118\054","\116\114\083\052\086\084\085\061","\051\066\049\101\084\071\083\103\122\076\109\112\113\109\116\074\074\087\052\050\050\055\061\061","\088\068\122\052\085\088\052\117\075\082\082\061";"\055\106\079\088\067\068\055\061","\122\056\119\099\122\079\119\054\098\056\119\068\053\079\113\068\070\108\114\061";"\049\055\100\118\115\076\082\084\120\107\071\102\068\055\061\061";"\043\118\051\101\068\115\088\069\057\082\075\076\086\068\119\070\074\079\043\078\085\057\102\061","\077\057\097\075\113\098\066\086\085\087\113\088\071\105\103\056\049\120\049\106","\074\109\105\070\054\080\115\106\065\053\103\102\086\105\106\057\055\103\055\110\074\082\061\061","\120\097\056\100\053\081\051\115\098\080\103\120","\083\056\105\102\122\097\119\078\078\082\061\061","\054\057\053\104";"\073\078\121\098\102\054\113\056\114\108\075\056\105\113\087\108\102\078\111\061";"\065\122\085\111\114\082\061\061";"\078\084\082\109\117\114\102\066\084\055\043\052\048\049\112\109\066\111\111\061";"\089\067\104\097\113\090\089\049";"\082\080\086\108\072\107\117\076\112\119\077\099\113\075\114\067\110\120\061\061","\088\110\121\114\057\055\061\061";"\120\051\097\056\117\070\108\076\071\111\061\061","\104\067\110\114\080\055\061\061";"\085\086\072\117\082\055\061\061","\109\110\089\119\108\047\102\118\056\087\099\050";"\081\119\090\056\081\079\065\105\085\056\106\121\119\088\074\115","\083\054\114\054","\102\056\090\066\105\056\070\084\102\073\051\074\122\072\053\074\122\099\111\061","\119\079\070\109";"\070\073\106\082\098\073\121\107","\118\053\066\075\108\054\071\087\055\114\080\111\080\082\061\061";"\120\088\109\051\118\120\061\061","\073\100\098\105\071\078\047\112\078\103\099\113";"\047\080\113\118\074\120\061\061","\107\086\086\101","\101\069\065\073\078\099\051\084\089\054\056\055\072\078\088\101\090\090\050\113\111\120\075\085\108\077\076\117\083\086\086\073\050\107\086\121\117\111\056\047\088\070\098\061";"\055\099\055\054\122\079\077\048\114\073\122\116\055\099\121\073\121\078\104\061";"\073\052\055\056\121\054\057\082\099\065\085\061";"\086\085\069\103\047\111\061\061","\119\079\113\083\085\079\119\089\104\075\122\078\070\079\119\076\070\079\119\050\104\055\061\061","\069\111\061\061";"\051\054\117\083\108\122\086\080\088\117\103\112\098\112\108\049\043\069\056\077\085\055\061\061","\078\083\090\098\114\080\115\074\073\054\106\087\100\117\102\061","\082\070\082\065\047\072\101\084\080\107\080\121\074\122\050\099";"\089\055\048\061","\102\103\078\089\073\079\119\043\073\103\110\113\053\050\065\076\098\073\084\061","\105\079\097\114\097\121\117\087\117\055\113\112\077\072\089\065\076\069\052\071\088\082\061\061","\053\071\121\116\098\111\061\061";"\098\072\121\078\067\050\116\116\053\103\078\056\067\102\119\099\098\056\077\061","\049\081\098\079\106\099\116\081\055\055\057\114","\119\089\080\086\115\111\061\061","\117\117\053\107\090\089\078\112\085\048\103\106\110\118\056\065\112\079\075\117\073\082\061\061";"\099\119\051\088\081\088\047\077\122\086\112\061";"\103\100\117\115\110\075\108\116\090\055\051\051\117\099\070\050\073\043\112\061";"\118\088\110\119\081\072\053\054\119\056\090\057\070\113\110\101\119\119\085\061","\070\056\065\089\081\071\121\082\098\073\121\078","\103\099\085\061","\117\080\088\083";"\066\097\051\118","\114\079\053\070\108\080\050\083\104\057\079\048\119\079\043\079\065\049\114\068\069\111\061\061";"\120\081\081\080\085\082\061\061";"\099\108\081\072\118\109\078\050\107\106\049\117\120\101\098\061","\049\119\079\054","\119\105\109\113\098\057\057\071\098\097\047\101\070\048\120\061";"\085\069\087\087\080\051\104\066\083\043\080\086\116\122\111\061","\122\056\119\099\102\079\051\110\067\073\119\089\122\088\087\117\118\102\121\112\098\103\087\110\098\071\122\078\085\111\061\061","\079\089\085\082\107\055\061\061","\043\079\083\088\112\074\108\100","\082\056\106\081\052\120\067\122\077\112\077\085\089\111\061\061","\048\085\089\049\068\120\061\061";"\099\120\078\114\118\051\056\082\068\067\069\081\116\120\108\083\116\073\072\077\080\082\061\061";"\101\101\080\047\068\048\107\119\052\057\097\055\120\087\089\114\118\081\073\082\119\057\099\061";"\106\107\083\110"}},{__index=function(i,T)return rawget(i,"\121\087")end;__newindex=function(i,T,B)rawset(i,"\121\087",B)end})local function T(T)return i.Nnb[T+(-972321+1019203)]end for T,B in ipairs({{-518527+518528;(1354161-792264)+-561188};{((431713+245348)+269336)+(-994271+47875);-773110-(53780+-827276)},{(-1383814-(177887+-1198235))+363853,-476633-(-390415-86927)}})do while B[835554-835553]<B[755916-755914]do i.Ee[B[389017+-389016]],i.QN[B[-40737+40739]],B[-901970+901971],B[1048306-((614987+-496954)+930271)]=i.Ieb[B[979842-979840]],i.Ck[B[((-709757+1702814)+-1133709)-(-140653)]],B[-342798+342799]+((-675006+212916)+(-216672-(((-624339-(-573593))+524711)+-1152728))),B[-744257-(-744259)]-(-712749-(-1037139-(-324389)))end end do local T=B({Qob=string.char},{__index=function(i,T)return rawget(i,"\081\111\098")end,__newindex=function(i,T,B)rawset(i,"\081\111\098",B)end})local e=B({lY={T=-814938-(-814982);["\053"]=-766670-(-766695),["\054"]=894942+(77630+(691905+(590196+-2254622))),L=-881007-(-881042);r=-498967-(-498979);["\051"]=133764-133715;J=-180770+180771;P=-949627+949661,I=-291600+(782061+-490439),R=-516652-(-516700);f=206398+-206378,x=1021550-1021550,z=40355-40338;n=863256-(-100397-(-963620)),o=-254511+(591382+-336839);D=(693514+-698628)+5160,Y=749721-(1385717-636046),d=164238+(((470336-670391)-(-216053))-((-910379-(-110608))+979976)),["\043"]=(768189+(992566+-780670))-980027,l=508543+-508536;v=577160-(-921706+1498839),["\050"]=-365495-(787793+(-1803404-(-650080)));Q=678106-678080;["\056"]=-1002138+1002192,m=109036+-108998;M=620804+(-261206-359538),y=(((-928241+842719)+1037053)+-1938686)-(-987168);u=-758089+758136;j=-699556+699613,s=(-784437-43486)-(-630322+-197643);U=(-439929-(-394492))+45465,S=172187-172142,X=94856-94817,p=-163988-(-164028),F=145913-(-709711-(-855595)),H=(253684-28637)-225028,i=-825572-(-825590),["\047"]=(-224838-255851)-(-480751);["\052"]=-397265+397328;w=804508+-804487,t=-136104+136157,g=409627-409604;K=(341480+-619463)-(748851+-1026838),c=-473642+473694;N=(226969+258691)-485623;A=(-924362-(-914301))-(-10122),Z=-307139+307180;["\055"]=-490576-(-490592);["\049"]=(-145020+-459560)-(-1550591-(-946001)),a=1047950-(447468-(-600479)),k=-509921+509964;C=-714705+714735,E=-191747+191761,B=465410+(-788201-(-322806));O=-376174+376180,W=-884138-(-884147),V=(1221516-347728)+(-166213-707516);e=(349096-1002205)-(-653120),G=((-46116-(-389748+1319886))+379384)-(-596925);q=(-30878-(-540863))-(1455403-945423);b=621115+(-516234-104857),["\057"]=646623-646621,["\048"]=(-824640+531091)+293605,h=(-265058-(-751392))-486326}},{__index=function(i,T)return rawget(i,"\108\089")end;__newindex=function(i,T,B)rawset(i,"\108\089",B)end})local k=B({um=string.sub},{__index=function(i,T)return rawget(i,"\117\109")end;__newindex=function(i,T,B)rawset(i,"\117\109",B)end})local W=B({oD=table.concat},{__index=function(i,T)return rawget(i,"\111\068")end;__newindex=function(i,T,B)rawset(i,"\111\068",B)end})local h=B({eS=i.Du},{__index=function(i,T)return rawget(i,"\101\083")end,__newindex=function(i,T,B)rawset(i,"\101\083",B)end})local y=B({Sz=table.insert},{__index=function(i,T)return rawget(i,"\083\122")end,__newindex=function(i,T,B)rawset(i,"\083\122",B)end})local s=B({AY=type},{__index=function(i,T)return rawget(i,"\065\089")end;__newindex=function(i,T,B)rawset(i,"\065\089",B)end})local z=B({ym=string.len},{__index=function(i,T)return rawget(i,"\121\109")end,__newindex=function(i,T,B)rawset(i,"\121\109",B)end})local r=B({y2=math.floor},{__index=function(i,T)return rawget(i,"\121\050")end;__newindex=function(i,T,B)rawset(i,"\121\050",B)end})for i=270716-270715,#h.Tnb,-1018141-(-1018142)do local a=B({B_=h.jF[i]},{__index=function(i,T)return rawget(i,"\066\095")end;__newindex=function(i,T,B)rawset(i,"\066\095",B)end})if s.Lg(a.A9)=="\115\116\114\105\110\103"then local s=B({IU=z.Dkb(a.dm)},{__index=function(i,T)return rawget(i,"\073\085")end,__newindex=function(i,T,B)rawset(i,"\073\085",B)end})local g=B({xe={}},{__index=function(i,T)return rawget(i,"\120\101")end,__newindex=function(i,T,B)rawset(i,"\120\101",B)end})local x=B({Aeb=(((581452+-1614757)-(-111126))+(999951-(-663947)))+-741718},{__index=function(i,T)return rawget(i,"\065\101\098")end,__newindex=function(i,T,B)rawset(i,"\065\101\098",B)end})local o=B({sw=-812886-(-812886)},{__index=function(i,T)return rawget(i,"\115\119")end,__newindex=function(i,T,B)rawset(i,"\115\119",B)end})local A=B({eP=-920893+920893},{__index=function(i,T)return rawget(i,"\101\080")end,__newindex=function(i,T,B)rawset(i,"\101\080",B)end})while x.QF<=s.xq do local i=B({K9=k.vdb(a.Gr,x.WN,x.Gj)},{__index=function(i,T)return rawget(i,"\075\057")end,__newindex=function(i,T,B)rawset(i,"\075\057",B)end})local W=B({vn=e.cJ[i.lz]},{__index=function(i,T)return rawget(i,"\118\110")end;__newindex=function(i,T,B)rawset(i,"\118\110",B)end})if W.wn then o.y2=o.SO+W.y2*(-199808+199872)^((-94743-(-94746))-A.ye)A.nbb=A.Vn+((-321092-((796085+-2691805)-(20772+-930053)))-665346)if A.OU==828045-828041 then A.h2=794417+(-1103934-(-309517))local i=B({OM=r.KZ(o.lb/((-469539+37169)+497906))},{__index=function(i,T)return rawget(i,"\079\077")end;__newindex=function(i,T,B)rawset(i,"\079\077",B)end})local e=B({Pk=r.AG((o.Phb%(567026+-501490))/((-52233-(-50074))+2415))},{__index=function(i,T)return rawget(i,"\080\107")end;__newindex=function(i,T,B)rawset(i,"\080\107",B)end})local k=B({Lk=o.SG%((-26107-240553)-(-266916))},{__index=function(i,T)return rawget(i,"\076\107")end,__newindex=function(i,T,B)rawset(i,"\076\107",B)end})y.BG(g.Qj,T.Bk(i.z5,e.QA,k.T))o.iv=-688279+((-739369+332969)+1094679)end elseif i.x6=="\061"then y.gmb(g.yZ,T.E1(r.qmb(o.tE/((-1163900-(-604703))-(-624733)))))if x.D_>=s.Z4 or k.mcb(a.QP,x.Wv+(-1012649-(-1012650)),x.IT+(-357838+357839))~="\061"then y.Wk(g.Mf,T.cib(r.GH((o.PT%(-11667-(-77203)))/(-890644+890900))))end break end x.Bs=x.tlb+(-698207+698208)end h.eq[i]=W.Pd(g.z5)end end end return(function(i,k,W,h,y,s,z,P,r,Y,x,d,p,R,e,O,a,F,o,A,g,c,u)F,p,P,c,A,r,g,a,Y,R,u,e,O,o,d,x=function(i)a[i]=a[i]-(990290+-990289)if a[i]==-596825+(1476373-(1029995-150447))then a[i],r[i]=nil,nil end end,function(i,T)local k=B({tbb=o(T)},{__index=function(i,T)return rawget(i,"\116\098\098")end,__newindex=function(i,T,B)rawset(i,"\116\098\098",B)end})local W=function(B,W,h,y,s,z)return e(i,{B;W,h,y;s,z},T,k.cfb)end return W end,function(i,T)local k=B({QV=o(T)},{__index=function(i,T)return rawget(i,"\081\086")end,__newindex=function(i,T,B)rawset(i,"\081\086",B)end})local W=function(B,W,h)return e(i,{B;W;h},T,k.d3)end return W end,function(i,T)local k=B({Qm=o(T)},{__index=function(i,T)return rawget(i,"\081\109")end;__newindex=function(i,T,B)rawset(i,"\081\109",B)end})local W=function(B,W,h,y,s)return e(i,{B,W;h,y;s},T,k.qH)end return W end,function(i)local T,B=-644959-((-550797-(-824161))+-918324),i[(-1737053-(-979162))-(-757892)]while B do a[B],T=a[B]-(568464+(-651025-(-438385+355823))),T+(-991496+991497)if(-538591-(-333933))+((-346879-(-861235))+-309698)==a[B]then a[B],r[B]=nil,nil end B=i[T]end end,{},function()x=(174075+-174074)+x a[x]=(-1596485-(-914475))-(-682011)return x end,{},function(i,T)local k=B({OX=o(T)},{__index=function(i,T)return rawget(i,"\079\088")end;__newindex=function(i,T,B)rawset(i,"\079\088",B)end})local W=function(...)return e(i,{...},T,k.HF)end return W end,function(i,T)local k=B({zS=o(T)},{__index=function(i,T)return rawget(i,"\122\083")end,__newindex=function(i,T,B)rawset(i,"\122\083",B)end})local W=function(B)return e(i,{B},T,k.LR)end return W end,function(i,T)local k=B({sab=o(T)},{__index=function(i,T)return rawget(i,"\115\097\098")end;__newindex=function(i,T,B)rawset(i,"\115\097\098",B)end})local W=function(B,W,h,y)return e(i,{B,W;h,y},T,k.PG)end return W end,function(B,e,W,h)local v0,b,k0,k2,d0,R0,A,y,Z,q0,a0,Q,U,W2,u0,p0,B2,M,U0,Q0,I0,H0,m0,s0,K,h0,D,l0,Y,i0,N,M0,K0,G,L0,C0,x,z0,e0,O0,J,c0,C,S,E,a,v,X,n0,o0,q,b0,y0,I,E0,L,F0,t,h2,r0,z,o,x0,t0,S0,m,D0,w,l,J0,f0,N0,T0,n,A0,T2,P0,Y0,G0,X0,j,Z0,V0,W0,f,e2,w0,g0,i2,V,H,j0,B0 while B do if B<946247+(9128960-901966)then if B<78479+4495125 then if B<-747953+((2918094-1013750)-(-885607))then if B<(737090+898608)-541261 then if B<(1045785+-420468)+-141367 then if B<-53565+409787 then if B<-499173+(1625073-1011760)then if B<(-418150+1447540)-931535 then C0=B t0=T((555697-(-348055+(1626573-587630)))-(-88800))T2=T((-1003297+-5112)-(-962155))B2=11511759179050-665862 H0=r[o]t0=I0[t0]i2=r[a]e2=i2(T2,B2)U0=H0[e2]t0=t0(I0,U0)B=t0 and(-49389-(-985483))+(3587515-126563)or-440379+9174227 Q0=w0 E0=t0 else B=true B=B and((-904991-(-673658))-(-651897+-350572))+(13138813-(-762453))or(-290684+11066901)-768224 end else if B<-899783+1180660 then y=T(558001-(80214+523971))B={}L=T(((912994+155833)-659841)-455794)x=B Y=T(((-19690-140121)+256909)+-143611)B=i[y]D=i[Y]L=D[L]Y={L(D)}D={B(k(Y))}o=D[(-681449+1643959)+(-1777564-(-815056))]A=D[(-556542+1169534)-612989]y=D[(1236482-1009723)+-226758]B=(539445+-152335)+7180498 D=y else y=r[W[350926-(-634410+985335)]]B=not y r[W[((-119123-(-242160))+-543935)+420899]]=B y=r[W[-614947+614948]]B=y and 13386057-1036045 or 16323276-435465 end end else if B<((-155919+428893)-323269)+459625 then if B<-777287+1153817 then B=r[W[477556-477552]]B=B and 6254708-206669 or(9973249-(-962779))-(-882029)else v=-796132+1502202560577 D=T(299259-345966)A=i[D]Y=r[W[(-1310295-(-1046514))-(-263783)]]f=T(-741134-(-51864-((1041475-((-493156+376366)-(-616823)))-(-100993))))L=r[W[153680+-153677]]S=L(f,v)D=Y[S]B=A[D]D=p(714975+(9473800-(-803519)),{W[315823-315821],W[-808201+(-373620+1181824)]})A=B(o,D)A=T(1046186+-1092370)B=i[A]L={B(o)}Y=L[927155+-927152]B=920349-(-32445)A=L[128390-128389]D=L[450096+(-842706-(-392612))]end else if B<982947-527832 then B=r[W[-750373+750381]]f=2315406290254-546064 y=B()B=r[W[-471206+471209]]S=T(-460971+414433)A=T(-1063363-(-1016547))a=r[W[865408-865404]]x=r[W[(((279774+(-746565-(-963899)))-516868)-(-967429))+-947664]]D=35028159771556-(-795011)y=T(-716271+669444)o=x(A,D)y=B[y]z=a[o]a=true y=y(B,z,a)B=r[W[-162756-(-162762)]]z=r[W[-342016-(-1320466-(-1150570-(-172123)))]]L=29714151564170-351205 Y=T(57658-103860)o=r[W[135529+-135525]]A=r[W[(-1714000-(-938357))-(-775648)]]G=(1087239618646-135589)-(-231626)D=A(Y,L)x=o[D]o=r[W[-869778-(-869787)]]D=r[W[-594749+594752]]A=o(D)D=r[W[-106882-(-106886)]]K=T(-50526+(843484+-839387))Y=r[W[-234343+234348]]L=Y(S,f)o=D[L]L=T(-48008-(484859-(587420-100781)))Y=i[L]S=r[W[80224-80220]]f=r[W[897184-897179]]v=f(K,G)f=556133+-555878 L=S[v]D=Y[L]L=(592521+-1316598)-(-634841-89491)S=(483716-(-710670+1206608))-(-12477)Y=D(L,S,f)a={[x]=A;[o]=Y}Y=T(-775876-(-729688))D=i[Y]x=.3 L=r[W[-309148-(-309152)]]v=T(-721417+674699)S=r[W[67790-67785]]K=-332633+29289806213084 f=S(v,K)Y=L[f]f=T(415019+-461818)A=D[Y]Y=r[W[793815+-793811]]L=r[W[360256+-360251]]v=9406150434087-(1240522-426574)S=L(f,v)D=Y[S]o=A[D]A=-614538+30435750308100 y=B(z,a,x,o)D=4931338176956-334111 B=r[W[(466204+-522303)-(-56102)]]z=r[W[-345795-(-345799)]]a=r[W[((954248+-1040876)-843355)-(-202865+(-278568+-448555))]]o=T(622863-669270)x=a(o,A)A=T((-1010651-(-821806))-(-902361-(-760334)))y=z[x]a=r[W[-235519+(768872-((-449092+(206309-(-283473)))+492659))]]x=r[W[-579275-(-1031314-(723363+-1175397))]]o=x(A,D)z=a[o]B[y]=z B=(879146+13706928)-710705 else K=T(-424549+377736)f=-595135+8089703208366 y=r[W[-190503-(242823+-433334)]]x=r[W[((1430962-(439585-(-379229)))+((-1038992+-365256)-(-133831+-685978)))+(-912412-(477923+(((127522+677439)+(-711540-(-254435)))+-1710484)))]]o=r[W[-365181-(-365184)]]D=T((-153043-(-55039))-(-51359))Y=-552516+27411389816709 A=o(D,Y)a=x[A]A=T((870592+-186830)+-730465)o=i[A]S=T(-548083+501609)D=r[W[267328-267326]]Y=r[W[-827176+827179]]L=Y(S,f)A=D[L]f=710866+240079278993 D=47281-47271 x=o[A]L=(622894+-1386111)-(-763227)A=-283786-(-283786)Y=710843+-710843 S=T(658079-704303)o=x(A,D,Y,L)y[a]=o y=r[W[443062-443053]]G=(746805+(25441600192672-819470))-(-765335-(-1016797))x=r[W[((453417-(-103450))-(555690-(-485434)))-(529111-(1523603-510227))]]D=r[W[997871+-997869]]Y=r[W[-968315+968318]]L=Y(S,f)A=D[L]B=9998792-714614 Y=r[W[-1006749-(-1006755)]]S=r[W[(1003388-412025)-591361]]f=r[W[(-948959+897894)+51068]]v=f(K,G)L=S[v]D=Y[L]o={[A]=D}A=460371.25-(((((637471-(-106095))+65532)+-314577)-840682)+806532)a=y(x,o,A)end end end else if B<1192687-269379 then if B<1021097+-400365 then if B<-838479+1408062 then E0=X0(I0)B=15395515-(-529494)else G=r[W[300835+-300833]]Z=T(((853347+-859609)+309214)+-349654)b=r[W[151652-151649]]q=-956027+(12273261228606-(-910088))N=b(Z,q)v=T(766136-812991)K=G[N]v=S[v]v=v(S,K)f=v B=v and-50409+(13987606-650677)or((-1013597-(-695437))-(-340380))+(4187456-614937)end else if B<209751-(-472194)then D=r[A]B=15255922-(-1014126)y=D else B=true r[W[-1022376-(-1022377)]]=B y={}B=i[T(-514794+468262)]end end else if B<1227514-276611 then if B<1832075-900461 then y=r[W[305810+-305808]]z=T(417137+-463829)z=y[z]z=z(y)y=nil B=11582+11540968 r[W[(-698782+1677313)-978529]]=y else N=#G j=-443679+443679 b=N==j B=9755609-(-61257)end else if B<1000262-21985 then Y,S=A(D,Y)B=Y and(8667306-18075)-(-518799-409220)or 12722651-(-584311)else L=29946119516767-(-331206+-136630)B=r[W[-746902+746903]]Y=T(714416-760611)f=T(953611+-999804)z=r[W[-632925-(-632927)]]o=r[W[1047521-1047518]]A=r[W[(-152504+(-530481+(361969+132165)))-(-188855)]]D=A(Y,L)x=o[D]A=r[W[-454360+454365]]Y=r[W[60735+-60732]]v=(25205702901794-371673)-(-299579-(890582-361929))L=r[W[-51378-(-51382)]]S=L(f,v)D=Y[S]o=A[D]a={[x]=o}x=.15 y=B(z,a,x)B=i[T(660149-706524)]y={}end end end end else if B<2303198-808773 then if B<-909730+2261182 then if B<1740128-(-80649+525742)then if B<981868+235825 then w0,I0=M0(n0,w0)B=w0 and-153032-(-181450)or(-161154+6116566)-442014 else q=v==K Z=q B=-740505+2810430 end else if B<-461059+1771343 then z=e[-631479+631480]o=T(743286+-789509)x=i[o]o=x(z)S=4166743882432-(-1031561)L=T(288407-(-536886-(-872151)))A=r[W[677194+-677193]]D=r[W[-191744+191746]]Y=D(L,S)x=A[Y]a=o~=x y=a B=a and(-234297+1220448)+9859898 or 7014256-162885 else f=r[W[-486140+(1468842-((602850+818571)-438722))]]L=T(-633302+(-760405+(((-751537-(-963378))-530610)+1666085)))v=r[W[-1039933+1039937]]b=32232282860301-(-495452)G=T(-666547-(-620075))K=v(G,b)S=f[K]L=D[L]L=L(D,S)Y=L B=(541680+-454588)+(4798904-455776)end end else if B<-577820+1996009 then if B<-458572+1822383 then m=T(-927863+881605)J=T((160649-473597)+266214)B=i[J]j=i[m]J=B(j)B=T(709973+(-84356+(-108763-563136)))i[B]=J B=14760503-(813614+172296)else b=r[W[(789978+-693588)+(843705-940093)]]J=379131+2090946216310 q=T(484032+-530226)N=r[W[822646-822643]]Z=N(q,J)J=T(185846+((447181-(1003678+-941579))+-617598))j=(22705690044714-(-326555))-(-972168-33764)G=b[Z]K=f[G]N=r[W[(395969+-106478)-289489]]Z=r[W[-427358+427361]]q=Z(J,j)b=N[q]Z=T(244479-291234)G=a[b]v=K-G G=r[W[826143-826141]]q=(82822-970793)+24793459126012 b=r[W[((1751136-933871)-114804)-702458]]N=b(Z,q)K=G[N]B=v[K]v=B K=r[W[(555902-(-228192))-(984001+-199913)]]B=v<=K B=B and 13435279-((1001545-611836)-258160)or((544573-1031532)+((1127781-524785)+(-636747+625895)))+14344657 end else if B<1115255-(167263-495439)then B=T(279023+(277016+-602894))L=r[W[-503280+503283]]v=T(563173-(-611588+1221386))S=r[W[-530133+530137]]K=116768+25793100110816 B=D[B]f=S(v,K)Y=L[f]B=B(D,Y)Y=B B=Y and-353433+4102424 or(-137199+12984481)-(-923291)else x0=2285877495373-543693 z0=r[o]t=e0 r0=r[a]h0=B g0=T(166146-212550)y0=T((-977856-(-930121-(-410787)))-(-412131))a0=r0(g0,x0)y0=k0[y0]s0=z0[a0]y0=y0(k0,s0)W0=y0 B=y0 and 13722200-954689 or 16312837-832639 end end end else if B<1096096-(-638266)then if B<768488+844371 then if B<631093+890777 then y={}B=i[T((-451387-(-435923))-(-260228+291081))]else B=5274867-302238 y=r[W[((-342869-(-181488))+1014114)+-852731]]z=T(-702567-((-860683-575917)-(-780725)))z=y[z]z=z(y)y=nil r[W[(-1216931-(-1555046-(-623435)))-(355530-640852)]]=y end else if B<2659057-(294899+737669)then B={}z=B B=r[W[-707197-(-707198)]]B=B and-579481+14860227 or(695312+-201828)+-125530 else z=r[W[(((233380+-155286)-151715)+-371793)-(-445415)]]y=#z z=382582+-382582 B=y==z B=B and 13621341-(-69549)or 41010+2284899 end end else if B<683076+1341879 then if B<2616411-811987 then D=T(102662-((((-826495+1517488)-(-356406))+-130331)+-767904))y=r[W[-780979+780984]]x=r[W[-161538+161540]]S=T(-387532+340695)Y=-821285+24669312382919 o=r[W[(702889+-1746663)+1043777]]A=o(D,Y)a=x[A]A=T(((758747+-2290727)-(-990931))+(-88051-(-582393)))o=i[A]D=r[W[-628411-(938698+-1567111)]]Y=r[W[((-892672+(-260666+(-1041431+1428258)))-264760)+1031274]]f=292302+13707291130808 L=Y(S,f)S=T(-957497+910634)A=D[L]f=17135811041133-572301 x=o[A]D=r[W[-665048-(-665050)]]Y=r[W[-62777+62780]]L=Y(S,f)A=D[L]D=T(-861159+(-682219+1496780))o=x(z,A)y[a]=o y=r[W[-648290+(634154-(902227+-916368))]]x=r[W[884027+-884025]]Y=-872137+7273998590611 o=r[W[(436551+528813)-965361]]A=o(D,Y)a=x[A]o=r[W[-180500+180506]]D=r[W[242579+(796239-((-564282+((178299+(200261-(524322-(-301041))))+1095552))+954349))]]Y=r[W[(1251308-618002)-(118449-(-514854))]]S=T(-246214+199829)f=31477184891013-(-700530)L=Y(S,f)A=D[L]x=o[A]y[a]=x a=r[W[588216+-588209]]y=not a B=y and(7627911-741386)-903698 or-686259+16025265 else G=T(474046+-520753)K=i[G]G=T(-513145-(919913+(-1402595-(-16076))))B=(1040725+-297653)+7214975 v=K[G]S=v end else o,Y=A(x,o)B=o and-1025195+11228492 or(-44680+(-140861-(-451157)))+13289528 end end end end else if B<3320978-(-138752)then if B<3294965-((900603-67782)+((1766783-832436)+-828553))then if B<3073715-980234 then if B<2228194-(697197+-533312)then if B<1272408-(-782247)then j=(-971424+(190426-(-834089)))+(648560391166-972137)b=T(((375719+-306943)-((988543-20230)-515821))+337528)J=T(619132+-665639)G=i[b]N=r[W[653837-653835]]Z=r[W[735909+-735906]]q=Z(J,j)b=N[q]K=G[b]b=r[W[218232-(1115454-897224)]]q=T(-499457-(-452768))N=r[W[107353-107350]]J=(((-46564-564760)-(-667082))-(-148400))+33813626215377 Z=N(q,J)B=15608964-748825 G=b[Z]v=K[G]S=v else o=a B=r[W[-540906-(-540908)]]D=B(A)B=D and 1190311-(-133833)or 5080546-650326 Y=D end else if B<3119585-1035862 then r[a]=Z B=r[a]B=B and 290369+9529538 or 624582+4180125 else v=(((-288800-115439)+(628495-(-14489)))+-260003)-(309901+-331224)f=939984+-939981 S=g()b=d(-905717+(9987845-448398),{})r[S]=y B=r[Y]G=T(753305+-800069)y=B(f,v)f=g()r[f]=y B=-884181-(-884181)v=B B=536013-536013 K=B y=i[G]G={y(b)}y=(-460453-(-349064+854669))-(-966060)B={k(G)}G=B J=T(663017-709751)B=G[y]b=B y=T(880897+(-147691-(268099+511699)))B=i[y]N=r[x]q=i[J]J=q(b)q=T(-74136-(-27550))Z=N(J,q)N={Z()}y=B(k(N))N=g()B=13150629-(-479789)r[N]=y Z=r[f]y=793285-793284 q=Z Z=1030951+-1030950 J=Z Z=(-291458+882808)-591350 j=J<Z Z=y-J end end else if B<1815531-(-484431)then if B<(-958951+1912958)+1231831 then B=r[W[-727815-(-727825)]]y=B()B=i[T(-990348-((982194+-1307674)-618056))]y={}else v=r[W[-949432+949436]]L=Y K=v(S)f=K B=K and 15627695-657216 or 5170064-39828 end else if B<2561114-212213 then x=T(((343815+(-763858+(-8151-(-664430))))-(-463101))+-746044)a=i[x]x=T(-954113+907901)B=i[T((42254-(-782335))+-871359)]z=a[x]x=r[W[(((390434+171931)-(-228396))+-1070995)-(-333759+53524)]]a={z(x)}y={k(a)}else B=i[T(227446-274078)]y={}end end end else if B<-537694+3392597 then if B<-980030+3529078 then if B<684737+(1279868-(785590+-1197068))then H=r[a]B=H and 15891315-(-80314+-123330)or 7709552-(-346489-(-257315))y=H else L=T(677835-724294)G=16521360358863-(-142268)o=e[-56656-(-56660)]B=r[W[576661+(-49100+(457246+-984806))]]a=e[1043291-1043289]x=e[(-377856+808590)+-430731]A=e[-182346-(-182351)]z=e[-354443+354444]Y=i[L]S=r[W[-458913+458915]]K=T((-629800+-438368)-(-1021693))f=r[W[334151-334148]]v=f(K,G)f=(-916115.75-(-242054-382680))-(-291382)L=S[v]S=B S=o D=Y[L]L=x or f f=B B=o and((1353457-(1033853-36121))+(14323337-9091))-((-644485-(-521898))+-67581)or 2080611-38580 end else if B<-294943+3098699 then L=-631754+631754 B=r[W[-126668+126669]]a=x S=(-35638-(218971-1008500))+(-1291955-(-538319))Y=B(L,S)B=-103891+10637257 z[a]=Y a=nil else e0,k0=T0(B0,e0)B=e0 and(1653909-(-484995))-689776 or 16423141-(-135875)end end else if B<-123869+3244696 then if B<(-47126-(-1857494-(-951995)))+(1100913-(-930257))then B=r[W[247255-247254]]y=B()B=r[W[376638-376636]]y=B()B=r[W[(-1029325+777417)-(-251911)]]B=B and(-1316572-(-453817))+9679461 or 17332249-905903 else B=-53108+15111389 a=r[W[658117-658115]]x=r[W[-925419+925422]]z=a==x y=z end else if B<2688879-(-645255)then Y=r[W[-879920-(-879923)]]S=r[W[1045692+-1045691]]G=3593502935445-(-370300)B=11951879-923862 f=r[W[595736-595734]]K=T(-815558+768898)v=f(K,G)L=S[v]D=Y[L]o=D else X=not l N=N+m b=N<=j b=X and b X=N>=j X=l and X b=X or b X=(-413511+15221869)-(-439404+779049)B=b and X b=1372866-424890 B=B or b end end end end else if B<648280+3387845 then if B<4390842-639282 then if B<2788726-(-826413)then if B<(356191+2817968)-(-395391)then j=T(-551934+505652)B=i[j]j=T(786585+-832843)i[j]=B B=-15110+13789703 else G=r[W[-235483+235485]]b=r[W[(-505037+1434107)+-929067]]B=(1230871-(385404+-17260))+((-136097+(11127034-(-730653)))-(-702203))Z=T(652640-699013)q=1005504+((24921405968547-(920486+(-788337+582930)))-361036)N=b(Z,q)K=G[N]v=S[K]f=v end else if B<3400277-(-343358)then T2=r[o]i2=T(-949234-(-902843))B=5500039-(-558238)W2=-35164+34448485120603 i2=I0[i2]k2=T(417110-463661)B2=r[a]h2=B2(k2,W2)e2=T2[h2]i2=i2(I0,e2)H0=not i2 t0=H0 else B=T(-636737+590394)B=Y[B]B=B(Y)B=-193998-(-193999)r[W[(290113+-167776)+-122332]]+=B B=14341496-570923 end end else if B<(5296367-801879)-538235 then if B<4740069-849312 then D=T(((-715706+924160)-(-53888))-(1133580-824681))y=T(812416+-859263)B=i[y]z=r[W[-941572+941573]]Y=-937209+25722653305688 x=r[W[51623+-51621]]o=r[W[324488+(239420-563905)]]A=o(D,Y)a=x[A]x=r[W[((1020480+-2048080)-(-969136))+58468]]y=B(z,a,x)y=T(-313540-(-266693))B=i[y]z=r[W[-536041+536042]]x=r[W[(-282981+230953)-(-947247+(1761658-866441))]]D=T(-682486-(-31592-604123))Y=((21015225864581-(-1002270))-(-707261))-69756 o=r[W[(-719001+(58571+1697331))+-1036898]]A=o(D,Y)a=x[A]x=r[W[(1917477-966120)+-951353]]y=B(z,a,x)B=11017428-408071 else j=T((259191-831814)-(-525951))N=T(((709395-(-570274))-644843)-681533)b=i[N]K=v Z=r[W[-86698-(-86700)]]q=r[W[177620+(184600+-362217)]]m=8732357156270-21111 J=q(j,m)N=Z[J]K=nil B=b[N]b=B(x,G)B=(-207180+407788)+11050902 G=nil end else if B<4746010-767666 then f=(23595606998975-(-581249+(127369+1091219)))-(-731006)o=r[z]D=r[W[(-793816+((433511+(((610186+44594)+-731012)+873045))-238922))-197585]]S=T(378207+(-452639-(-27738)))Y=r[W[278330-(715880+-437552)]]L=Y(S,f)A=D[L]Y=T(-344442-(-298254))v=T(-386906+340599)B=8494078-(-879048)x=o[A]D=i[Y]L=r[W[-672584+672585]]S=r[W[-953200-(-131197-822005)]]K=29664551139012-(-848716)f=S(v,K)Y=L[f]A=D[Y]f=T(-230465-(-183903))Y=r[W[((217715+-1015118)+277760)-(-519644)]]v=-222697+13871918421067 L=r[W[324512-324510]]S=L(f,v)D=Y[S]o=A[D]a=x==o y=a else L=T(454260+-501109)B=r[W[147818+-147813]]a=r[W[353201-353199]]D=(30670123339115-((-754499+(-789697+744321))-(-355659)))-(-579643)Y=-859151+11237925587426 A=T(-1018947+972284)x=r[W[(661314+-869701)-(-208390)]]o=x(A,D)y=a[o]x=r[W[249107+-249105]]o=r[W[278789-278786]]S=-738530+28620957897208 D=T(-355026+(-709669-(-1018486)))A=o(D,Y)a=x[A]A=T(-784626-(-738355))B[y]=a B=r[W[(-957341-(-55217))-(-902129)]]D=13206438307700-664531 a=r[W[-443804+443806]]x=r[W[404610-404607]]o=x(A,D)y=a[o]x=r[W[363130-363124]]A=r[W[479202-479200]]D=r[W[(-602871-373254)-(-976128)]]Y=D(L,S)o=A[Y]a=x[o]B[y]=a B=r[W[-594603+594610]]B=B and-55901+6970828 or 978454+-516706 end end end else if B<(382097+-86822)+4147453 then if B<-555380+4958703 then if B<4054306-(-332753)then A=r[W[160434-160433]]L=T(-927441+880715)v=T(628874-675573)S=31235025441218-(-807318)D=r[W[-417096+417098]]Y=D(L,S)o=A[Y]Y=T(909989-(110220+845957))x=z[o]D=i[Y]K=10586534766701-713313 L=r[W[880967-(1016797-135831)]]S=r[W[80360-80358]]f=S(v,K)Y=L[f]A=D[Y]v=27044083511151-503205 Y=r[W[425062+-425061]]f=T((-514126-(-257981))+209928)L=r[W[-423815+423817]]S=L(f,v)D=Y[S]o=A[D]B=-96951+(5586823-(-133125))a=x==o y=a else k2=T((-257543-(-448922))-(285370+-47455))T2=r[o]W2=(-443542-(-154264))+13560674927406 B2=r[a]h2=B2(k2,W2)e2=T2[h2]i2=T(-404311-(294454+-652374))U0=B i2=I0[i2]i2=i2(I0,e2)H0=not i2 B=H0 and(629668+117892)+(2320972-(-575257))or-878424+6936701 t0=H0 end else if B<167391+4267536 then B=Y and 1346366-(-75408)or 599345+10004305 else x=r[W[((-320807+(1042640+(213871+-1546102)))-238319)-(68074+(-846153-(843037-(1092997-(365601-(-1014326+(1878928-819605)))))))]]a=x==z B=10843841-(-906549)y=a end end else if B<-963848+5505569 then if B<5288444-809339 then y=T(239181+-285491)Y=D(L,S,f)B=v y=B[y]y=y(B,z,Y,a)D=y B=i[T(-888418-(-842062))]y=T(-531514-(-484868))y=D[y]y=y(D)y={D}else z=g()y=T(194941-241705)r[z]=e[685180-685179]B=i[y]a=c(7535955-743772,{W[203743-(-334104-(-537846))],W[49121+-49119],W[-797659-(-797662)];z})z=F(z)y=B(a)B=i[T((293731+484207)-824684)]y={}end else A=x B=-137436+(-178925-(-316362))A=nil z+=B B=(8693345-395848)-(-814113)end end end end end else if B<-433592+7063112 then if B<-288404+6006662 then if B<-958535+(-648175+(7788787-(-523196+1419811)))then if B<645019+4359161 then if B<-10425+4894742 then if B<3957206-(-1238307-(320838+-740708))then y=r[W[634825-(-128873+763697)]]z=T(186281+-232963)Y=22729280445096-(-412354)D=T(-683395-(-637126))x=r[W[(-974239-(-43145))-(-931096)]]o=r[W[-765477-(-765480)]]z=y[z]A=o(D,Y)a=x[A]z=z(y,a)y=true B=z~=y B=B and(((-244973-(-268011+985725))-(-172589))+16582186)-(-72741)or-852696+9738392 else B=true B=16777936-923036 end else if B<-70214+4998378 then L=r[W[667208+(-1706704-(-1039498))]]v=T(-515035-(-468439))o=a K=(696626-360167)+29489446716429 S=r[W[183416+-183413]]f=S(v,K)Y=L[f]D=o[Y]B=not D B=B and 16615927-267898 or-335705+7608786 else B=i[T(-1081894-(-1035686))]y={}end end else if B<4577653-(-549531)then if B<4124910-(-917479)then Y=nil B=571160+1467363 D=nil else o=T(504-47299)B=r[W[-419894+419895]]z=e[(-381250+(-1482364-(-1008966)))-(-854649)]L=T(-134113-(-87671))x=i[o]A=r[W[-331760-(-331762)]]S=-189730+18888353005335 D=r[W[-1014838-(-1014841)]]Y=D(L,S)o=A[Y]a=x[o]y=B(a)r[W[270966-270962]]+=z y=r[W[857796-857792]]a=342452.25-342452 B=y>=a B=B and 13630128-106735 or 8759247-(-593254)end else if B<4405102-(-732380)then B=f and-296320-(((((23888-142041)+252380)-305698)-(-518206+(822940+-65010)))+-501450)or 462573+6359149 else j=T((-116014-(229178+-732864))+-434447)N=T(-62888-(-16700))b=i[N]Z=r[W[((-1157210-(-556792))-63955)-(-664375)]]q=r[W[-385424-(-385427)]]m=908528+29740865175574 J=q(j,m)N=Z[J]G=b[N]J=T(512314+-558760)N=r[W[876329+(-366958+-509369)]]Z=r[W[521530+-521527]]B=-158714+4618895 j=28979208645062-(-969969)q=Z(J,j)b=N[q]K=G[b]f=K end end end else if B<(513417+(658809+-2172042))+6460641 then if B<749372+(639939+4000661)then if B<59157+5249014 then m=22568139012294-(210405-619511)B=f j=T(-1011301-(-964986))f=g()r[f]=Y v=r[f]G=r[o]b=r[a]N=b(j,m)K=G[N]Y=v[K]B=Y and 7968015-(868459+(-1665478-(-379620)))or(-109338-(-571116+554040))+(14205188-(-69857))else a=r[W[962640-962636]]o=r[W[(-358737+((-345263+-288985)-(-1041094)))+-48108]]L=-423308+28498579347726 Y=T(-469981+423331)A=r[W[850392-(1773291-922901)]]D=A(Y,L)x=o[D]y=a[x]B=z==y B=B and-799694+10556640 or 204886+(-677321+8853785)end else if B<5000500-(-434497)then B=(-386727+-154528)+(652588-111333)z=B y=T(-75217-(-28975))B=i[y]o=r[W[-40291+40292]]A={B(o)}x=A[-49563-(-49566)]a=A[577736+-577734]B=(7174313-(-907869))-(-1311241-(-281813))y=A[131494+-131493]o=y else B=r[W[-215306-(245927-(959267-498027))]]B=B and 11429672-768901 or 36432+9457663 end end else if B<-327129+(-115359+5963183)then if B<(-874984+6158991)-(-37587-180112)then x=r[W[(-8114+473566)+-465450]]a=z==x B=6976737-946736 y=a else z0=nil b=F(b)K=F(K)c0=F(c0)A0=nil w=F(w)d0=F(d0)S0=F(S0)n0=r[o]a0=F(a0)G0=F(G0)m0=F(m0)E0=T(491420+-537887)s0=nil f0=F(f0)w0=r[a]e0=nil f=F(f)N0=F(N0)U=F(U)p0=F(p0)C0=13715775670231-825220 I0=w0(E0,C0)B=i[T(408599-454895)]i0=nil M0=n0[I0]n0=c(9426988-320942,{V0,J0,o,a,q0;T0,l0})A=F(A)y0=nil Q0=L[M0]K0=F(K0)l0=F(l0)N=F(N)V0=F(V0)S=F(S)Z0=F(Z0)L=nil Y0=F(Y0)J0=F(J0)k0=nil M0=T(835546+-882255)v0=F(v0)g0=F(g0)o0=F(o0)X=F(X)q0=F(q0)Y=F(Y)B0=F(B0)M0=Q0[M0]W0=nil n=F(n)Q=F(Q)j=F(j)P0=nil L0=F(L0)x=F(x)M0=M0(Q0,n0)t=F(t)O0=F(O0)l0=T(164672-211343)m=F(m)b0=F(b0)D0=F(D0)q0=i[l0]X0=nil X0=r[o]D=F(D)R0=F(R0)j0=F(j0)V0=r[a]V=F(V)r0=F(r0)M0=T(830642-877068)v=F(v)G=F(G)n0=((441623-248459)+(5742405901980-808311))-(-290857)u0=nil x0=F(x0)Q0=V0(M0,n0)l0=X0[Q0]J0=q0[l0]X0=u(-626001+17193174,{E;T0,o;a;M})h0=nil F0=F(F0)l0=.05 M=F(M)E=F(E)T0=F(T0)C=F(C)y={}q0=J0(l0,X0)o=F(o)a=F(a)end else if B<-847658+(-474031+6926969)then z=nil B=i[T(-865804+818934)]y={}else B=y and 802746+5074952 or 740149+6956797 end end end end else if B<5761171-(-315000)then if B<6715398-811961 then if B<5974001-((360968-((449476-(-401622))+(-347742-566291)))+-235184)then if B<6150895-394103 then z=e[265204+(941269+-1206472)]r[W[640893+((-1770021-(-665167))-(-463962))]]+=z y=r[W[473043+-473042]]a=.2 B=y>=a B=B and 13091526-(-194149)or-52531+5651357 else Y=(-104610+229659429473)-83909 x=r[W[-230523+230526]]f=(750092-(-97678))+15762356537776 S=T(-86184-(-39543))o=r[W[-944349-(-944353)]]D=T((895641-14158)+-927802)A=o(D,Y)a=x[A]y=z[a]a=r[W[-644707+644712]]D=T(148654+((838689+(-1487531-(-1027053+794412)))-(-220854)))B=y-a Y=-925436+(300078+16698610753491)a=B B=r[W[(-1202650-((-144504+(998785-641992))+-391759))-(-1023186)]]N=16019522389300-(150341-994878)x=r[W[(1102817-947973)-(789400-((678847+-865423)+821135))]]o=r[W[-319191-(-319195)]]G=725858+30797253061414 A=o(D,Y)y=x[A]A=T((-560303+106927)-(-406673))o=i[A]D=r[W[796686+(-835761+(188509+-149431))]]Y=r[W[(1093619-762431)+-331184]]L=Y(S,f)K=T(-13669-32582)A=D[L]x=o[A]Y=r[W[986857+(-687365-299485)]]S=r[W[(-1976107-(-1042112))-(-933998)]]f=r[W[-68248+68252]]v=f(K,G)Z=T(436450-482873)L=S[v]D=Y[L]K=34456896501591-(1375584-974755)L=r[W[-413495-(-413498)]]b=T(930715+(-793067+((-829000+1102712)-458235)))S=r[W[603390-603386]]v=T(705939-752793)f=S(v,K)Y=L[f]A=D[Y]S=r[W[(1354206-1013993)-(-139826-(-480032))]]v=r[W[347698-347695]]K=r[W[((1594445-885154)+210468)-919755]]G=K(b,N)f=v[G]G=T((173549+-579901)+(-154496-(-514124)))L=S[f]f=r[W[94650+-94647]]b=369319+11663193653809 v=r[W[-524234-(-524238)]]K=v(G,b)S=f[K]Y=L[S]f=r[W[231946+-231943]]G=T(-878937+832527)v=r[W[(625308+-1415043)+789739]]N=262938+1101271114020 b=(-908452+1907090)+(28775886803629-(-1232394-(-961695)))K=v(G,b)b=T(375719-422307)S=f[K]L=a[S]D=Y+L S=r[W[(388390+(676055-608318))-(349321+106799)]]v=r[W[-321019-(-321022)]]K=r[W[973847+-973843]]G=K(b,N)f=v[G]L=S[f]G=T(-493147-(-446798))f=r[W[-1000665+1000668]]b=2562022096412-(-1009687)v=r[W[372399-372395]]K=v(G,b)q=869128+10584040705391 S=f[K]Y=L[S]v=r[W[((923132-215869)-(-371270+556387))+-522139]]G=r[W[-836208-(-836211)]]b=r[W[799164-799160]]N=b(Z,q)Z=14706233871836-(-449946)K=G[N]f=v[K]K=r[W[-452143+452146]]G=r[W[-499947-(-204087+-295864)]]N=T(859794+-906134)b=G(N,Z)v=K[b]Z=-190512+4144772882730 S=f[v]N=T(233927-280341)K=r[W[-908589-(-874785-33807)]]G=r[W[1045035-1045031]]b=G(N,Z)v=K[b]f=a[v]L=S+f o=x(A,D,Y,L)B[y]=o B=-294761+10582383 a=nil end else if B<-762783+6654963 then B=z r[W[-17115+17118]]=B B=-474323+8171269 else G=not K f=f+v L=f<=S L=G and L G=f>=S G=K and G L=G or L G=(-401348+15758411)-(-948120)B=L and G L=-209335+9666306 B=B or L end end else if B<(-425384+1125009)+5348293 then if B<6424402-(-970328+(-301555+((-749936+1475930)-(-946033))))then L=22280890898329-(-226972)x=T(-572888+526429)a=i[x]G=((1331973461490-(-348495))-(-182431))-586668 Y=T(-1003049+(-687596+1644153))o=r[W[(1127707-493382)+-634323]]A=r[W[(-354707-71853)-(-426563)]]D=A(Y,L)Z=988946+22735217213640 B=14989748-(-349258)Y=T(-57669-(-11481))x=o[D]y=a[x]v=T((852519-(1748508-818233))-(-30998))D=i[Y]x=.7 L=r[W[-765039-(-765041)]]S=r[W[-425268-(-425271)]]K=24621495596389-(-75706-323236)f=S(v,K)Y=L[f]A=D[Y]f=T(-533510+487307)Y=r[W[470378-470376]]L=r[W[(((-1100242-(-849369))-(-1306199-(-767673)))+-448209)-(-160559)]]K=T((-864879+940710)+-122573)v=14425727772705-(-750609)S=L(f,v)D=Y[S]L=T(-164169+(238295-120314))o=A[D]Y=i[L]S=r[W[-77520+77522]]f=r[W[-569088+569091]]v=f(K,G)L=S[v]D=Y[L]v=T(267770+-314157)K=(-902422+9735627993624)-(-378435)L=r[W[(((330+-388922)+1383780)+-1577953)+(((-1605363-(-1035708))+1323852)+-171430)]]S=r[W[-190010+190013]]f=S(v,K)Y=L[f]v=6298202022644-699106 A=D[Y]D=-220344+(413872-193529)Y=true a=y(x,o,A,D,Y)b=31820987345592-(-396355)G=T((1030245-1033003)-44025)y=r[W[(812663+-33807)+-778846]]f=T(-64646-(-18047))o=r[W[750150+((212444+-1072423)+109837)]]Y=r[W[(-84387+-839625)-(-1351258-(-427244))]]L=r[W[-723516+723519]]S=L(f,v)N=T(658334+(-1442856-(-737988)))D=Y[S]L=r[W[982156+-982150]]f=r[W[-130672+130674]]v=r[W[122833+(-638196+515366)]]K=v(G,b)S=f[K]Y=L[S]G=11211676115099-(-631549)S=r[W[-234311+234313]]f=r[W[((-1161927-(-519395))-233144)+((-905914+(535278-298197))+1544512)]]K=T(764890-811289)v=f(K,G)L=S[v]v=T(575655+-622358)f=i[v]K=r[W[-337265-(-337267)]]G=r[W[-2295-(-2298)]]x=T((441171-830785)+343304)x=y[x]b=G(N,Z)v=K[b]G=(131269+866677)+(-869885+(-486957-(-358896)))S=f[v]K=299097+-299082 v=171226+-171226 b=-1023085-(-1023100)f=S(v,K,G,b)A={[D]=Y;[L]=f}x=x(y,o,a,A)a=nil o=T(((414409+-139231)+-1012848)-(-691024))r[W[780094+((678382-1047756)+-410713)]]=x y=r[W[84173+-84166]]o=y[o]o=o(y)else B=y and 6532483-757932 or-118246+10405868 end else if B<5660356-(-395095)then D=T(71879+-118287)a=T((((-813491+69421)+1246704)+(568887+(959630+(-433988+-2281369))))-(-637499))y=i[a]Y=35162746539397-(-756725)x=r[W[-125732+125734]]o=r[W[973174+-973171]]A=o(D,Y)a=x[A]Y=580600+15692116176961 B=y[a]x=r[W[-280301-(-280303)]]D=T(355763+(-1427529-(-1025303)))o=r[W[(-732650-(-975178))+-242525]]A=o(D,Y)a=x[A]y=B(z,a)B=(-19000+(958833+-1170120))+12048344 else B=U0 B=9646601-912753 E0=t0 end end end else if B<5805228-(-584374)then if B<55425+6112811 then if B<5134743-(-968171)then X=F(X)B=617492+13012926 V=F(V)m=F(m)Q=F(Q)l=F(l)n=nil M=F(M)else r[a]=H U=r[V]C=-217720+217721 E=U+C w=n[E]I=v+w w=344555+-344299 B=I%w E=r[X]v=B w=K+E E=-387970-(-561983+173757)B=-1033602+(7264945-130050)I=w%E K=I end else if B<(-704684+6907059)-(-144719)then a=y B=not a B=B and 9147514-(-294727)or 875754+-709116 else x=759285-759253 a=r[W[(-939610+1147126)+-207513]]z=a%x o=r[W[60166-60162]]v=280025-(-288902+568914)S=209103+-209101 Y=r[W[-833645+833647]]b=r[W[-527880-(-527883)]]G=b-z b=769817+(-727628+(-288313+246156))K=G/b f=v-K L=S^f D=Y/L A=o(D)o=4293973086.0-(218088+-1212298)L=792585+-792584 S=-369845-(-370101)x=A%o A=36074+-36072 o=A^z a=x/o o=r[W[877269-877265]]z=nil Y=a%L L=(4295191558.0-(-225781))-(-575895+1025938)D=Y*L A=o(D)o=r[W[211982-211978]]B=-539014+2864923 D=o(a)x=A+D A=1034143-968607 o=x%A Y=418473+-352937 D=x-o A=D/Y Y=-618115-(-17882-600489)D=o%Y v=(-507037-(-744697))+-237404 L=o-D Y=L/S S=((-421371+(-177760+(604396+-150262)))+((-615562-329897)+276607))-(-814105)x=nil o=nil a=nil L=A%S f=A-L A=nil S=f/v f={D,Y;L;S}D=nil S=nil r[W[890102+((366846-(642752+61928))+-552267)]]=f L=nil Y=nil end end else if B<6969052-365898 then if B<540739+5955517 then B=true B=B and-1029480+15057856 or-881160+(3518431-281783)else x=(724657-(-12269))+(-246076+-490849)a=r[W[792874+-792871]]z=a~=x B=z and 220037+6166681 or(585362+11438370)-45949 end else f=T((-32123-(-977846))-992430)S=i[f]b=T((-676441-(-396895))-(-232865))v=r[W[(816188+193930)-(-847184+1857300)]]Y=A Z=25312576868438-722636 K=r[W[1035372-1035369]]N=-218985+28657990512091 G=K(b,N)f=v[G]B=S[f]N=T(-813076+766503)S=B(x,L)K=r[W[-1038901-(-1038903)]]G=r[W[407504+-407501]]b=G(N,Z)f=T(561200-607591)v=K[b]f=L[f]f=f(L,v)B=f and 14183287-47312 or 130635+16477962 S=f end end end end else if B<-291264+8239843 then if B<(-113971+(563691+6504770))-(-235681)then if B<-313987+7164122 then if B<717726+6075358 then if B<(165951+-399956)+(1010679+5990759)then y=T(304194-350416)B=i[y]z=T(757520+-804049)y=B(z)y={}B=i[T(-317995+271346)]else y=T(-14962+-31885)B=i[y]B=B and 368251+3419810 or 8556146-(-501908-(-280614))end else if B<-310167+(-766580+7900740)then L=nil B=((20476-(-113962))-(901692+-1460257))+15163347 S=nil else y=r[W[(26489+-772672)+746184]]a=r[W[446738+-446736]]A=T(-634838+((-1373003-(645126+-1569294))-(-2040934-(-1004035))))D=316780+((27541756913760-(-520216))-(-336378))x=r[W[735805-735802]]o=x(A,D)z=a[o]B=y[z]z=B y=z B=z and(179929+12617341)-590776 or 431567+(-75834+5990442)end end else if B<711689+(-437368+6668610)then if B<-564996+7471521 then x=T(-744833+(-1048503+1746945))A=r[W[(325260+-1328885)-((8705-899675)-(-764255-(-876911)))]]x=z[x]L=T(((-808603-(-466274-(-675279)))+966629)-(574253+-578392))D=r[W[-899128-(-899130)]]S=-846596+(16469395512954-526376)Y=D(L,S)o=A[Y]x=x(z,o)B=11840478-994429 a=not x y=a else y=T((-1752385-(-796833))+908821)B=r[W[-802260+802267]]y=B[y]y=y(B)B=nil r[W[-234200+234207]]=B B=-762934+1224682 end else if B<-52969+7197348 then y=T(-1021427-(446534+(-1253508-168211)))B=i[y]x=r[W[(-138318+(368347+-600927))-(-370899)]]o={B(x)}y=o[(-545722+(-177215-(-95123)))-(-627815)]a=o[22702-22699]z=o[511769+-511767]B=649471+14463084 x=y else Y=v B=K B=v and(580761+-613067)+5322744 or(14503013-466262)-(-503722)end end end else if B<7970508-(-324160-(-674255))then if B<476351+6980094 then if B<7127104-(-216449)then B=585994+14526561 A=nil o=nil else B=452430+-352850 end else if B<8355467-762138 then A,L=D(o,A)B=A and 742660+5877446 or-182701+9424546 else B=r[W[-322680+(-262110+584791)]]z=r[W[-101683-(-659202+557517)]]v=7829346517157-1010672 o=r[W[310232-310229]]Y=T(-945529+898738)A=r[W[-285625+(767005+-481376)]]L=26576774406821-(-574592)D=A(Y,L)f=T(885667+-932222)x=o[D]A=r[W[43137+-43132]]Y=r[W[129793+-129790]]L=r[W[-1043189-(-1043193)]]S=L(f,v)D=Y[S]o=A[D]a={[x]=o}x=.15 y=B(z,a,x)B=i[T(646673-692999)]y={}end end else if B<(-783568-((803822+(642098+-1619209))+337125))+8712976 then if B<((-450957+1447106)-(((217904-(-656666))+133244)+-347782))+7423283 then y={}B=i[T(-816577-(-770249))]z=nil else Y=(-1021151+(10760508804951-(544525+-1199091)))-(-1022349)D=T((-190628-156476)+(557651+(-716169+(263857+195250))))z=r[W[182973+((-402820-(-423249))+-203401)]]x=r[W[-602719+602721]]o=r[W[-516946-(-744451-(-227502))]]S=(798878+-1794768)+(8182332158186-(72744-(-139849)))A=o(D,Y)a=x[A]o=T(-212483+166295)y=z[a]L=T(-332566+286118)x=i[o]A=r[W[108984+-108982]]D=r[W[-399516-(-399519)]]Y=D(L,S)o=A[Y]a=x[o]o=r[W[-453551-((-728912-(-932330))-(968019-311048))]]A=r[W[891733-891730]]Y=T(-328231+281659)L=11351682749881-(-277289)D=A(Y,L)x=o[D]z=a[x]B=y==z B=B and(-1540033-(-823815))+13748849 or((309926+(563784+-43655))+205957)+8019345 end else if B<8516567-((1033268+(-879634-155796))-(((454485+-1004868)-(209921-(-475649)))-(-567197)))then B=(-1133729-(-531182))+(6058651-(-645189))r[a]=y else a=e[-777925+777927]Y=T(((-814549+-750796)-(-533955))-(-984894))L=1825742599843-(874688+-1646989)x=T((71222+-529007)-(-410988))z=e[-27543+27544]y=i[x]o=r[W[363730+(-876429+512700)]]A=r[W[(507104+(555283-826813))-235572]]D=A(Y,L)x=o[D]L=624340+3373565169734 B=y[x]o=r[W[-163412-(-163413)]]Y=T(87293-(862124-728605))A=r[W[569434+-569432]]D=A(Y,L)x=o[D]D=T(-892972+846324)y=B(x)x=y y=r[W[495855-(1057084-561230)]]o=r[W[-239273-(-239275)]]Y=(237697+-788852)+21428057586785 A=o(D,Y)f=15712503535797-((-1039117+850986)+(922207+131203))B=y[A]A=T(-183634+137139)o=i[A]S=T(-775044-(-728871))D=r[W[456821-456820]]Y=r[W[-250187-((1152644-591306)-811527)]]L=Y(S,f)A=D[L]y=o[A]Y=B L=385624-385616 D=a or L L=26584183002325-(-103040)A=((-857124-(-575936))+-543389)-(-824577)o=y(A,D)x[B]=o Y=T(240657+(-848273+561245))o=r[W[-79872-(-79873)]]A=r[W[364366+-364364]]D=A(Y,L)y=o[D]B=i[T(-141385+(-353364-(-448053)))]o=z x[y]=o y={x}end end end end else if B<(131913-972845)+9589796 then if B<392817+8008004 then if B<9011078-719620 then if B<8953200-839451 then y=S B=f B=S and-491477+2577397 or-626490+11476022 else a,A=x(z,a)B=a and 2200722-140344 or(-743402-(-214571))+10647719 end else if B<8299632-((-812876+1289563)-562134)then D=T(35615-82255)y=T(209675-255851)x=r[W[586212-((598113-496528)+484626)]]o=r[W[(-614562+-363302)-(-977866)]]Y=33061269767204-355816 A=o(D,Y)y=z[y]a=x[A]y=y(z,a)a=nil B=y~=a y={B}B=i[T(-10260-35917)]else y={}B=i[T((-390883+-583073)+927550)]end end else if B<(202196+(-1631632-(-496565+-275537)))+9207297 then if B<-254326+8736021 then L=nil B=i[T(678403-725010)]y={L}else B=false r[W[-533478+533479]]=B y=r[W[-850996-(-850998)]]B=y and 670722+865977 or-661935+5634564 end else if B<(((-154570+-702896)-(-67575+(68192-(-277889))))-(839672+-1003155))+(918665+8710399)then a=T((17492+242274)-306567)y=6582276-((1798020-167626)-710156)x=(283450+-666852)+16014387 z=a^x B=y-z z=B y=T(777984-824472)B=y/z y={B}B=i[T((-603132+1428637)+-872356)]else B=C0 B=E0 and-400460+904960 or 961516+14963493 end end end else if B<9434528-485694 then if B<8688394-(198632-319666)then if B<((674205+8155661)-(-270686-(-7178)))-(-556672+881613)then B=I B=(-1281045-(-424541))+8655230 y=H else o=T(-1006378-(-959727))B=r[W[-823718-(-823719)]]A=921974+26551352529856 z=r[W[83688-83686]]a=r[W[1016611+-1016608]]x=a(o,A)y=z[x]z=r[W[532048-532044]]B[y]=z B=11104595-(790059+-294821)end else if B<7832191-(-1020002)then y=T((-294286-275781)-(-81763-441573))B=r[W[620160-620157]]y=B[y]y=y(B)B=nil r[W[617291+-617288]]=B B=(813597+(-829943-18787))+16461479 else B=i[T(-492826-(-446086))]y={}end end else if B<(653525+-271522)+8725102 then if B<8287689-(-784740)then y={}B=i[T((843245+-1158353)+268788)]else a=r[W[234900+-234899]]y=a B=a and 300267+5183130 or(-237357+5665290)-(-602068)z=e[-390733-(-390734)]end else x=o(a,x)B=x and-232696+4774510 or 9494051-(-928375)end end end end end end else if B<-450894+13643883 then if B<(-157732+622379)+10206998 then if B<-422528+(159125+10098916)then if B<9254608-(-202638)then if B<9112720-(-622445-(75841+-442482))then if B<457667+8798632 then if B<(-909337+(((423540+-397174)+2717870)-1013357))+8367116 then B=r[W[-147342-(-147343)]]B=B and 10092020-(-176413)or 10179848-(-514518)else B={}A=T((876106-189098)-733192)o=B B=i[A]L={B(x)}D=L[(114233+(-414289-633863))-(-863236-70685)]Y=L[303086-303083]B=577041+15279309 A=L[-747843+747844]end else if B<821188+8477380 then y={}z=nil B=i[T(-793856+747429)]else z=nil y={}B=i[T(659449+-706002)]end end else if B<-840905+(9716948-(-263129+(658566-((-1414054-(-457198))+(796753+((-1592111-(-986728))+1703295))))))then if B<(851861+-1565374)+10104469 then B=y and(125410-980553)+(1009484+(-133533+(11152036-(-392925))))or 10732904-(-854229)else A=T((-100291+-672835)+726723)f=T(-471649-(-190448+(-818173-(-583603))))B=r[W[187616+((-750385-(-412512))+((-252683-(-357632))+45310))]]D=23265412742697-753027 y=B()K=T(-574501-(-933894+(-438326-(-844229))))v=29150047253562-250497 B=r[W[982357-982354]]a=r[W[-782904-(-782908)]]x=r[W[(-969393+(1387345-12057))-405890]]o=x(A,D)y=T(-300594+253767)y=B[y]L=895983+16084102169007 Y=T(836704+(-640736+-242184))z=a[o]a=false G=(-27007+33185)+12407912783205 y=y(B,z,a)B=r[W[-136916+136922]]z=r[W[-513679+513682]]o=r[W[460323+-460319]]A=r[W[-278628+278633]]D=A(Y,L)x=o[D]A=r[W[-824241-(-278815-545433)]]Y=r[W[585569-((907897-477066)+154734)]]L=r[W[718372-718367]]S=L(f,v)f=((526760+-436063)+16736763306286)-(-51267)D=Y[S]o=A[D]D=r[W[145156-145152]]Y=r[W[146010+-146005]]S=T((-4051-991622)+949065)L=Y(S,f)A=D[L]Y=r[W[-15276-(89418+-104701)]]S=r[W[-264598-(788004+(-582140-470466))]]f=r[W[53933-53928]]v=f(K,G)L=S[v]D=Y[L]a={[x]=o,[A]=D}x=-828842.75-(-828843)y=B(z,a,x)B=r[W[(-1001299+73410)-((843808-243730)+-1527970)]]o=T(975317+-1021749)A=23250184828946-(-693707)z=r[W[53207-53203]]a=r[W[-693872+693877]]x=a(o,A)y=z[x]A=T(-927066-(-1679636-(-799181)))D=((338885+636329)+13509876508238)-449416 a=r[W[-629798-(-968027+338225)]]x=r[W[-320463+320468]]o=x(A,D)z=a[o]B[y]=z B=13567658-(-791886-(-1469837-(-985662)))end else if B<-879435+10327770 then B=i[T(-909936+863577)]y={}else B=(9192127-(-655491))-(-826430)o=nil D=nil Y=nil end end end else if B<9356889-(-390316)then if B<9637396-98208 then if B<((992847+-1513832)+((-1292047-(-984778))+10510987))-199734 then y={}B=i[T(258117-304890)]else x=r[W[-82611-(-82620)]]o=x x=(-302502-362365)+((676481+-368417)-(-356804))B={}A=x z=B x=-849302-(-849302)a=-417560+417561 D=A<x B=330571+10202795 x=a-A end else if B<1048255+8590710 then N=T((112096+115958)+-274696)L=Y B=r[W[-16976-(-16981)]]Z=-918324+5509594886130 K=r[W[832610+-832608]]G=r[W[-894234-(-894237)]]b=G(N,Z)v=K[b]f=S[v]v=true B[f]=v B=r[W[450683-450676]]q=872206+(-238567+30972072998416)G=r[W[(-86498-(-98249))+-11749]]b=r[W[109572+-109569]]Z=T(452196+(-820746-(-322169)))N=b(Z,q)K=G[N]v=S[K]S=nil f=B(v)B=-571880+1524674 L=nil else B=5609038-(-821420)end end else if B<8797913-(-1021016)then if B<9864956-89330 then B=false y={B}B=i[T(910486-956742)]else j=#G N=-370491-(-370492)X=-964398+964399 b=x(N,j)N=D(G,b)j=r[K]B=812200+11601986 l=N-X m=Y(l)j[N]=m N=nil b=nil end else if B<9797947-(582171+-605076)then B=-298242+16314519 else y=9807946-(-489055)a=T(207965+-254579)x=107816+15539698 z=a^x B=y-z z=B y=T(215341+-261834)B=y/z y={B}B=i[T(134346-181224)]end end end end else if B<11325661-940050 then if B<-359400+10594382 then if B<10435793-((777201+174675)+-526265)then if B<9182222-(-815254)then L=T(-454958+408665)z=e[-761106-(-761107)]S=(3542093136629-344005)-177175 o=T((369361+252047)-668205)x=e[-128847-(-303455-(-1012137-(-837532)))]y=i[o]a=e[-747957+747959]A=r[W[-541255-(-541256)]]v=T(276208+-322688)D=r[W[-221059-(-221061)]]K=98278+(21080421449762-310511)Y=D(L,S)S=356843+6615513908168 o=A[Y]L=T(-276480+230230)B=y[o]A=r[W[-257807-(-257808)]]D=r[W[637667-637665]]Y=D(L,S)o=A[Y]y=B(o)L=T(-839273+792501)o=g()r[o]=y S=(-465255+130525)+34726123257013 B=r[o]A=r[W[(-621786+((-228886+-158980)+(1410719-(-417431))))-((1932137-982091)+-131549)]]D=r[W[-722787-(-722789)]]Y=D(L,S)G=12083712725866-(-270605)y=A[Y]Y=T(-151497+(-203013+(-664777+972584)))D=i[Y]L=r[W[-809132+809133]]S=r[W[(-549500+1581973)+-1032471]]f=S(v,K)Y=L[f]v=T(78540-124945)L=-740671-(-740687)A=D[Y]Y=4460-4460 S=-113815+113815 D=A(Y,L,S,a)B[y]=D L=T(-535532-(-488912))S=186057+19598101526175 B=r[o]A=r[W[73921+(-75270-(-1350))]]K=19719879681380-921967 D=r[W[592598-(((1123925-705635)+-446124)+620430)]]Y=D(L,S)y=A[Y]Y=T(593240-639943)D=i[Y]L=r[W[58061+-58060]]S=r[W[-413766-(-413768)]]f=S(v,K)Y=L[f]A=D[Y]Y=-777471-(-777472)L=265091+-265123 S=836224+-836224 f=(296188+-285378)+-10770 D=A(Y,L,S,f)v=T(422280-((-434911-(-458400))+445615))B[y]=D B=r[o]L=T(-928875+882192)A=r[W[-152614-(-152615)]]S=2050290113551-706400 D=r[W[-134143-(692874-827019)]]Y=D(L,S)K=31350719632405-8383 y=A[Y]D=r[W[481100-481097]]L=r[W[(28888+-393101)-(-364214)]]S=r[W[(-117429-(-936940))-819509]]f=S(v,K)S=15496296182112-564656 Y=L[f]A=D[Y]B[y]=A B=r[o]K=T(935203-981463)A=r[W[509968-509967]]L=T(-948300-(-901467))D=r[W[-913714-(-1938503-(-1024787))]]Y=D(L,S)S=7790114015860-(-750080)y=A[Y]A=-422928+422928 B[y]=A B=r[o]L=T(773087+-819434)A=r[W[185684+-185683]]D=r[W[(1433421-1009420)+(-344568-(-327825-((405143-864799)+52400)))]]Y=D(L,S)y=A[Y]L=T((-632492+746146)+-159842)Y=i[L]S=r[W[(24904-(-452860))-477763]]f=r[W[-206354+(-279893+486249)]]v=f(K,G)L=S[v]K=539772+5108215893680 D=Y[L]L=r[W[((689058+(((1692001-701402)-41065)+-1267029))+466010)+-837572]]v=T(800070-846322)S=r[W[-219636+219638]]f=S(v,K)Y=L[f]A=D[Y]B[y]=A S=279663+12686623914342 B=r[o]A=r[W[-211999+212000]]D=r[W[1009783-1009781]]L=T(-663974-(-617426))Y=D(L,S)y=A[Y]A=z B[y]=A v=T((-821056+(-373874-(-793993)))-(-354501))B=r[o]A=r[W[-932957+932958]]S=-770399+((-772133+1023109)+16521166329536)D=r[W[-994409-(-994411)]]L=T(((1527519-525617)-102572)-(125183-(-820451)))K=(17218753284246-(-328516))-474428 Y=D(L,S)y=A[Y]D=r[W[-1038821-(-1038824)]]L=r[W[358233+((200387-302645)-255974)]]S=r[W[666813-666811]]f=S(v,K)Y=L[f]K=30944316683533-236518 A=D[Y]B[y]=A B=r[o]A=r[W[(-379056-126773)-(-505830)]]D=r[W[-447380-(-569955-(-122573))]]L=T(-179111+132765)S=18699018745144-(-454358)Y=D(L,S)y=A[Y]A=269336+-269323 B[y]=A f=1035095+((56573-728918)+33087783140747)L=T(-201250+154923)B=r[o]S=24473137790446-(-9754-275493)A=r[W[-685380-(-685381)]]D=r[W[-963911+963913]]Y=D(L,S)S=-667333+33628722970355 N=-708185+30700722043805 y=A[Y]A=false B[y]=A B=r[o]A=r[W[782854+-782853]]L=T(-672785-(-626101))D=r[W[-833747+(245122+(1068998-480371))]]Y=D(L,S)y=A[Y]D=587136+-587126 A=r[W[(-1453041-(-1009424))+(((1940522-(855889+126168))+((-582339+708147)-277288))+(-865898+502534))]]B[y]=A b=27045+34730847288654 B=r[W[198476+-198471]]A=r[o]y=B(A,D)A=T(774016+-820813)y=i[A]S=T(843658-890478)D=r[W[-258519-(-258520)]]Y=r[W[(204795+-823598)-(-618805)]]L=Y(S,f)A=D[L]f=18195798443167-555601 B=y[A]D=r[W[781776+-781775]]S=T((238528-(589034+-347768))-43898)Y=r[W[807922-807920]]L=Y(S,f)A=D[L]S=10052396790857-173904 y=B(A)L=T(-708400+661805)A=y y=r[W[74632-(824398-749767)]]D=r[W[-858961+858963]]Y=D(L,S)B=y[Y]y=(1022854+-1030196)-(-7432)A[B]=y v=T(-201354+(596362+-441550))L=T(-779201+733015)S=(-722190+11161509498942)-(-217157)y=r[W[515818+-515817]]D=r[W[-356482-(-356484)]]Y=D(L,S)B=y[Y]Y=T(-649294-(-602957))D=i[Y]L=r[W[-367167-(-367168)]]S=r[W[839108+-839106]]f=S(v,K)Y=L[f]S=T(-507859+461631)y=D[Y]L=i[S]f=r[W[456851-456850]]v=r[W[-870457-(-870459)]]G=T(40539+-87086)K=v(G,b)v=299398-299143 S=f[K]Y=L[S]S=(-456388+-370761)-(-827404)f=152130+-151875 L=Y(S,f,v)f=T(-3078+-43150)S=i[f]v=r[W[103893+-103892]]K=r[W[12942+-12940]]b=T(218887+-265152)G=K(b,N)f=v[G]K=(-461796-(-642159))+-180178 v=-482499-(-482684)Y=S[f]f=-97203-(-96179-1209)S={Y(f,v,K)}v=(-450569+(-365152+3757756763087))-(-102424)D=y(L,k(S))L=T(486402-532600)A[B]=D S=1451949997645-384381 K=T((67389+-284449)+170191)y=r[W[((916030+-816008)-357361)-(-257340)]]D=r[W[(-814771+((-639233+-152747)+1061803))-(-544950)]]Y=D(L,S)D=T(-933441+886644)B=y[Y]y=r[o]A[B]=y f=T(543673-(219094+370832))y=i[D]Y=r[W[-880932-(-880933)]]L=r[W[-63361+(181082-(981528+-863809))]]S=L(f,v)D=Y[S]v=687735+16699506970733 B=y[D]Y=r[W[-392725+392726]]L=r[W[-623827-(-623829)]]f=T((-627487-(-564111))+16619)S=L(f,v)D=Y[S]f=-686020+2460434984725 y=B(D)S=T(-434403-(-388176))G=21626553202103-434621 D=y y=r[W[-822676-(-822677)]]Y=r[W[468739-468737]]L=Y(S,f)B=y[L]Y=r[W[155951-155948]]S=r[W[-542078-(-542079)]]f=r[W[(-656105+-380971)-(-1037078)]]v=f(K,G)L=S[v]f=(126928-(-335678))+4373034814708 y=Y[L]D[B]=y y=r[W[-627041+627042]]Y=r[W[680392+(-1044245-(-363855))]]S=T((-1754966-(-696486))-(-1011891))L=Y(S,f)B=y[L]y=1.2 D[B]=y S=T(-159393+112810)y=r[W[(-1654495-(-763394))+((-881763-(147182+-499640))+1420407)]]Y=r[W[-256120-(-256122)]]f=15523747304826-(-247949)K=(441992+320905)+(79848+10019633241430)L=Y(S,f)B=y[L]y=.3 S=T(-1008757+962006)v=T(-156979-(-110749))D[B]=y y=r[W[-962098+962099]]f=-572601+2042952064103 Y=r[W[-1042576-(-1042578)]]L=Y(S,f)B=y[L]y=r[o]D[B]=y b=T(-732721-(-686382))y=r[o]L=r[W[383527-383526]]S=r[W[-377360+377362]]f=S(v,K)Y=L[f]B=y[Y]y=T(-153913+(224598-117394))Y=P(683146+3953370,{o;W[-476000+476001];W[-886454-(-886456)],W[64185+-64179],W[(770609+-1502198)+731592]})v=T(850674+-897524)y=B[y]y=y(B,Y)K=(-437240+17222990674864)-(-10635)y=r[o]L=r[W[(1312682-641063)-671618]]S=r[W[(875553+-1547793)+672242]]f=S(v,K)K=(427398+356949)+33752713603483 Y=L[f]B=y[Y]y=T(-953317+906608)Y=R(14794286-(-29022),{o;W[955167-((541050+30888)-(-383228))],W[(441193-(-376469))-817660];W[-960963+(1798610-837641)];W[-802632+(-20588+823223)]})y=B[y]y=y(B,Y)B=r[o]L=r[W[861553+-861552]]N=752251+29627958868304 S=r[W[467055+(-152499+((((310440+(-774851+(510793+262587)))+-104132)-367324)-152067))]]v=T((-67205-9360)+30130)f=S(v,K)Y=L[f]v=r[W[796826-796825]]K=r[W[(-346720+197887)-(616483+-765318)]]G=K(b,N)f=v[G]y=T(-535453-(-499362-(-10736)))b=T(-603066+556288)K=868656+(-645041+2614452558990)S=x[f]f=569547-569292 N=14408228026706-(-433822)v=T((898596+((-513657-381457)+-147638))+97360)L=S*f y=B[y]y=y(B,Y,L)B=r[o]L=r[W[-192055+192056]]S=r[W[-647740+(-384732-(-1032474))]]f=S(v,K)Y=L[f]v=r[W[498188-(-291102-(-789289))]]K=r[W[-521312-(-521314)]]G=K(b,N)f=v[G]S=x[f]y=T(((-65099-346665)+(-452786+283940))+533783)f=(806449-(1172827-943337))-576704 y=B[y]b=T(-956504-(-909846))L=S*f y=y(B,Y,L)K=-1013685+(10008116337704-638183)B=r[o]v=T((-593265-(-108709))-((-1369808-(-198523))-(-733381)))L=r[W[(-660164-(-750714))+-90549]]y=T(131919-178746)y=B[y]S=r[W[-45087-(-45089)]]f=S(v,K)Y=L[f]v=r[W[140764+((-690713-(-851485))-301535)]]N=11894711946984-(-399704)K=r[W[-583891-(-583893)]]G=K(b,N)f=v[G]S=x[f]f=459163+(239413+(-512631+-185690))L=S*f y=y(B,Y,L)B=r[o]y={B}B=i[T((731785-151303)-(-920386+1547130))]else y={}B=i[T(-473427+(133086+(297678+-3544)))]end else if B<-758110+10888957 then z=r[W[(49888+330698)-380580]]B=i[T(-262647-((-44858-(-178600))-349869))]a=z()y={}else B=T(125776-172631)D=o B=a[B]B=B(a,Y)a=B L=not a B=L and 9409563-949600 or(-318947+6087837)-737825 end end else if B<9637697-(-383402+-257595)then if B<597916+9659295 then B=true B=B and 328686+7068323 or-637789+16492689 else B=r[W[837908+-837906]]L=8612460728940-(-1529611-(-785147-(-97269)))y=B()Y=T(558933+-605621)A=T(-30355-16322)B=r[W[-34115-((1215910-888633)+-361395)]]K=T(-61241+14556)v=(569636249859-(-378285))-(-635308)a=r[W[-458003+458007]]D=719736+((23805914089057-(-61400))-802651)x=r[W[-5673-(-5678)]]o=x(A,D)G=21475650220659-(-996178)z=a[o]a=false y=T(-263430+216603)y=B[y]f=T((-10168-(280586-774729))+-530529)y=y(B,z,a)B=r[W[-638345-((622044-62533)+-1197862)]]z=r[W[(-213821+(-948610+1868542))+-706108]]o=r[W[890228-890224]]A=r[W[-705994-(-315585+(-555988-(-165574)))]]D=A(Y,L)x=o[D]A=r[W[-505190-(158089+(((628034-431380)+-1007608)+147668))]]Y=r[W[506521+-506517]]L=r[W[836769-836764]]S=L(f,v)D=Y[S]S=T((1572955-(-193517-(-847988)))-964760)o=A[D]D=r[W[-454238-(-454242)]]Y=r[W[-652041+652046]]f=-550285+3737263860222 L=Y(S,f)A=D[L]Y=r[W[(172737-798309)-(1031773+-1657352)]]S=r[W[(1352982-345008)+-1007970]]f=r[W[-925357+925362]]v=f(K,G)L=S[v]D=Y[L]a={[x]=o;[A]=D}o=T(258157-304694)x=735014+-735013.75 A=-52430+5470057548122 y=B(z,a,x)B=r[W[-890033-(-1708415-(-1829772-(-1011393)))]]z=r[W[76358-76354]]a=r[W[-164449-(-164454)]]x=a(o,A)y=z[x]A=T(-711394+664861)D=24804437166383-(-821231)a=r[W[905082-905078]]x=r[W[623052+-623047]]o=x(A,D)z=a[o]B[y]=z B=-262962+2356959 end else if B<10031844-((462999+-1040127)-(-281550))then z=nil y={}B=i[T((-543551-(-935852))-438564)]else l=T(296204-342999)m=g()r[m]=Z y=i[l]l=T(-603345-(-132721-424403))B=y[l]X=830250+-830150 l=6081+-6080 n=27621+-27619 y=B(l,X)t=-460586+470586 V=(827221+(-1015823-(-579177)))+-390320 X=-1041685+1041685 l=g()r[l]=y B=r[Y]y=B(X,V)X=g()r[X]=y B=r[Y]w=T(-659170+612436)Q=r[l]V=-385125-(-385126)M=-670422+670423 C=-234707-(-234707)y=B(V,Q)V=g()r[V]=y y=r[Y]Q=y(M,n)n=T(-166010-(-119482))y=-912362-(-912363)B=Q==y Q=g()y=T(-210082-(-163496))r[Q]=B I=i[w]E=r[Y]B=T(-76126+29605)U={E(C,t)}w=I(k(U))I=T(781042+-827570)H=w..I B=b[B]M=n..H B=B(b,y,M)M=g()r[M]=B n=T((355401-(-209263-(-85752)))+-525676)y=i[n]H=R(16120858-(-886726+1444520),{Y,m,f,x,a,N,Q;M,l,V,X,S})n={y(H)}B={k(n)}n=B B=r[Q]B=B and(-1471338-(-948278))+2886944 or(-398020-(626947-287091))+14839134 end end end else if B<864060+(-167762+9871833)then if B<9534988-(-896663)then if B<650644+9762617 then b=T(244683+-291554)G=i[b]b=G()v=b B=-425417+7574776 else a=r[W[(((((-752935+2146669)-209596)-(840456-96264))-(-774481))-(16053-(-941934)))+(264168+-520606)]]o=r[W[(-40936-(-1092242-(629883-(-132673-(-1002918)))))-810941]]S=21960697258785-(-912087)Y=T(937260-983450)A=r[W[873046+-873042]]L=594384+24933299767875 D=A(Y,L)x=o[D]A=r[W[777506-777503]]B=i[T(681053+-727805)]D=r[W[405160-405156]]L=T(-218206-(-171709))Y=D(L,S)o=A[Y]A=T(-699534-(-652686))D=r[W[(-123114+131677)+(283177+(-1135149-(-843414)))]]A=o[A]Y=T(1037224+-1083406)A=A(o,z,D)a[x]=A a=r[W[28693-28687]]o=r[W[-1029821-(-1029824)]]A=r[W[(1044463-653075)-(-151949+543333)]]L=24975348764236-566569 D=A(Y,L)x=o[D]A=-338257+338257 y={}o=z==A a[x]=o z=nil end else if B<800687+9751508 then Y=not D x=x+A a=x<=o a=Y and a Y=x>=o Y=D and Y a=Y or a Y=2474371-(-286485)B=a and Y a=12307204-(-867298)B=B or a else y=T(721118+-767710)L=T(494711-(766848-225373))o=T((-575392+230949)+297709)B=i[y]z=r[W[-750733-(-750737)]]x=i[o]Y=i[L]S=P((234056-(1331940-850888))+10073244,{})L={Y(S)}D={k(L)}Y=784077-(513710-(-270365))A=D[Y]o=x(A)x=T(242099-288685)a=z(o,x)z={a()}y=B(k(z))z=y a=r[W[((552538-523763)+(-974569+658988))-(-286811)]]B=a and(397742+4607493)-563356 or 11767981-17591 y=a end end else if B<647276+(10347181-378635)then if B<((-935712+(-155147-(-503260)))-(-353270))+10842581 then B=881581+7277650 A=nil D=nil o=nil else B=i[T(723070-769713)]y={}end else z=T(690599-736821)B=i[z]a=r[W[433387+-433379]]x=(-514062+-376880)-(-890942)z=B(a,x)B=9345678-((10820-200101)+(-908719+949583))end end end end else if B<(35450+-114355)+(10855772-(-985518))then if B<(419519+(946671+9742164))-94387 then if B<(10279831-(-38941))-((987188+-1265113)+(-1092047-(-836385)))then if B<-626752+(-641558+12106303)then if B<9845588-(-828843)then y={a}B=i[T(-560849-(-514306))]else S=T(-525748-((298122+-254)+-777278))B=r[W[(717671+((-425926+(61458-63291))-(-483517)))+-773421]]y=B()y=T(-324794-(-277967))D=(1041418-((((-144042-(-260301))-560246)+696364)-(-118337)))+6929886960894 B=r[W[9609-9606]]y=B[y]a=r[W[776948+-776944]]x=r[W[-294870+(715740+-420865)]]A=T(-114760+68463)Y=T((405265+-67840)-383847)o=x(A,D)z=a[o]a=true G=9168378900401-(1218026-364793)y=y(B,z,a)B=r[W[479240+(-328062+-151172)]]z=r[W[(-762506+84129)+678380]]f=(886653+-960645)+(299980+18258540231995)o=r[W[(((390125+(3360+-1189507))+223594)+938424)+-365992]]A=r[W[-424198+424203]]L=25471671004942-634110 D=A(Y,L)x=o[D]o=r[W[229990+-229981]]D=r[W[-1016073-(-1016076)]]A=o(D)D=r[W[98757+-98753]]Y=r[W[(775476+266629)-1042100]]K=T(-431367+385058)L=Y(S,f)o=D[L]L=T((243486-1043300)+((-123751+833146)-(-44191)))Y=i[L]S=r[W[-66448-(11853-78305)]]f=r[W[-567159-(-567164)]]v=f(K,G)L=S[v]v=T(-37974+(169439-(-198858-(-377167))))S=-762006-(-762261)D=Y[L]f=-918138-(-918393)L=(-791299-(-537563))-(-253991)K=4102564994132-(-103293-(-885308))Y=D(L,S,f)a={[x]=A,[o]=Y}Y=T(-117931+71743)D=i[Y]x=.3 L=r[W[271437+-271433]]S=r[W[955547+-955542]]f=S(v,K)Y=L[f]A=D[Y]Y=r[W[707412+-707408]]f=T(903406-((-193048-612133)+1755356))v=27143805527145-845985 L=r[W[-769779+769784]]S=L(f,v)D=Y[S]o=A[D]y=B(z,a,x,o)A=3943249085839-(-1365456-(-807080))B=r[W[-833020-(-833023)]]o=T(-16522+-29893)z=r[W[516495+-516491]]a=r[W[-723289-(-723294)]]x=a(o,A)y=z[x]a=r[W[(-192433+11763)+180674]]A=T(597640+(-489696+-154679))x=r[W[810948+-810943]]D=35170349618507-966467 o=x(A,D)z=a[o]B[y]=z B=-286708+2380705 end else if B<10813508-(-32689)then B=y and 15766536-(-647217)or-345956+(14346479-(-328762))else f=T(((-112605+(-473847-(-716889)))+(275431+-624772))+172365)S=i[f]B=2696732-610812 y=S end end else if B<10519988-(-384254)then if B<(531858+(823505+9430104))-(-781928+683228)then B=5887242-(-232244)w=571821-571820 I=n[w]H=I else B=false y={B}B=i[T(((-683949-(-193073+(757852-(-388002+604313))))+1235128)+-248954)]end else if B<-592250+11592949 then L=2133176653971-445342 a=e[-339792-(-143012+-196782)]Y=T(958308+-1004726)z=e[-907437+907438]o=r[W[343182+-343181]]A=r[W[700304-700302]]S=-654347+26049730447508 D=A(Y,L)x=o[D]y=z[x]A=r[W[408448-(-58534+466981)]]D=r[W[731401-731399]]L=T(-386541-(-340097))Y=D(L,S)o=A[Y]x=a[o]B=y<x y={B}B=i[T(392353+(128965+-567714))]else L=nil Y=nil B=(580796-655313)+7642125 end end end else if B<-811912+12199529 then if B<11200829-(-143757)then if B<11425996-210037 then B=A B[y]=o Y=T(206626+-253073)L=22833762965066-272996 B=r[x]S=-368264+784555317322 o=r[W[((-477607+299668)-(-606994))-429054]]A=r[W[(960485+-1892897)+932414]]D=A(Y,L)y=o[D]L=978051+22218503160068 Y=T(-398993+352248)o=-273828-(-273842)B[y]=o B=r[x]o=r[W[989887+-989886]]A=r[W[-580732+(-307834-(-888568))]]D=A(Y,L)L=6834352066848-(-853844)y=o[D]o=false B[y]=o B=r[x]Y=T(-774975+(870219-141846))o=r[W[(((-635430-(-468786))-(-99977))-(-877715))-811047]]A=r[W[-868558-(-868560)]]D=A(Y,L)y=o[D]o=r[W[-732059-(-732063)]]B[y]=o B=r[W[227235-227230]]L=T(861316-907876)A=1013178+-1013170 o=r[x]y=B(o,A)y=r[x]A=r[W[-6449-(-6450)]]D=r[W[643444+((-779956+-554159)-(-690673))]]Y=D(L,S)o=A[Y]B=y[o]y=T(-731123-(-684414))y=B[y]L=T(-786943-(-740274))o=O(8361169-752916,{W[72383-72377],x,W[985102+-985101];W[(((1128093-222588)+-727450)+870406)-1048459];W[((1226757-1011364)+638935)-854325]})y=y(B,o)y=r[x]A=r[W[(((-525620-728209)-(-1012147))-597543)-(-839226)]]S=8260173134940-579558 D=r[W[(1138210-784507)-353701]]Y=D(L,S)o=A[Y]B=y[o]o=O(823612-(-160319),{W[-962700+962706];x;W[-894867-(-894868)],W[560051+-560049];W[-669217-(-669220)]})y=T(-919179-(1020400+(355990+(-175980+-2072880))))y=B[y]y=y(B,o)B=r[x]y={B}B=i[T(55974+-102515)]else v,G=S(f,v)B=v and 470151+3469410 or 16577417-129243 end else if B<667309+(120289+10583169)then t=nil B=(-174463+(-75129-399913))+3470006 k0=nil else U=216249+-216247 E=n[U]U=r[M]B=-724481+9473982 w=E==U H=w end end else if B<12419119-(-109949-(-951798))then if B<1032126+(708642+(972348+8848438))then y={}B=i[T(719017+-765826)]else B=true L=(-92533+-650024)+7594427778512 S=-170253+((26733453712321-((489451+227579)-252844))-(-668915))r[W[(-883222-(-15160))-(-868065)]]=B a=r[z]o=r[W[567486-567485]]Y=T(77515+(-487266+363570))A=r[W[97019-97017]]D=A(Y,L)x=o[D]y=a[x]f=61552+(1019589+34911744701107)r[W[207871+-207867]]=y x=r[W[((822066+-1017616)+-402213)+597768]]A=r[W[-63480+63481]]L=T(54018+-100237)D=r[W[-621548+621550]]Y=D(L,S)o=A[Y]S=T(-614088-(-567627))a=x[o]r[W[-791096+791102]]=a o=r[z]D=r[W[-887308+887309]]Y=r[W[-115020-((1044376-888365)+-271033)]]L=Y(S,f)A=D[L]x=o[A]A=u(7655595-(-107769),{z,W[(-600151-305460)+905612],W[751652-751650],W[-216489-(-216492)]})o=T(((1173626-527270)-787948)+94883)B=11900696-313563 o=x[o]o=o(x,A)end else if B<11269916-(-418985)then z=F(z)y={}B=i[T(-232678-(-185852))]else r[W[(626951+-1159978)+533032]]=y B=-616696+6052344 z=nil end end end end else if B<(-12175-457769)+13258578 then if B<12072128-(312219+-509080)then if B<12969731-982751 then if B<-149845+12005968 then y=#z a=-981459-(-981459)B=y==a B=B and(1755286-880740)+3105158 or 67200+1721936 else B=619663+5937813 a=r[W[556859-(-582818+1139674)]]x=209025-(330762-121844)z=a*x a=312527+-312270 y=z%a r[W[383425-383422]]=y end else if B<((-677774-(-25287))-(-550900))+12293137 then o=g()a=g()x=T(963232+-1009531)z=e B=true r[a]=B y=i[x]x=T(759561-806317)B=y[x]x=g()r[x]=B B=u(696579+5969583,{})A=g()r[o]=B L=P(-132183+894858,{A})Y=T(-737666-(-690902))B=false r[A]=B D=i[Y]Y=D(L)y=Y B=Y and 606773+37191 or 15790416-(-479632)else o=r[W[359986+-359984]]Y=T(-737831-(-691033))A=r[W[-564861+564864]]L=-620796+(34332522391514-(-287883+1287195))D=A(Y,L)x=o[D]a=T(320984+-367839)B=500138+(-224351+6070388)a=z[a]a=a(z,x)y=a end end else if B<11845336-(-576356)then if B<12037021-(-667402-(-338662))then G=390263+25948626692692 y=r[W[-419396-(-419398)]]a=r[W[-769406+769409]]A=r[W[684467-684463]]S=(286340+-458148)+24608905075838 L=T(-130358+84079)K=T((1377696-383306)+-1040916)D=r[W[(-1369503-(-851742))-(-517766)]]Y=D(L,S)B=16485241-856478 o=A[Y]A=r[W[260201-260195]]x={[o]=A}L=T(-474468-(-428280))o=.35 Y=i[L]S=r[W[-356804-(-356808)]]f=r[W[629977+-629972]]v=f(K,G)L=S[v]D=Y[L]K=-467995+28356458657183 v=T(802890-849256)L=r[W[(-476192+187868)+288328]]S=r[W[664558+-664553]]f=S(v,K)Y=L[f]A=D[Y]z=y(a,x,o,A)D=5117797372304-(-375515-(-951798))y=r[W[(-957503-(-1020023))+-62513]]a=r[W[577305-(781873+-204572)]]Y=35106325889566-79854 x=r[W[722542+-722537]]A=T((129457+96872)+-273134)o=x(A,D)z=a[o]D=T(310646+-356976)x=r[W[-378515+378519]]o=r[W[-696916-(-696921)]]A=o(D,Y)a=x[A]y[z]=a else j=170441-170441 N=#G b=N==j B=b and-769172+15722236 or 10226712-409846 end else if B<13695071-991890 then a=T(((616180-804499)-20822)+162913)L=167350+22879611411463 y=i[a]D=T(-688651-(-642376))z=e[(-52019-852668)+904688]x=r[W[-1039918-(-1039919)]]S=1047602+5160973271318 o=r[W[259251+-259249]]Y=-115332+12380854182941 A=o(D,Y)a=x[A]B=y[a]a=T(-879655+832973)Y=T(549824-(211293-(-384831)))o=r[W[870444+-870443]]A=r[W[-432514-((266978+-1176780)-(-477286))]]D=A(Y,L)a=z[a]x=o[D]a=a(z,x)A=r[W[473032+(-991140-(-518109))]]D=r[W[(-728993-(-314129))-(-414866)]]x=T(-462455-(-415773))x=z[x]L=T(541394-588253)f=20305600493513-(-372052)Y=D(L,S)o=A[Y]x=x(z,o)D=r[W[(-173093-(-43260+-608952))+-479118]]S=T(-127402-(-80948))Y=r[W[-419835+((-144809+767320)-202674)]]L=Y(S,f)A=D[L]D=T(-95512-(-856591+((-225716+1829834)-796357)))D=z[D]o={D(z,A)}y={B(a,x,k(o))}y={k(y)}B=i[T(73360-120089)]else o0=-877226+11262184879917 r0=r[o]x0=T(99281-145642)a0=r[a]g0=a0(x0,o0)B=15857828-377630 z0=r0[g0]x0=T(750730-796966)o0=((1009153+(-476212+(-338458+(29610582076398-1045429))))-912953)-(-188338)s0=k0[z0]r0=r[o]a0=r[a]g0=a0(x0,o0)z0=r0[g0]y0=s0==z0 W0=y0 end end end else if B<-663428+13707612 then if B<-531468+13444368 then if B<13620915-(202322-(-582404))then v=(-70699+-530869)+9669151967057 Y=T(-624553-(-578085))a=e[828592+(66710+(376224+(-288603+-982921)))]z=e[-158062+158063]L=8883720335765-((-541563+-398250)+((-820819+616344)-(362077-(660693-190727))))x=T((660777-(-518449+977701))+-248322)y=i[x]o=r[W[-743591-(-743592)]]A=r[W[(755266+-224186)+-531078]]D=A(Y,L)x=o[D]L=(888295+28850521158311)-(-814318)B=y[x]o=r[W[(454063+-135460)-(-1006496+1325098)]]A=r[W[592012-592010]]Y=T((419697-974897)+508496)D=A(Y,L)x=o[D]y=B(x)x=g()r[x]=y B=r[x]o=r[W[-409872-(-409873)]]Y=T(-638250+((-589457+1972909)-(1735790-943933)))L=-659877+7861865492122 A=r[W[-268498+268500]]D=A(Y,L)y=o[D]D=T((-1470339-(-448588))-(-975406))A=i[D]Y=r[W[353724-353723]]L=r[W[367295-(1313356-946063)]]f=T(-421329+375080)S=L(f,v)D=Y[S]o=A[D]v=(-561573+184330)+32722232120794 D=(-550346-(-1000309))-449962 Y=146009+-146008.5 L=34380065664176-94870 A=o(D,Y)B[y]=A f=T(-53348-(-6772))B=r[x]Y=T(-600078+553315)o=r[W[545076-(288940-(-256135))]]A=r[W[-251049+251051]]D=A(Y,L)y=o[D]D=T((213382-975643)-(-715558))A=i[D]Y=r[W[(-702506+298340)-(-404167)]]L=r[W[720648+-720646]]S=L(f,v)L=-39763-(-39763)D=Y[S]o=A[D]Y=836031+-836005 D=757044+-757044 S=-772326-(-772352)A=o(D,Y,L,S)B[y]=A L=804443+19795928656683 Y=T(-391986+345668)B=r[x]v=576421891013-530351 o=r[W[359568-359567]]A=r[W[-71879+(-239775+311656)]]f=T(566602-613036)D=A(Y,L)y=o[D]A=r[W[-433980-(-433983)]]Y=r[W[300736-300735]]L=r[W[522599+-522597]]S=L(f,v)D=Y[S]o=A[D]L=34336537819225-(-496413)B[y]=o B=r[x]o=r[W[410854+-410853]]K=-868834+77677028780 Y=T(-455147-(377616+(19577+-806016)))A=r[W[(391701+26917)+-418616]]D=A(Y,L)y=o[D]L=47454147235-(-370424)o=-100376+100376 B[y]=o B=r[x]o=r[W[136015-136014]]Y=T(315301-(965030-603361))A=r[W[767005-(1086442-319439)]]D=A(Y,L)Y=T(60296+-106484)v=T((-764160-(-258822))-(800938+((-1477036-(-595540))+-378018)))y=o[D]D=i[Y]L=r[W[412246+(-342760+-69485)]]S=r[W[860569-860567]]f=S(v,K)Y=L[f]A=D[Y]f=T(819208-(-878075+1743764))v=-47590+10859105741939 Y=r[W[-886414-(-886415)]]L=r[W[(677847+-604818)-73027]]S=L(f,v)D=Y[S]o=A[D]L=(-86118+1069671)+3681989298333 B[y]=o B=r[x]Y=T(846089-892641)o=r[W[503218+-503217]]A=r[W[-582371+582373]]D=A(Y,L)y=o[D]Y=T((908910-1009645)+54126)o=z L=-669393+22069024622667 B[y]=o B=r[x]o=r[W[-473179+473180]]A=r[W[926922+((-99873-39109)+-787938)]]D=A(Y,L)y=o[D]o=a A=B B=a and(-456398-(-94365))+(12171120-781070)or-943507+4121780 else q=r[a]Z=q B=q and 726064+547817 or 1913480-(-156445)end else if B<13941913-912476 then z=e[-291635+(317824-26188)]y=T(-302092-(-255579))B=i[y]y=T(-420676-(-374492))a=B B=i[y]A={B(z)}o=A[(408914-632384)+223473]y=A[-86382-(-86383)]B=-1026067+((9479+2588240)-(-466871))x=A[-349679+349681]A=y else B=false r[W[404302+-404298]]=B B=-759435+9814792 end end else if B<((398679+-864970)+-1176)+13580625 then if B<12817764-(-260021)then B=false r[W[-170171-((-657600+1324232)+-836804)]]=B y=r[W[134590+-134588]]B=y and 377496+(-112213+(122498+(849082+-312265)))or 11315312-(-237238)else B=r[W[603888-603887]]B=B and-83865+9497057 or 836663+-424574 end else B=r[W[-851039-(-851049)]]a=r[W[-677762-(-677773)]]z[B]=a B=r[W[(-737477+65875)+671614]]a={B(z)}y={k(a)}B=i[T(437645-(-393719-(-877931)))]end end end end end else if B<15467413-499063 then if B<((188135+13733026)-(737626-(-643001+710575)))-(-900901)then if B<-98513+13749301 then if B<13584481-280059 then if B<13161444-(-124701)then if B<13947220-706530 then z=e[-728468+(-294392+1022861)]L=T(((789663+68054)-381700)-522372)K=(32249913520603-(-758722))-(-320732)S=((607394-(-133887))+-110237)+19900555959593 A=r[W[-56459-(-56460)]]D=r[W[1011828+-1011826]]v=T(-356791-(-310242))Y=D(L,S)o=A[Y]Y=T(17604-(((-971157+2193873)-921086)-237838))x=z[o]D=i[Y]L=r[W[49906-49905]]S=r[W[637799-(208455+(136289+(-605112-(-686526+-211639))))]]f=S(v,K)Y=L[f]A=D[Y]Y=r[W[-581212-(-581213)]]v=27135881162194-(-286897)L=r[W[(-1536427-(-808737))+727692]]f=T(-959715+912887)S=L(f,v)D=Y[S]o=A[D]a=x==o B=a and 97422+5525575 or 3367760-(-847302+-137329)y=a else B=146379-(92140+54239)r[W[-528376+528377]]=B B=5275909-(-322917)y=r[W[-307134-(-307136)]]a=y()end else if B<13231158-(-59231)then B=f and 1339959-(-33433)or-240360+(7482+14745626)else G=T(845514+-892221)K=i[G]q=T(974344-1020977)b=r[W[470628-470626]]j=20416362284593-(-727956)J=272506+29200525524652 N=r[W[-1011430+(((433914+-833429)-(-343207))+1067741)]]Z=N(q,J)G=b[Z]J=T((342903-566083)+176334)B=K[G]m=32080613811879-(192800-(-710809+610401))N=r[W[206059-206057]]Z=r[W[-234765+234768]]q=Z(J,j)j=T((-1382890-(-465240))-(-871003))b=N[q]Z=r[W[-642529-(347796+-990327)]]q=r[W[-671795-(-671798)]]J=q(j,m)N=Z[J]G={[b]=S;[N]=v}K=B(o,G)B=((634531+(-185112+-213351))+(-257497+-924911))+(-376798+15772980)end end else if B<455239+13091426 then if B<13773518-317479 then B=r[W[-1041983-(-1041991)]]z=nil x=nil A=B()y={}o=nil B=i[T(630092-(655966+20363))]a=nil else B=-132115+132115 r[W[-58403-(-58407)]]=B y=r[W[(1806427-841785)-964637]]a=y()y=r[W[253182-253176]]a=y()B=9509578-157077 end else if B<-413657+14032170 then B=i[T(960771+-1007577)]y={a}else m=not j Z=Z+J y=Z<=q y=m and y m=Z>=q m=j and m y=m or y m=9839645-(-1248757-(-739626))B=y and m y=13646982-(-866646+1677291)B=B or y end end end else if B<(13815837-(-472545-(-1457)))-(1455162-(611020+357949))then if B<13196980-(-41908-525777)then if B<(-910742+(-1024180+15343470))-(-306505)then x=-783281+783390 a=r[W[-21272+(-538065+559339)]]z=a*x a=111742+7448533383023 y=z+a z=35184373129415-1040583 B=y%z a=572820-572819 r[W[-950125+950127]]=B z=r[W[122938+-122935]]B=(284755+10907609)-(-785419)y=z~=a else B=r[W[431695-431694]]a=e[-1032971-(-1032973)]x=B B=x[a]B=B and 14004276-(-1005413)or((-304229+((18169519-((-95582-(-737817))+-1363489))-1002547))-731117)-729971 z=e[-210185+(995578+-785392)]end else if B<14298683-526970 then B=-626557+11230207 Y=nil else B=-597285-(-696865)end end else if B<15076083-1025622 then if B<(1028426+-1045693)+13964929 then B=r[W[-951484-(-1266975-(-315481))]]y=B()y={}B=i[T(227654+(463792-737718))]else z=T(895586+((31601+-1918670)-(-945225)))y=T(-662559+616277)B=i[y]y=i[z]z=T(((-799174+834964)+395242)+-477290)i[z]=B B=-313504+6743962 z=T((36322+(-988631+-93348))+999375)i[z]=y z=r[W[-1007751-(-322314+-685438)]]a=z()end else if B<14222657-((-1469857-(-570290))+(530365-(-480658)))then I=r[a]B=I and(-958555+-66472)+11904089 or-506571+6626057 H=I else B=S and 14645728-236706 or 10362309-(-645895)end end end end else if B<262482+14278628 then if B<(-202906-373223)+15001626 then if B<(1138270-173387)+13344256 then if B<747466+(-922820+14405012)then g0=T(((465339-(1121770-196381))+(670289-(-177553+553073)))+119090)N=T(-946049+899816)U=((-690123+1259883)+-559159)+(371409+(14106+(18482133286433-934509)))j=170773+(21971295736500-688333)Y=r[f]K=r[o]G=r[a]b=G(N,j)j=4284854120745-(-1004141)v=K[b]K=true Y[v]=K K=r[o]N=T((766225+-21595)+-791308)G=r[a]E=T((726819+-39889)-733760)b=G(N,j)v=K[b]V=28540662650477-((933502+-887937)-304179)b=T((-412318+688086)-321996)X=T(863871+-910290)t=230016+14061388124808 G=i[b]N=r[o]Q=T(220660+-266891)j=r[a]i0=T(1043396+((-597951-986714)-(-495044)))m=j(X,V)x0=-901235+28422908891929 b=N[m]j=741204-741164 K=G[b]n=T(740185+-787065)X=-197226+10975767369430 s0=T(-390708+344051)b=-775622-(-775646)N=(541360+84262)+-625606 y0=2678390136533-(-113574)G=K(b,N,j)m=T(182837+((258241+-171287)-(-466186-(-782152))))b=r[o]N=r[a]h0=T(-856385-(-810022))j=N(m,X)K=b[j]j=T(531302-577530)N=i[j]m=r[o]M=-680767+23332860040305 X=r[a]V=X(Q,M)j=m[V]X=-707162+707220 B0=T(259074+-305885)b=N[j]j=253884+-253850 m=(-683278-(-999032))+((-913655+292626)-(-832224-(-659700-(-218523-(-85749)))))N=b(j,m,X)j=r[o]m=r[a]Q=-900354+20949240456508 w=-409563+(30429825938418-(-323552))V=T(646604-693268)X=m(V,Q)b=j[X]X=T(227836+((-778122+628674)+(-367371+242755)))m=i[X]V=r[o]W0=2721322285386-301391 Q=r[a]M=Q(n,w)T0=1534829877911-523753 Q=512493+-512413 X=V[M]C=T(50384+-97064)j=m[X]V=-778882-(-778916)X=(-1258992-(-228578))-(-1030462)m=j(X,V,Q)X=r[o]V=r[a]M=T(619012-(312966-(-352504)))n=5983357931553-(-557845)Q=V(M,n)j=X[Q]Q=T(-1034613-(-988385))V=i[Q]M=r[o]n=r[a]w=n(E,U)Q=M[w]X=V[Q]a0=21421381177224-(-87216)E=32973598093787-(-216261-4853)w=T(-834182-((-182731+-216369)+-388322))Q=-849345-(-849492)M=((-386347+1325335)+(((134038+402203)+-139663)-890922))+-444548 n=472941+-472694 V=X(Q,M,n)Q=r[o]M=r[a]n=M(w,E)X=Q[n]n=T(846823-893051)M=i[n]w=r[o]E=r[a]U=E(C,t)n=w[U]E=-222025-(-778454+556264)U=T(-805557+758838)C=460216+14810803719126 Q=M[n]w=(450442-863081)-(-412694)n=(-628429+43753)-(-584766)M=Q(n,w,E)n=r[o]w=r[a]E=w(U,C)Q=n[E]E=T((((909505+1106654)-1027964)+(-877818+-192686))-((-503394+1121828)-(729441-74926)))w=i[E]U=r[o]C=r[a]t=C(i0,T0)e0=623936+26393613208488 E=U[t]C=214791+-214561 t=T(294439-341249)n=w[E]U=1091-999 E=599999+-599801 w=n(E,U,C)E=r[o]U=r[a]i0=161553+33256019208347 C=U(t,i0)n=E[C]C=T(-3895-42333)U=i[C]t=r[o]i0=r[a]T0=i0(B0,e0)B0=775433+35137081424195 C=t[T0]t=(898588+(292529+-913948))+-277117 E=U[C]T0=T(-995378-((((-871750-79154)-(-348817))+692150)-1038872))i0=-695317+695467 C=826026-825906 k0=T(-1034731+(75580-(-912797)))U=E(C,t,i0)C=r[o]t=r[a]i0=t(T0,B0)E=C[i0]i0=T(660347-706575)t=i[i0]T0=r[o]B0=r[a]e0=B0(k0,W0)k0=221043+((11813669396752-744015)-804726)B0=1002452+-1002247 i0=T0[e0]e0=T(190225+-236937)T0=(-777474+1407983)-630427 C=t[i0]i0=-732677-(-732799)t=C(i0,T0,B0)i0=r[o]T0=r[a]B0=T0(e0,k0)C=i0[B0]B0=T(103362+-149590)T0=i[B0]e0=r[o]k0=r[a]W0=k0(h0,y0)B0=e0[W0]k0=-38702+(398602-359645)i0=T0[B0]h0=18016545205629-451055 B0=-733830+734066 e0=5703-(557359-((-615787-(-331433))+836240))z0=13262989520389-(-399880)T0=i0(B0,e0,k0)W0=T((582760-(-797598+1831786))+404972)B0=r[o]e0=r[a]k0=e0(W0,h0)i0=B0[k0]k0=T(-456023+409795)e0=i[k0]W0=r[o]h0=r[a]y0=h0(s0,z0)r0=T(879188+-925539)s0=-366607+26693070103990 k0=W0[y0]W0=-697434+((284787+-436672)+849453)B0=e0[k0]h0=-186986+187182 k0=(-997635+851693)+146094 y0=T(896164+-942547)e0=B0(k0,W0,h0)k0=r[o]W0=r[a]h0=W0(y0,s0)B0=k0[h0]h0=T(((357819-(-208033))+-482336)+(-517211-(-387467)))W0=i[h0]y0=r[o]s0=r[a]z0=s0(r0,a0)h0=y0[z0]k0=W0[h0]s0=607866+-607768 B=((686598+-1533213)-(-326695))+3340421 h0=-798026-(-798086)y0=368491+-368447 W0=k0(h0,y0,s0)z0=T(916353+-962755)r0=27789722884306-(-953580)h0=r[o]y0=r[a]s0=y0(z0,r0)k0=h0[s0]s0=T(((-53138+((-1825928-(247809+-1001873))-(-1179756-(-1029753))))-(-521701))+407070)y0=i[s0]z0=r[o]r0=r[a]a0=r0(g0,x0)s0=z0[a0]h0=y0[s0]s0=-160260+(137924+22410)r0=((867203+-594956)+-49382)-222745 z0=509732+-509677 y0=h0(s0,z0,r0)Y={[v]=G,[K]=N;[b]=m,[j]=V;[X]=M,[Q]=w;[n]=U,[E]=t,[C]=T0;[i0]=e0,[B0]=W0;[k0]=y0}v=g()W0=T(381908+-428317)r[v]=Y j=g()G=g()K=g()Y=false r[K]=Y Y=false b=g()X=nil r[G]=Y Q=g()Y=false r[b]=Y Y={}i0=T(-34201-(142636+-130396))N=g()r[N]=Y Y={}m=g()r[j]=Y Y=374508+-374508 V=g()r[m]=Y T0=((755359+4920202653281)-703074)-(-503122)Y=nil n=g()r[V]=Y Y=g()M=808425+((-650871-151504)-6050)E=T(38382+-85085)r[Y]=X X=nil r[Q]=X B0=30610230198359-(-942093)X=63117-(-515518+578635)r[n]=X X=g()r[X]=M w=i[E]U=r[o]C=r[a]t=C(i0,T0)E=U[t]M=w[E]t=-877080-(-877382)C=-208411-(-208411)E=745563-745563 h0=-40152+20972536577607 U=-123647-(-123927)w=M(E,U,C,t)M=g()r[M]=w U=T(-906457-(-859754))E=i[U]C=r[o]t=r[a]T0=T(818415-864804)i0=t(T0,B0)U=C[i0]w=E[U]t=364918+-364918 U=354251-(-131768-(-486019))i0=883815+-883775 C=672215+-671935 E=w(U,C,t,i0)w=g()r[w]=E E=(332468+(-1547458-(-465361-456325)))+293704 t=P(89930+7845740,{o,a})U=g()r[U]=E E=g()i0=T(-644957+598132)C=c(302693+(3028725-844055),{D;o;a})r[E]=C C=g()r[C]=t t=r[S]B0=r[o]i0=t[i0]e0=r[a]k0=e0(W0,h0)T0=B0[k0]i0=i0(t,T0)W0=T(277608+-324416)W0=i0[W0]T0=T(41957+-88141)t=i[T0]k0={W0(i0)}W0={t(k(k0))}T0=W0[-156555+(40355+((-236789-(-1349878-(-907773)))+-89115))]B0=W0[916401+-916399]e0=W0[-421874+421877]else D=T(-22969+-23745)a=T(-842762+796055)y=i[a]Y=22115674319683-(-602838+125691)x=r[W[(-794333+-5238)-(-799573)]]o=r[W[-181806-(-181809)]]A=o(D,Y)Y=168851+22784539033894 a=x[A]B=y[a]D=T(804757-851276)x=r[W[923061-923059]]o=r[W[206933-(518596+(-100744-210922))]]A=o(D,Y)a=x[A]y=B(z,a)B=425153+-57199 end else if B<14431830-57142 then B=r[W[-844401+844404]]y=T(746498-793001)y=B[y]y=y(B,z)B=y and(83345+11020915)-(706902+(200661-697498))or 142383+5174871 else S=T((-762273+-28020)+744109)B=i[S]G=T(-928073+881265)G=L[G]K={G(L)}G={B(k(K))}S=G[505307+-505306]v=G[446039-446036]f=G[699547+-699545]B=(190583+11020005)-(-666416+625494)end end else if B<(-434932+(475897+(-430556+(697575+15078215))))-887016 then if B<526699+13941104 then B=15453184-940436 v=nil else b=N B=-615763+4034852 X=b G[b]=X b=nil end else if B<13709697-(-811333)then B=(723999-695919)+6793642 f=nil else K=T(496528-543040)B=5852991-562553 v=i[K]Y=v end end end else if B<13919529-(-864639)then if B<-1021431+15678342 then if B<13569325-(-998172)then B=true L=627662+26361172883297 y=-142628+142628 r[W[-926803+926804]]=B r[W[788072+(-551475-236595)]]=y z=r[W[(554644+-981663)-(-427022)]]a=z()a=r[W[((-160728-120299)-302135)+583166]]o=r[W[(-416040+-582433)-(-998478)]]y={}A=r[W[((688009+-355788)-479695)+147480]]Y=T(783964-830520)D=A(Y,L)x=o[D]z=a[x]x=c(894791+4189387,{W[-22447-(((((724512+367717)-(2028137-1009466))-(-33814))-(-231265))+-361091)],W[735115-735110];W[190499+-190493];W[-644940-(-644942)];W[-981331-(-907152-(694471-620289))],W[158244-158236]})a=T((((253276-(562643-663256))+-722789)+6679)-(-315512))a=z[a]B=i[T(842638+-888944)]a=a(z,x)r[W[274897-274888]]=a else W0=T(32111+-78454)B=-947372+12316499 W0=k0[W0]W0=W0(k0)end else if B<15597773-893448 then J=-428435-(((-268128-170186)-(-42318))-32440)j=-799979+799985 B=r[Y]q=B(J,j)j=T(-220352+174070)B=T(-133939+87657)i[B]=q J=i[j]j=-116469-(-116471)B=J>j B=B and 832818-(-520537)or 425226+3141098 else z=g()K=20795604248732-(-676572)v=T(896095+-942733)r[z]=e[856564-856563]o=r[z]D=r[W[-492746-(-492747)]]S=T(-101092-(826068-880736))Y=r[W[-888047+888049]]f=17595719870896-910786 L=Y(S,f)A=D[L]x=o[A]Y=T(955851+-1002039)D=i[Y]L=r[W[-178849+(-218887-(-397737))]]S=r[W[((651570-483112)-(-110709))+-279165]]f=S(v,K)Y=L[f]f=T(-298290+251461)A=D[Y]Y=r[W[277105+-277104]]v=5672523457723-(151073+-417379)L=r[W[693178+(725258+-1418434)]]S=L(f,v)D=Y[S]o=A[D]a=x==o y=a B=a and 745868+8627258 or(-533924-(-76981))+4433476 end end else if B<(-737622+15737367)-127556 then if B<14392932-(-431893)then Y=(388478+28608324116148)-141871 D=T((318020+-329650)-35065)z=T(667691+-714373)y=r[W[31121+-31120]]x=r[W[946059-946057]]z=y[z]o=r[W[-493872+493875]]A=o(D,Y)a=x[A]z=z(y,a)y=true B=z~=y B=B and 1034587+13949828 or 2391797-871171 else B=f v=B f=A B=A and 5289302-829121 or 4913506-(-250079)end else b={}N=g()r[N]=b Y=nil b=g()j=u(1871355-244305,{N;S;f;A})L=nil Q=T(-834184-(-787927))l=T(709548+-755777)r[b]=j x=nil X={}j={}w=nil m=g()v=nil r[m]=j j=i[l]n=T((-908200+711062)+(1092505-941819))M=r[m]V={[Q]=M;[n]=w}l=j(X,V)r[o]=l j=p(988565+12774329,{m;N;K,S;f,b})N=F(N)m=F(m)r[a]=j G=nil S=F(S)v=26368976165635-(411253+-128866)f=F(f)D=nil K=F(K)b=F(b)A=F(A)N=632297+32881036808805 A=T((814493+-1606781)+745833)m=T(-670134-(-623263))G=(801842+2891926407158)-172954 f=T(-1093932-(-1047693))x=i[A]Y=r[o]L=r[a]Q=906984+27946335332317 S=L(f,v)K=15539064115312-289483 D=Y[S]A=T(-280857-(-234674))A=x[A]A=A(x,D)x=g()v=T(323511+-369932)r[x]=A D=T(-466627-(-420172))A=i[D]L=r[o]S=r[a]f=S(v,K)K=T(-328928-(-282318))Y=L[f]D=T((60043-303467)-(-197241))D=A[D]D=D(A,Y)A=g()Y=T(507612-554067)r[A]=D D=i[Y]S=r[o]f=r[a]Y=T(360641+-406824)v=f(K,G)Y=D[Y]L=S[v]Y=Y(D,L)D=g()r[D]=Y L=T(-463354-(-416899))b=462884+10005914417872 Y=i[L]f=r[o]v=r[a]G=T(27249-(-650497+724425))L=T(-234470-((-49196-417669)+278578))K=v(G,b)S=f[K]L=Y[L]V=T(872413+-919088)L=L(Y,S)b=T(-118476+72027)S=r[x]v=r[o]K=r[a]G=K(b,N)f=v[G]Y=S[f]f=B S=g()K=B r[S]=Y N=T(-768480+722257)b=i[N]j=i[m]N=b(j)j=r[o]m=r[a]X=m(V,Q)b=j[X]G=N==b B=G and((825276-(336956+-55093))+9321122)-(-846023+324540)or 6391429-((547596+-1283417)+(-839118-(-817009)))v=G end end end end else if B<-129385+(14980463-(-2079017-(-1033691)))then if B<16221819-605672 then if B<15145814-76935 then if B<(1478763-831058)+14352728 then if B<14192254-(-783817)then B=(-308957-((918978-(-32291))-434947))+5955515 G=r[W[549345-(13946-(-535394))]]K=G[S]v=not K f=v else B=r[W[((-950326+(951970-(-959686)))+(((-773615-(-731602))+-774635)-((-921345+362160)+896131)))-(-192268)]]Y=T(-289125+242713)z=r[W[-713650-(-713651)]]L=-789275+5956438719721 o=r[W[-1000329-(-1000331)]]v=24670780070765-(-868784)A=r[W[435999-435996]]D=A(Y,L)f=T(68972+-115351)x=o[D]A=r[W[(432838+-659495)-(-453197+226535)]]Y=r[W[(-491062+-12725)-(-503789)]]L=r[W[128560+(541341-669898)]]S=L(f,v)D=Y[S]o=A[D]a={[x]=o}x=.15 y=B(z,a,x)B=326394+(-21245+(198750-(-1016727)))end else if B<-764586+15782103 then B=((-715363-(-700877))+-356909)+11045443 else B=y and 76719+10482960 or 5957403-521755 end end else if B<16057287-671756 then if B<1035244+14133084 then a,A=x(z,a)B=a and 3972448-(((-1138061-(-455921))+1339833)+((-816202-495718)-281523))or(971971-327484)+8820536 else B=-664781+9948959 end else if B<16349370-842643 then B=h0 B=W0 and(14133572-(1057663-(1146047-360978)))-(-793674)or(11454688-(-156991))-242552 else A=1040879+-1040877 a=r[W[((-950289-(-571002))-1253)-(-380541)]]o=-896032-(-609066+-286967)x=a(o,A)a=((771047+43518)+-985774)+171210 z=x==a y=z B=z and 14166508-(-891773)or 3571603-519408 end end end else if B<-296638+16152464 then if B<(496744+21947)+(14422689-(-1269004-(-508016)))then if B<15624067-(-17452)then y={}B=i[T(-629495+582628)]else z=e[592753-592752]a=r[W[-607502+607503]]A=T(1017600+(190471+(-506735-((-970067-(-1167750-(-427210)))-(-977124)))))D=5522361786661-(-614393)x=r[W[-455642+455644]]o=x(A,D)A=T(((-899952+142905)-(-283783))+426794)y=a[o]B=z[y]y=T(554986-601695)a=p((-613409+1518705)+13867989,{W[(-645549-(-1580128-(-985031)))+50453];W[974406-974404];W[-200759-(583123+-783885)];W[-335807+335811];W[(629436+(-562816+386490))-453105];W[-188573+188579]})y=B[y]y=y(B,a)a=r[W[170192+-170191]]x=r[W[(-645470-(577760+-891706))+(97633+(-769344-(-1003237)))]]D=18031007920105-(725537+-1131056)o=x(A,D)y=a[o]B=z[y]y=T(-282956-(-236247))a=c(898923+12327263,{W[-378285+378286];W[632479+-632477],W[-205184-(-205191)]})y=B[y]z=nil y=y(B,a)B=i[T(1034707+-1081543)]y={}end else if B<829321+14979553 then y=T(-585385+539201)B=i[y]x=r[W[726683+-726682]]o={B(x)}a=o[269446+-269443]B=-875232+9034463 y=o[641284+-641283]z=o[-403116+(-1026338+1429456)]x=y else B=u(9063610-(-661073),{o})q={B()}B=i[T(-20448+-26429)]y={k(q)}end end else if B<15947567-63392 then if B<16670527-810911 then Y,S=A(D,Y)B=Y and((-53853-281981)+-369598)+2976670 or-201835+(1121660-523178)else B=r[W[-383606-(-383610)]]L=24083494830702-(-516485)z=r[W[602912-602911]]o=r[W[(240884+-519495)-(-278613)]]Y=T(-13747-32940)A=r[W[((-177931-281260)+-153110)-(470597+-1082901)]]D=A(Y,L)x=o[D]v=27563746397907-705922 A=r[W[794794-794789]]Y=r[W[-458164+458166]]f=T((1244316-(301648+(999082-626251)))+-616227)L=r[W[-526635-(-526638)]]S=L(f,v)D=Y[S]o=A[D]a={[x]=o}x=.15 y=B(z,a,x)B=(7201993-(-1045193))-(-638510)end else L=T(220870-267638)y=r[W[305524+-305522]]a=r[W[-519735-(-519738)]]A=r[W[-691554+691558]]S=336317+21246402824717 K=T(770408-816913)D=r[W[(-372746-420143)+792894]]Y=D(L,S)o=A[Y]G=(25626384087500-(801565+-850904))-852750 A=r[W[(-442930+1189011)-746073]]x={[o]=A}o=.4 L=T(939228+((345323+(-2217981-(-183803)))-(-1115503-(-412064))))Y=i[L]S=r[W[(-101877+-622276)-(-724157)]]f=r[W[-119658-(-119663)]]v=f(K,G)L=S[v]D=Y[L]K=-815078+33018445779904 L=r[W[-415065+415069]]S=r[W[786944+-786939]]v=T(((439958+-1116296)+598558)-(-31510))f=S(v,K)Y=L[f]A=D[Y]z=y(a,x,o,A)y=r[W[824643-824636]]D=17252893257669-(-295435)A=T(570250+-616973)a=r[W[853958-853954]]x=r[W[-312066-(694742-1006813)]]o=x(A,D)B=782172+(14524321-(-322270))z=a[o]x=r[W[-470892-(28821+-499717)]]Y=(950481+-907322)+23969448353105 D=T((-341326+232903)-(-62231))o=r[W[890417-890412]]A=o(D,Y)a=x[A]y[z]=a end end end else if B<-750490+17150540 then if B<16330109-223330 then if B<677475+(15876741-620291)then if B<((-92501+-292706)+-333696)+(61789+16563045)then B=true L=18360885626462-(-784637)Y=T(741322+-788165)y=325695-(199693+126002)r[W[764873+-764872]]=B r[W[896496+-896494]]=y z=r[W[-243228+243231]]a=z()a=r[W[192747-192743]]o=r[W[477774-477769]]A=r[W[((329691-568351)-(-199896))-(-38770)]]D=A(Y,L)B=i[T(-508821-(-462298))]x=o[D]y={}z=a[x]x=P(-171928+5892629,{W[(-434426+1298132)-863704],W[382602-(1125876-743277)]})a=T(394872+-441581)a=z[a]a=a(z,x)r[W[568149+(124077+-692219)]]=a else B=615244+584017 I0=nil Q0=nil end else if B<15849244-(-181673)then b=nil D=nil a=F(a)Y=F(Y)o=F(o)G=nil x=F(x)D=T(978471-1025266)N=F(N)A=F(A)N=(490037+(-974304+(586774-1040933)))-(-938682)x=nil Y=T(474086+-520881)K=nil o=g()v=nil a=nil K=g()f=F(f)L=nil r[o]=a S=F(S)G={}a=g()f=g()r[a]=x b=358357-358356 A=i[D]D=T(-1001915-(-254863-700615))x=A[D]A=g()v={}r[A]=x D=i[Y]Y=T(849814-896035)S=T(474799+-521098)L=T(-472865-(-426158))x=D[Y]Y=i[L]L=T(-137845-(-91633))D=Y[L]L=i[S]S=T(-1004346-(-957986))Y=L[S]S=g()L=-731664+731664 r[S]=L j=N L=-361801+361803 B=((376499+3173416)-(-280512))-411338 r[f]=L L={}r[K]=v N=-283808+283809 v=883139+-883139 m=N N=-749151+749151 l=m<N N=b-m else I=B U=637523-637522 E=n[U]U=false w=E==U H=w B=w and 12255828-877613 or 8796447-46946 end end else if B<461926+15816743 then if B<15687667-(-1349919-(-810181))then B={}L=T(-1005149-(-425198-533652))r[W[69196+-69194]]=B y=r[W[1029320-1029317]]o=y A=((223178+23345)-351630)+35184372193939 y=a%A B=-53819+5947226 r[W[-208033-(-208037)]]=y Y=-204085-(-204340)D=a%Y Y=506058+((-587157-(-794239))-713138)A=D+Y f=(-155337-521331)-(-676669)r[W[-714019-(-714024)]]=A Y=i[L]L=T(-69368-(-22712))D=Y[L]Y=D(z)v=f D=T(-149735+102897)L=-145046+145047 f=490247-(((966945+(((-618767+-1269199)-(-742518))-(-580189)))-(-96596+-136396))-144431)x[a]=D K=v<f f=L-v S=Y D=-9781-(-9932)else D=y Y=T(-189882+143087)y=i[Y]Y=T(-825347-(-779126))B=y[Y]Y=g()L=T(((-875177+799415)-53278)+82333)r[Y]=B y=i[L]K=T(323126-(-379073+748906))L=T(-522117+475834)B=y[L]L=B f=B v=i[K]S=v B=v and 664157+1140699 or(-765621+7735245)-((-303708-344563)-340152)end else if B<(725758-31273)+15621180 then J=T(-828685+782386)L=f q=i[J]B=6878165-(1593711-(-701745+(-658249+1968947)))J=T((448947-90245)+-405140)Z=q[J]q=Z(z,L)Z=r[W[-652555-(-652561)]]J=Z()N=q+J b=N+D N=-408790+409046 J=-702645-(-702646)G=b%N D=G N=x[a]L=nil q=D+J Z=o[q]b=N..Z x[a]=b else B=T((-966761+319739)+600679)B=A[B]B=B(A)B=r[W[366251+-366250]]D=nil B[o]=D D=nil B=r[W[(473561+(-559467-406194))+492104]]B[o]=D B=488649+(-1014096+7798528)end end end else if B<(83569-(-246149))+(654114+15581322)then if B<-889495+17324489 then if B<17091050-664985 then B=false y={B}B=i[T((973163+((-1226777-(-675832))+(-1381833-(-10455))))-(-902646))]else y=r[W[81631+-81627]]a=r[W[562229+-562224]]A=T((-849177-187434)+989967)x=r[W[(-929169-(-649237))-(-279938)]]D=20752082293159-427702 o=x(A,D)z=a[o]a=false K=250610+3009698498 L=T(-259133-(-212556))S=((-108757+8565098857278)-649500)-239067 y[z]=a y=r[W[-579054-(-579061)]]a=r[W[740831-(729532-(-11291))]]A=r[W[753601-753596]]D=r[W[-446282+446288]]Y=D(L,S)v=T(-1030151+((797386-479356)+665610))o=A[Y]Y=T(746793-793496)D=i[Y]L=r[W[(((281758+629493)-(-674590+1289527))-574689)+278380]]S=r[W[851676+-851670]]f=S(v,K)Y=L[f]f=-682344+682344 A=D[Y]L=-455752-(-456032)Y=-366483+366483 S=414140+-414140 G=-207847+32676165008181 D=A(Y,L,S,f)L=T(-691126+644938)Y=i[L]x={[o]=D}o=.3 S=r[W[508711+-508706]]B=i[T(834425-881053)]K=T(-558628-(-512342))f=r[W[319342+(485589-804925)]]v=f(K,G)L=S[v]v=T(535982+-582648)D=Y[L]L=r[W[-274613+274618]]G=T(-708807+662146)S=r[W[(622974-(981070-((-287757-6020)+747791)))-(-300989-(-396901))]]K=((((355379+-680478)-(1041085-(170206+536612)))-(-718458))+3246230875133)-(-1899282-(-976095))f=S(v,K)b=5475296111551-509374 Y=L[f]S=T(150435+-196623)A=D[Y]L=i[S]f=r[W[-902245+(282843-(-619407))]]v=r[W[-867392+867398]]K=v(G,b)S=f[K]Y=L[S]G=(1470515083017-247313)-(-182374-(-374204))K=T((-622129-(-133402))+442108)S=r[W[(1049438-(388433+337883))-323117]]f=r[W[421779+-421773]]v=f(K,G)L=S[v]D=Y[L]z=y(a,x,o,A,D)Y=22574670698449-((-1007585-(-180469))-(-441563))x=r[W[-119658-(-119663)]]D=T(445903+-492137)o=r[W[-149962-(-149968)]]A=o(D,Y)a=x[A]y=z[a]a=T(-399847-(-353667))z=nil a=y[a]a=a(y)y=r[W[-807041+807050]]a=T(-915710+869367)a=y[a]a=a(y)y={}end else if B<15491022-(-179644-812835)then B=745695+10262509 else y0=18104445344953-151805 B0=T((-271904-(-596693))-371586)h0=T(((347390+-662782)+-354911)+(812196+(-340371+151671)))T0=i[B0]e0=r[o]k0=r[a]W0=k0(h0,y0)B0=e0[W0]t=T0[B0]e0=r[o]y0=-821537+2118284155548 s0=(313661+527309)+16176573285131 h0=T(-1070805-(-1024328))k0=r[a]W0=k0(h0,y0)B0=e0[W0]T0=t(B0)t=g()a0=15446708381206-454287 r[t]=T0 T0=r[t]h0=T((-132797-(661298+-544564))+((445378-(-47300))+-289597))e0=r[o]y0=-268703+(967149+(410190+15662077197786))k0=r[a]P0=-690931+7536242940583 W0=k0(h0,y0)y0=T((1643671-(755759-(-221652)))+-712470)B0=e0[W0]k0=r[o]W0=r[a]h0=W0(y0,s0)e0=k0[h0]y0=-352749+12081556725353 T0[B0]=e0 T0=r[t]s0=(980996+-1954390)+22724772465740 e0=r[o]h0=T(-570938-(-524507))k0=r[a]W0=k0(h0,y0)y0=-875220+25424671734304 B0=e0[W0]e0=true h0=T(((-1877353-(-247896))-(-705170))-(-543972+(57909+-391699)))T0[B0]=e0 T0=r[t]e0=r[o]k0=r[a]W0=k0(h0,y0)y0=-800408+14588225796333 B0=e0[W0]e0=false T0[B0]=e0 h0=T(-124667-(918451+-996786))T0=r[t]e0=r[o]k0=r[a]W0=k0(h0,y0)B0=e0[W0]y0=T(298579+(-797505+452642))e0=i0 T0[B0]=e0 e0=T(-57039+10242)B0=i[e0]k0=r[o]W0=r[a]h0=W0(y0,s0)e0=k0[h0]T0=B0[e0]y0=T(651469+-697802)k0=r[o]W0=r[a]s0=837316+3851934156964 h0=W0(y0,s0)e0=k0[h0]B0=T0(e0)T0=g()s0=18098903342847-59742 r[T0]=B0 y0=T(-969692-(-923210))B0=r[T0]k0=r[o]W0=r[a]h0=W0(y0,s0)e0=k0[h0]h0=T(-144812+98467)r0=T(-694707-(-648475))W0=i[h0]y0=r[o]s0=r[a]u0=-806850+30786154993283 z0=s0(r0,a0)h0=y0[z0]k0=W0[h0]s0=18966408982539-578242 y0=(72485.5-(-321361))-393846 h0=53250+-53249.5 W0=k0(h0,y0)B0[e0]=W0 B0=r[T0]y0=T(582150-(-277552-(-799844-106523)))k0=r[o]a0=847433+(86911+23355625530906)W0=r[a]r0=T(-520981-(-474280))h0=W0(y0,s0)e0=k0[h0]h0=T(-652795+606092)W0=i[h0]y0=r[o]s0=r[a]z0=s0(r0,a0)F0=34988267507618-153960 s0=(82261+934742)+(-1364693.5-(-347691))O0=615314+21027608391454 h0=y0[z0]y0=(1260422-698012)-562410 k0=W0[h0]z0=-143945+143945 h0=-412254.5-(-412255)W0=k0(h0,y0,s0,z0)s0=5211867170289-(-173180)a0=(1213307-779384)+11333530977374 B0[e0]=W0 B0=r[T0]r0=T((((-417843+-1249984)-(-727267))-(-890133))-(-3921))y0=T(824147-870677)k0=r[o]W0=r[a]h0=W0(y0,s0)e0=k0[h0]h0=T(58996-105699)W0=i[h0]y0=r[o]s0=r[a]Q0=7541687727534-532227 z0=s0(r0,a0)h0=y0[z0]k0=W0[h0]r0=T(1001033-1047311)s0=(427423-1004803)-(-577380)z0=(-886253+1170314)+(1010130+-1294191)y0=(1422805-479114)-943691 h0=854784-(-230313+(1191167-106070))W0=k0(h0,y0,s0,z0)s0=(-893082+(-975068+27675004128646))-580892 B0[e0]=W0 t0=(((-342286-(-179777))-(387060+-1292738))-571151)+(107257+15604646692819)B0=r[T0]k0=r[o]W0=r[a]a0=740345+31013519997075 y0=T(-445668+398952)h0=W0(y0,s0)e0=k0[h0]h0=T((114074-(-601832))-762134)W0=i[h0]y0=r[o]s0=r[a]z0=s0(r0,a0)o0=14226526749942-(-337814+941591)h0=y0[z0]y0=570573+-570318 k0=W0[h0]h0=740368+-740113 s0=890889+-890634 W0=k0(h0,y0,s0)s0=(-460749+688180)+16750466737350 B0[e0]=W0 B0=r[T0]k0=r[o]W0=r[a]y0=T(597541-644269)h0=W0(y0,s0)e0=k0[h0]k0=((877016-616228)-850194)+(483616+105790)B0[e0]=k0 B0=r[T0]k0=r[o]z0=143761+((-160306-713705)+32365309430856)J0=T(210535+(-667065-(-409924)))y0=T(988575-1035166)s0=34954969497761-(-343482)W0=r[a]h0=W0(y0,s0)s0=23974194413577-(-251586)e0=k0[h0]k0=true B0[e0]=k0 B0=r[T0]k0=r[o]a0=27185209889701-(-760683)y0=T(-834635-(-787850))W0=r[a]h0=W0(y0,s0)s0=983205+18930749940944 e0=k0[h0]k0=true B0[e0]=k0 B0=r[T0]k0=r[o]y0=T((417032+153307)-616790)W0=r[a]h0=W0(y0,s0)s0=T(-429450+382865)e0=k0[h0]k0=r[t]B0[e0]=k0 k0=T(-200733+153936)e0=i[k0]r0=T((-331081+273995)-((-107454-(-540535))-443684))W0=r[o]p0=8160775964479-297959 h0=r[a]y0=h0(s0,z0)k0=W0[y0]B0=e0[k0]s0=T(-851570+805302)W0=r[o]z0=-603495+(12541331919801-39956)h0=r[a]y0=h0(s0,z0)k0=W0[y0]e0=B0(k0)k0=r[o]W0=r[a]s0=82880+20594214825227 y0=T((-2983+325809)+-369030)h0=W0(y0,s0)y0=T(686727+-733349)B0=k0[h0]k0=-333228-(-333348)e0[B0]=k0 x0=T(-756482-(833588+(-2162503-(-618878))))k0=r[o]s0=(13807808929362-1020851)-114344 W0=r[a]h0=W0(y0,s0)B0=k0[h0]E0=-445136+4768607238377 h0=T((1014624+-1720067)+659106)W0=i[h0]y0=r[o]s0=r[a]z0=s0(r0,a0)h0=y0[z0]k0=W0[h0]A0=T(203212+-249584)z0=T(-291957-(-245295))s0=i[z0]r0=r[o]a0=r[a]g0=a0(x0,o0)z0=r0[g0]g0=T(-853174+(910138-(-543601+646793)))y0=s0[z0]a0=i[g0]x0=r[o]o0=r[a]Y0=o0(A0,F0)g0=x0[Y0]o0=-698796+698864 r0=a0[g0]g0=((((724267+-61912)+-595218)-118759)+-936421)-(-988083)x0=112639-112613 a0={r0(g0,x0,o0)}z0=-922757+922757.0 s0=y0(z0,k(a0))r0=T((-421777+-454188)-(-829303))z0=i[r0]Y0=352054+11278637432933 o0=T(-61776-(256070+-271466))a0=r[o]g0=r[a]x0=g0(o0,Y0)r0=a0[x0]y0=z0[r0]r0=-364442.5-((((-917878-((((-83487-(-971185))+-561743)-(-381232))-(-195675)))-(-716699))-(-49104))-(-690494))x0=T((837339-703969)-179598)g0=i[x0]o0=r[o]Y0=r[a]F0=T(260105-(257210-(-49084)))A0=Y0(F0,u0)x0=o0[A0]a0=g0[x0]o0=-652437-(-652453)x0=280320+-280296 Y0=(-516038-338275)+854353 g0={a0(x0,o0,Y0)}Y0=T(-151115-(-104745))a0=T(-447096+400434)z0=y0(r0,k(g0))A0=32353844465591-339862 r0=i[a0]g0=r[o]x0=r[a]o0=x0(Y0,A0)u0=T((319964+-1288674)+922075)a0=g0[o0]y0=r0[a0]a0=-887217+(-1002365+1889583.0)o0=T(418649+-464877)x0=i[o0]Y0=r[o]A0=r[a]F0=A0(u0,P0)o0=Y0[F0]A0=-353825+353917 g0=x0[o0]d0=161138+7539536695990 Y0=299425+((55324-(-521033))+-875747)o0=(386964+428334)+-815244 x0={g0(o0,Y0,A0)}r0={y0(a0,k(x0))}h0={s0;z0;k(r0)}W0=k0(h0)s0=31249299864484-121193 e0[B0]=W0 o0=11625656406738-988676 k0=r[o]y0=T(-925357+878783)W0=r[a]h0=W0(y0,s0)R0=-272597+3063715610485 B0=k0[h0]k0=r[T0]e0[B0]=k0 S0=-975757+10869047536828 B0=r[C]z0=T(594338-641011)h0=-971792+971806 W0=r[T0]k0=B0(W0,h0)r0=((-713726+1642639)+6188941093312)-(-287620)l0=((-10971+-587879)+438496)+22529930092393 W0=T(-293310-(-246513))k0=i[W0]F0=34627189956337-(-701911)h0=r[o]y0=r[a]s0=y0(z0,r0)W0=h0[s0]r0=(195933+12326996954834)-((909969-(-921573-(-827097)))-924578)P0=T((-452838-(-799564))+(15789-408828))B0=k0[W0]h0=r[o]g0=-369074+15928602505789 z0=T(394194-440665)y0=r[a]s0=y0(z0,r0)W0=h0[s0]z0=27689010198541-(-27277)k0=B0(W0)W0=r[o]h0=r[a]s0=T(651039-697623)y0=h0(s0,z0)B0=W0[y0]a0=T(421875+-468270)h0=r[v]s0=r[o]z0=r[a]r0=z0(a0,g0)y0=s0[r0]W0=h0[y0]k0[B0]=W0 W0=r[o]h0=r[a]z0=19080+16892129226407 s0=T(390601-436815)y0=h0(s0,z0)B0=W0[y0]W0=1.4 k0[B0]=W0 a0=-951623+11036007290872 z0=989395+11790979233868 W0=r[o]h0=r[a]s0=T(-259519-(-212939))y0=h0(s0,z0)z0=-1008339+23565661345260 s0=T(((637266-(-663952))-440635)+-907280)B0=W0[y0]W0=.35 k0[B0]=W0 W0=r[o]h0=r[a]y0=h0(s0,z0)B0=W0[y0]W0=r[T0]h0=T(986917-1033714)k0[B0]=W0 r0=T(((1024361-(1217107-700085))-216263)+-337837)W0=i[h0]y0=r[o]s0=r[a]z0=s0(r0,a0)h0=y0[z0]B0=W0[h0]y0=r[o]x0=T(-740237-(-693384))r0=T(631730-678051)s0=r[a]a0=7520189875274-262059 z0=s0(r0,a0)a0=-208739+16971694069118 h0=y0[z0]r0=T(197440+-244314)W0=B0(h0)B0=g()r[B0]=W0 W0=r[B0]y0=r[o]s0=r[a]z0=s0(r0,a0)h0=y0[z0]z0=T(294578-341281)s0=i[z0]r0=r[o]a0=r[a]g0=a0(x0,o0)a0=911627-((192666-(-766563+823802))-(-776200))z0=r0[g0]y0=s0[z0]g0=(-1306560-(-580457))+726143 r0=(539363-58877)+(68681+-549167)z0=806181-806180 s0=y0(z0,r0,a0,g0)W0[h0]=s0 r0=T(-774262+((-131772+972630)+-113113))a0=32607134541391-574863 W0=r[B0]o0=1042389+236146078906 y0=r[o]s0=r[a]x0=T(-129822-(-83537))z0=s0(r0,a0)h0=y0[z0]s0=r[v]r0=r[o]a0=r[a]g0=a0(x0,o0)a0=980045+6769161673191 M0=498854+22749482765292 z0=r0[g0]y0=s0[z0]W0[h0]=y0 W0=r[B0]g0=-964756+18118848881331 y0=r[o]r0=T((-178108+(-485363-((360409+(15017+-991973))+(-357108+834860))))+477956)s0=r[a]z0=s0(r0,a0)h0=y0[z0]r0=T(-948642-(-901856))y0=664437+-664437 W0[h0]=y0 W0=r[B0]a0=25554814504235-(-850839)y0=r[o]s0=r[a]z0=s0(r0,a0)h0=y0[z0]y0=r[T0]s0=121613-121599 W0[h0]=y0 o0=(-224468+344902)+15560998014360 W0=r[C]y0=r[B0]h0=W0(y0,s0)y0=T(-178696+131899)h0=i[y0]s0=r[o]z0=r[a]a0=T(648277-694677)r0=z0(a0,g0)g0=28166541258895-140045 y0=s0[r0]a0=T((454745+-359552)-142053)W0=h0[y0]s0=r[o]x0=T(-971756+(747771-(646547-823744)))z0=r[a]r0=z0(a0,g0)y0=s0[r0]h0=W0(y0)r0=T(-1011895+965168)a0=13497202951736-(-798562)y0=r[o]s0=r[a]z0=s0(r0,a0)W0=y0[z0]s0=r[v]r0=r[o]a0=r[a]g0=a0(x0,o0)a0=755581+22651682026438 z0=r0[g0]y0=s0[z0]r0=T((759287-(435708+(-1446999-(-865519))))-951841)h0[W0]=y0 y0=r[o]s0=r[a]z0=s0(r0,a0)W0=y0[z0]y0=50812+-50812 a0=6580341526352-(-420083)h0[W0]=y0 r0=T(((825532+-1707376)+958337)+-122834)y0=r[o]s0=r[a]z0=s0(r0,a0)W0=y0[z0]z0=T(-1005599+958896)s0=i[z0]x0=T((((190175+472235)+(-13786-(-382011)))-451853)+-625623)o0=(-681496+28642020342836)-64185 Y0=24530372377250-((-726626-664523)-(-1009156))r0=r[o]a0=r[a]g0=a0(x0,o0)a0=-305394+305394 z0=r0[g0]g0=186192-186178 r0=119382-119382 y0=s0[z0]z0=362732-362731 s0=y0(z0,r0,a0,g0)r0=T(-990944+(-62539+1006967))a0=33843498074450-591026 h0[W0]=s0 y0=r[o]o0=-616151+4173251199815 x0=T(-790030-(195287+-938751))s0=r[a]z0=s0(r0,a0)W0=y0[z0]z0=T(-324258+277555)s0=i[z0]r0=r[o]a0=r[a]g0=a0(x0,o0)z0=r0[g0]a0=931809-931808 r0=758871-758871 y0=s0[z0]g0=-790070+790056 z0=873522-(1766057-892535)s0=y0(z0,r0,a0,g0)r0=T(1024204+-1070772)h0[W0]=s0 a0=-492673+11567873861498 g0=T(-645417-(-598778))o0=T((-1357612-(-359608))-(-951200))y0=r[o]s0=r[a]z0=s0(r0,a0)s0=T(566313-613110)W0=y0[z0]u0=17797450267949-(-800731)y0=r[B0]h0[W0]=y0 y0=i[s0]z0=r[o]x0=(-1835410-(-817688))+(-868986+(-1048065+3244995168592))r0=r[a]a0=r0(g0,x0)s0=z0[a0]W0=y0[s0]z0=r[o]g0=T((402886+-646363)+197183)x0=(10523378742364-(543018+-601984))-(-508619)r0=r[a]a0=r0(g0,x0)s0=z0[a0]y0=W0(s0)s0=r[o]A0=20918010821086-855907 a0=T(71013+(-849565-(-1756105-(-1024434))))g0=19558669097430-379784 z0=r[a]r0=z0(a0,g0)W0=s0[r0]r0=T(-955202-(-662741+-246116))z0=i[r0]a0=r[o]g0=r[a]x0=g0(o0,Y0)r0=a0[x0]g0=128107+20256251571865 Y0=59453+15715831389456 s0=z0[r0]r0=206940+-206940 o0=T(-672784+626511)a0=-395715+395715.5 z0=s0(r0,a0)y0[W0]=z0 a0=T(188521-234852)s0=r[o]z0=r[a]r0=z0(a0,g0)W0=s0[r0]r0=T(-315657+268954)z0=i[r0]a0=r[o]g0=r[a]x0=g0(o0,Y0)r0=a0[x0]a0=-245927+245943 g0=-562228+(-203097.5-(-765326))s0=z0[r0]x0=(-9832+304517)-294685 r0=346701-346701 L0=28564234607560-(-252976)Y0=10695990703814-(-109206+-720492)z0=s0(r0,a0,g0,x0)y0[W0]=z0 a0=T(921742+(-128091+((-167160+-435940)+-236909)))s0=r[o]o0=T(((-601229+569114)+1027001)+-1041220)g0=507078+24888346120154 z0=r[a]r0=z0(a0,g0)W0=s0[r0]r0=T(688894+-735597)z0=i[r0]a0=r[o]g0=r[a]x0=g0(o0,Y0)r0=a0[x0]a0=749377-749368 x0=582587-((944937-1015001)-(-652642))s0=z0[r0]r0=-133634+133634 g0=750117+-750117 z0=s0(r0,a0,g0,x0)y0[W0]=z0 s0=r[o]g0=(628600909001-(-388199))-825402 a0=T(-128859-((-1042089+(674559-364978))+650279))z0=r[a]r0=z0(a0,g0)o0=T(50851-97056)W0=s0[r0]z0=r[v]a0=r[o]Y0=560035+26703813528250 g0=r[a]x0=g0(o0,Y0)o0=86770+23517628598326 r0=a0[x0]a0=T(((202720+-42309)+73387)+-280088)s0=z0[r0]y0[W0]=s0 s0=r[o]g0=9279312695092-(325006+599482)z0=r[a]r0=z0(a0,g0)W0=s0[r0]s0=149310+-149310 y0[W0]=s0 s0=r[o]a0=T(921051-(276890-(-690711)))g0=8523636312042-(-923964)z0=r[a]r0=z0(a0,g0)W0=s0[r0]s0=r[B0]y0[W0]=s0 W0=r[C]z0=-1032383-(-1032388)s0=W0(y0,z0)x0=T(972609+-1018827)z0=T((-646815+(-255107+-129058))-(-984183))s0=i[z0]r0=r[o]a0=r[a]g0=a0(x0,o0)x0=T(-736278-(-689734))o0=(-853215-74335)+32753815583685 z0=r0[g0]W0=s0[z0]r0=r[o]Y0=T(-263868+217268)a0=r[a]g0=a0(x0,o0)z0=r0[g0]g0=T(-858641+812188)s0=W0(z0)x0=(-93022+32982808993401)-405429 z0=r[o]r0=r[a]c0=((-844033-(-518344-(-564189-(-594786))))+1110645)+29326028936970 a0=r0(g0,x0)W0=z0[a0]z0=444419+-444418 s0[W0]=z0 z0=r[o]x0=23521818556335-(-380013)r0=r[a]g0=T(-942797+895955)a0=r0(g0,x0)W0=z0[a0]a0=T(-786237+739534)r0=i[a0]g0=r[o]x0=r[a]o0=x0(Y0,A0)a0=g0[o0]z0=r0[a0]o0=-411074+411074 x0=-904093-(-904093)a0=-458576-(-458576)g0=(-613122+1230879)+-617723 r0=z0(a0,g0,x0,o0)g0=T(-154546+107892)s0[W0]=r0 x0=30177350723639-(-289500)z0=r[o]r0=r[a]a0=r0(g0,x0)W0=z0[a0]a0=T(-768918-(-722215))r0=i[a0]A0=-148620+25123726825749 g0=r[o]Y0=T(-588755+542419)x0=r[a]o0=x0(Y0,A0)a0=g0[o0]g0=-647238-(-647128)A0=T(-519317-(-472892))x0=-134089+(-79830-((-736106-(-334909))+187277))o0=-462423-(-333182+-129241)z0=r0[a0]a0=(-102069+(458975-589669))-(-232764)r0=z0(a0,g0,x0,o0)s0[W0]=r0 z0=r[o]x0=3570580232819-(-498573+-510623)g0=T((-1012019+587175)+378564)r0=r[a]a0=r0(g0,x0)g0=T(-508116-(-461928))W0=z0[a0]a0=i[g0]x0=r[o]o0=r[a]Y0=o0(A0,F0)g0=x0[Y0]r0=a0[g0]Y0=T(-721959+675657)g0=r[o]A0=(12314618908646-943026)-(584630+110173)x0=r[a]o0=x0(Y0,A0)a0=g0[o0]z0=r0[a0]g0=T(-249676+202966)s0[W0]=z0 B=(-325928+1352470)+172719 z0=r[o]r0=r[a]F0=((-868816+1167690)+(369527-(-109576-(721228+-932350))))+20700473925248 o0=(-980489+11943537465314)-((-1593434-(-956879))-(322492-686428))x0=(6229175595316-587419)-12170 a0=r0(g0,x0)W0=z0[a0]x0=T(861222-907809)r0=r[o]a0=r[a]A0=10499397525984-814330 g0=a0(x0,o0)x0=29804676872053-850024 z0=r0[g0]s0[W0]=z0 g0=T(295295+-341908)z0=r[o]r0=r[a]a0=r0(g0,x0)W0=z0[a0]r0=r[v]g0=r[o]x0=r[a]Y0=T(527570-573892)o0=x0(Y0,A0)a0=g0[o0]g0=T(407366-((146567-(-44614))+262372))z0=r0[a0]s0[W0]=z0 x0=23366824601127-(-370004)z0=r[o]r0=r[a]a0=r0(g0,x0)W0=z0[a0]z0=-503997-(-504011)g0=T(916917+(34853-998396))x0=31779914467253-713291 s0[W0]=z0 A0=T(737146-(1820530-((1740459-563071)-140381)))z0=r[o]r0=r[a]a0=r0(g0,x0)g0=T(-310572-(-264384))W0=z0[a0]a0=i[g0]x0=r[o]o0=r[a]Y0=o0(A0,F0)g0=x0[Y0]r0=a0[g0]g0=r[o]A0=14420126500017-317185 Y0=T(((575941-(-115125))+(-423345+-1339211))-(-1025311))x0=r[a]o0=x0(Y0,A0)a0=g0[o0]z0=r0[a0]s0[W0]=z0 x0=13895547764774-72010 o0=T((-806226+1400269)+-640567)g0=T(284985+-331847)z0=r[o]r0=r[a]v0=178168+33698680025984 a0=r0(g0,x0)Y0=1024953+6323661712428 W0=z0[a0]z0=r[B0]s0[W0]=z0 W0=c(891805+11943959,{o;a,v,B0;C;E})a0=r[o]g0=r[a]x0=g0(o0,Y0)r0=a0[x0]x0=T((85848+-81161)-(930340+((((488912-547910)-(639353+-778006))-(-414756-(-353576)))-1020260)))F0=T(-807262+760886)g0=i[x0]o0=r[o]Y0=r[a]A0=Y0(F0,u0)x0=o0[A0]o0=756401+-756273 a0=g0[x0]Y0=(403421+-1180955)-(-777684)x0=((-1563488-(-391905-532767))-((-911712+((80445+-416459)+274339))+766114))+((503141-(-71175+401773))+259255)g0={a0(x0,o0,Y0)}z0=W0(r0,k(g0))a0=r[o]g0=r[a]V0=-759591+22687809054093 o0=T(442476+(-288457+-200513))Y0=1898488568421-(16870+-773419)x0=g0(o0,Y0)u0=((900337+-1371189)+-417032)+(((-171799-(-857269))+31337280284029)-(-185168))r0=a0[x0]x0=T(226736+-273439)g0=i[x0]o0=r[o]F0=T(-191378+144656)Y0=r[a]A0=Y0(F0,u0)F0=685491+(32508190034836-(-550702))x0=o0[A0]a0=g0[x0]A0=-436538-(-436538)Y0=391236+-391235.5 x0=535332-535331 o0=790165+(605495+-1395672)g0=a0(x0,o0,Y0,A0)z0[r0]=g0 A0=-664587+14703817715775 Y0=T(((449310-257017)-(-694129))-933294)g0=r[o]x0=r[a]o0=x0(Y0,A0)a0=g0[o0]r0=W0(a0)A0=T(84027-130558)a0=g()r[a0]=r0 r0=r[a0]x0=r[o]o0=r[a]Y0=o0(A0,F0)g0=x0[Y0]Y0=T(98220+-144923)o0=i[Y0]A0=r[o]F0=r[a]u0=F0(P0,d0)F0=209602.5-209602 Y0=A0[u0]x0=o0[Y0]A0=-297018-(-296974)Y0=334953+-334952 u0=571796-571796 o0=x0(Y0,A0,F0,u0)F0=T(-47876-(-1082))r0[g0]=o0 u0=9245888955794-216146 x0=T(-92306-(815286+-860795))g0=i[x0]o0=r[o]Y0=r[a]A0=Y0(F0,u0)F0=T(-12998+-33487)x0=o0[A0]K0=506313+((408653+24927587346228)-(264514+-1044076))r0=g0[x0]u0=2869040622300-(-467548)o0=r[o]Y0=r[a]A0=Y0(F0,u0)F0=T(44033+-90750)x0=o0[A0]g0=r0(x0)d0=T(((-406143-(-692710))+-336609)-(-3242))r0=g()r[r0]=g0 g0=r[r0]o0=r[o]u0=20696338955761-652378 Y0=r[a]A0=Y0(F0,u0)F0=T((((-607371-267487)+696811)+-128258)-(-259690))x0=o0[A0]o0=-1035960-(-1035961)u0=6328819010804-359269 g0[x0]=o0 g0=r[r0]o0=r[o]Y0=r[a]A0=Y0(F0,u0)x0=o0[A0]A0=T(-713649+666946)Y0=i[A0]F0=r[o]u0=r[a]P0=u0(d0,R0)R0=5739409875430-772335 A0=F0[P0]u0=((372239+(-631077-(-364325)))+-9237)+-96250 F0=1006612-(954274+52338)d0=T(999574-1045866)P0=230902+-230862 o0=Y0[A0]A0=636519+-636519 Y0=o0(A0,F0,u0,P0)g0[x0]=Y0 u0=-930804+4541770914891 g0=r[r0]o0=r[o]F0=T(-597254-(-551013))Y0=r[a]A0=Y0(F0,u0)x0=o0[A0]A0=T(-600439+553736)Y0=i[A0]F0=r[o]u0=r[a]D0=10450237397573-(802412-(-915536+(-284682+1580286)))P0=u0(d0,R0)A0=F0[P0]u0=-11754-(-11755)F0=-654946-(-654946)o0=Y0[A0]P0=234858-234898 A0=((646038+-588581)-((331072+-639070)-(-547626)))+182172 Y0=o0(A0,F0,u0,P0)g0[x0]=Y0 g0=r[r0]u0=((-555491-218329)+1071324)+(25363176291505-(373878+632961))F0=T(886294+-932623)o0=r[o]Y0=r[a]A0=Y0(F0,u0)x0=o0[A0]o0=r[T0]P0=34509895924087-189037 g0[x0]=o0 u0=T(-1493+((330821-(-514959))+-890946))o0=T(771725-818522)x0=i[o0]C0=276804+657587063621 Y0=r[o]A0=r[a]F0=A0(u0,P0)P0=13849474361019-(-1017440)o0=Y0[F0]u0=T(-559844+513279)g0=x0[o0]Y0=r[o]A0=r[a]F0=A0(u0,P0)u0=T((-136140-728797)+(580702+237900))o0=Y0[F0]x0=g0(o0)g0=g()r[g0]=x0 x0=r[g0]Y0=r[o]A0=r[a]P0=30904350815931-(-732695)F0=A0(u0,P0)o0=Y0[F0]F0=T(596771-643116)A0=i[F0]R0=T(530840+-577327)u0=r[o]P0=r[a]d0=P0(R0,p0)F0=u0[d0]P0=1201390515676-559193 u0=((-769188+881287)+249181.5)-361280 Y0=A0[F0]F0=(554658.5-(1361872-795972))-(-11242)A0=Y0(F0,u0)x0[o0]=A0 x0=r[g0]Y0=r[o]A0=r[a]u0=T(303608+-350225)F0=A0(u0,P0)p0=-195022+25566274229146 o0=Y0[F0]F0=T(585952-632655)A0=i[F0]u0=r[o]R0=T(125728+(-547386+375293))P0=r[a]d0=P0(R0,p0)P0=1045799-1045799 F0=u0[d0]d0=425460-425442 Y0=A0[F0]F0=-448762-(-448762)u0=-121790-(-121811)A0=Y0(F0,u0,P0,d0)x0[o0]=A0 u0=T(-550154-(-503670))x0=r[g0]Y0=r[o]A0=r[a]P0=1710483482429-(-450053)F0=A0(u0,P0)o0=Y0[F0]p0=25038200355365-(-830090)R0=T(46849-93328)F0=T(-203515-(-156812))A0=i[F0]u0=r[o]P0=r[a]d0=P0(R0,p0)F0=u0[d0]u0=-916569-(-916579)Y0=A0[F0]d0=639226+-639216 F0=-850447-(-850447)R0=T(356930+-403194)P0=-1007289-(-1007289)A0=Y0(F0,u0,P0,d0)u0=T(-492447-(-445949))x0[o0]=A0 P0=12428019132279-(-98227)x0=r[g0]Y0=r[o]A0=r[a]F0=A0(u0,P0)o0=Y0[F0]p0=31945163246183-(-595919)A0=r[v]u0=r[o]P0=r[a]d0=P0(R0,p0)P0=(76166+2680973031090)-13047 F0=u0[d0]u0=T(809057+-855778)Y0=A0[F0]x0[o0]=Y0 x0=r[g0]Y0=r[o]A0=r[a]d0=23269140772972-503737 F0=A0(u0,P0)o0=Y0[F0]Y0=898680+-898680 u0=T(-197423+(((266491-(-603802))-323412)+-396224))x0[o0]=Y0 x0=r[g0]Y0=r[o]P0=26692330546434-(-256731)A0=r[a]F0=A0(u0,P0)p0=T(-1078373-((162643+-558853)-(151002+484316)))o0=Y0[F0]Y0=r[r0]I0=77767+9792972199857 x0[o0]=Y0 A0=-700310-(-700315)x0=r[C]Y0=r[g0]o0=x0(Y0,A0)Y0=T(-736342-(-689545))o0=i[Y0]P0=T(281171+-327553)A0=r[o]F0=r[a]u0=F0(P0,d0)Y0=A0[u0]x0=o0[Y0]A0=r[o]P0=T((-1077284-(-760003))+(-430751+701734))F0=r[a]d0=14859553890667-725974 u0=F0(P0,d0)Y0=A0[u0]o0=x0(Y0)x0=g()d0=24539252727250-231125 r[x0]=o0 P0=T(330490+-376689)o0=r[x0]A0=r[o]F0=r[a]u0=F0(P0,d0)P0=T(-758118-(-711303))Y0=A0[u0]A0=-602357+(-404852+1007210)o0[Y0]=A0 d0=19347523950474-771618 o0=r[x0]A0=r[o]F0=r[a]u0=F0(P0,d0)Y0=A0[u0]u0=T(-552879-(-606253+99719))F0=i[u0]P0=r[o]d0=r[a]R0=d0(p0,c0)u0=P0[R0]P0=616297+-616296.5 A0=F0[u0]c0=(33752252397227-603640)-585446 u0=-16674+16674 F0=A0(u0,P0)o0[Y0]=F0 o0=r[x0]A0=r[o]P0=T(-94803+48067)d0=(-1008503+1216497)+(551003+649861738021)p0=T(861902+-908371)F0=r[a]u0=F0(P0,d0)Y0=A0[u0]u0=T(-442980-(567663-963940))F0=i[u0]P0=r[o]d0=r[a]R0=d0(p0,c0)c0=695876+24780897078532 u0=P0[R0]R0=791992-(1640188-(496761+351453))f0=22676896632492-943842 A0=F0[u0]d0=460985+-460985 P0=-1039017+(148374+890677)u0=137279+(924975+-1062254)F0=A0(u0,P0,d0,R0)o0[Y0]=F0 o0=r[x0]p0=T(-907830+861390)A0=r[o]d0=193329+26453716446462 F0=r[a]P0=T(-305640+259006)u0=F0(P0,d0)Y0=A0[u0]u0=T((-683561-(1020125+(((-582111-(-256598-12434))-(-401501-(-859537)))-302465)))+(1622002-1038599))F0=i[u0]P0=r[o]d0=r[a]R0=d0(p0,c0)d0=804102+-804102 u0=P0[R0]R0=587761+-587741 P0=448191-448071 c0=T(416189+-462400)A0=F0[u0]G0=25388684055375-834786 u0=-740894-(-740894)F0=A0(u0,P0,d0,R0)o0[Y0]=F0 o0=r[x0]d0=-274717+27327906603440 A0=r[o]P0=T(-746320+699812)F0=r[a]u0=F0(P0,d0)P0=T(238718-(415152-130246))Y0=A0[u0]u0=i[P0]d0=r[o]R0=r[a]p0=R0(c0,O0)c0=-429860+25757173720884 P0=d0[p0]F0=u0[P0]P0=r[o]p0=T(-261856-(575236-790877))d0=r[a]R0=d0(p0,c0)p0=T(-614340-(-666047+98319))u0=P0[R0]A0=F0[u0]P0=T(496878-543377)o0[Y0]=A0 o0=r[x0]R0=863584+33304994191586 A0=r[o]d0=29343771529719-(-591167)F0=r[a]u0=F0(P0,d0)c0=4414558438636-1047228 Y0=A0[u0]F0=r[o]d0=T(-93077-(-46754))u0=r[a]P0=u0(d0,R0)A0=F0[P0]o0[Y0]=A0 d0=-8014+34122113069012 o0=r[x0]A0=r[o]F0=r[a]P0=T((((1817406-893627)+-295202)-(-126508))-(1065360-263491))u0=F0(P0,d0)Y0=A0[u0]F0=r[v]P0=r[o]d0=r[a]R0=d0(p0,c0)u0=P0[R0]A0=F0[u0]P0=T(88279-135145)o0[Y0]=A0 o0=r[x0]d0=24763703627145-(-224599)A0=r[o]F0=r[a]u0=F0(P0,d0)Y0=A0[u0]O0=11120882560697-(-47212)A0=(-704704-(-661483))-(-43234)o0[Y0]=A0 o0=r[x0]c0=T(-535831-(-489414))A0=r[o]P0=T((777897+-1308037)+(-746156+1229558))d0=(-79358-(-435337))+8346935944175 F0=r[a]u0=F0(P0,d0)Y0=A0[u0]P0=T(-162609-(-116421))u0=i[P0]d0=r[o]R0=r[a]p0=R0(c0,O0)P0=d0[p0]c0=(((-1581824-(-979867))+(-1554621-(-940964)))-(-856563))+24164666541091 p0=T(-690485+644019)F0=u0[P0]P0=r[o]d0=r[a]R0=d0(p0,c0)u0=P0[R0]A0=F0[u0]o0[Y0]=A0 R0=2321657083195-598331 P0=T(-1039509+993243)d0=38050+8706212012775 o0=r[x0]A0=r[o]F0=r[a]u0=F0(P0,d0)Y0=A0[u0]d0=T(563108+(932152+(527091+(614460+-2683632))))A0=r[r0]o0[Y0]=A0 A0=T(177299+(-7433-216663))Y0=i[A0]F0=r[o]u0=r[a]P0=u0(d0,R0)A0=F0[P0]o0=Y0[A0]F0=r[o]R0=21647900343788-(-74007)u0=r[a]d0=T((681137-531193)+-196534)P0=u0(d0,R0)A0=F0[P0]d0=T((548143+-329999)-265005)Y0=o0(A0)o0=g()R0=5626302720200-(-976069)r[o0]=Y0 Y0=r[o0]F0=r[o]u0=r[a]P0=u0(d0,R0)A0=F0[P0]F0=-939662-(-939663)d0=T(21086-(12614+54761))Y0[A0]=F0 Y0=r[o0]R0=-131957+26757058715724 F0=r[o]u0=r[a]P0=u0(d0,R0)A0=F0[P0]P0=T(((-548779+934683)-145269)+-286980)u0=i[P0]c0=T(-946426-(-900006))d0=r[o]O0=-415618+23664229918902 R0=r[a]p0=R0(c0,O0)P0=d0[p0]F0=u0[P0]P0=460716-460715 d0=-359851.5-(-359852)u0=F0(P0,d0)d0=T(-908911+862206)Y0[A0]=u0 R0=242716+568903658757 Y0=r[o0]F0=r[o]u0=r[a]O0=(730304-(1511116-737939))+25564297816876 P0=u0(d0,R0)A0=F0[P0]P0=T(603732+((747143+-1416818)+19240))u0=i[P0]d0=r[o]R0=r[a]c0=T(20458-67217)p0=R0(c0,O0)P0=d0[p0]d0=975603+(-123810+-851809)F0=u0[P0]R0=-169387+(-824102-(-993489))O0=(924384+-1403357)+1785148728997 P0=(-304770+-295761)-(-371498-229034)p0=-485625-(-485643)u0=F0(P0,d0,R0,p0)Y0[A0]=u0 d0=T(856028+(((-79128-(141068-(806425+(-574261+(249981-467307)))))-(-56734))-753895))Y0=r[o0]F0=r[o]R0=387725+8615163496866 u0=r[a]P0=u0(d0,R0)A0=F0[P0]c0=T(-361481-(-160527+-154173))P0=T(521660-568363)u0=i[P0]d0=r[o]R0=r[a]p0=R0(c0,O0)P0=d0[p0]p0=(22025-(-449243))+-471248 d0=(((1372353-(-374285))-959038)-(-131441))-918881 F0=u0[P0]R0=-252174+((358874+(707655-(127256-(-750252))))+(-174377+237530))P0=776385-776385 u0=F0(P0,d0,R0,p0)Y0[A0]=u0 Y0=r[o0]d0=T(-945643+898812)F0=r[o]R0=25663908498635-(708788-(-202468))u0=r[a]P0=u0(d0,R0)d0=T(-450063+403875)A0=F0[P0]P0=i[d0]R0=r[o]O0=T(241174+-287469)p0=r[a]c0=p0(O0,D0)d0=R0[c0]u0=P0[d0]d0=r[o]R0=r[a]O0=45899+21986040953925 c0=T(-754215-((-661916-(-218101))-263714))p0=R0(c0,O0)P0=d0[p0]p0=363057+3825697586725 F0=u0[P0]Y0[A0]=F0 R0=-392871+25755360740528 d0=T(-1018551-(-155723+-816554))c0=T(414492+-461284)Y0=r[o0]F0=r[o]u0=r[a]P0=u0(d0,R0)O0=-291702+26730640130032 A0=F0[P0]u0=r[o]R0=T(-314686+268308)P0=r[a]d0=P0(R0,p0)D0=438553+239795100030 F0=u0[d0]d0=T((245626+-634905)-(-342709))Y0[A0]=F0 Y0=r[o0]F0=r[o]u0=r[a]R0=18804021244996-(-605598-322112)P0=u0(d0,R0)A0=F0[P0]u0=r[v]d0=r[o]R0=r[a]p0=R0(c0,O0)P0=d0[p0]F0=u0[P0]R0=27383110178332-(-235185)Y0[A0]=F0 Y0=r[o0]F0=r[o]d0=T((-450284+52232)-(-351613))u0=r[a]P0=u0(d0,R0)A0=F0[P0]F0=499287+-499275 R0=292408+14552687769407 Y0[A0]=F0 Y0=r[o0]F0=r[o]u0=r[a]d0=T(((-332604-(-239641))+783174)-736902)P0=u0(d0,R0)d0=T(92662+-138850)A0=F0[P0]P0=i[d0]R0=r[o]p0=r[a]O0=T(859333-905938)c0=p0(O0,D0)d0=R0[c0]u0=P0[d0]O0=488842+27170742837219 d0=r[o]R0=r[a]c0=T(-512926-(-519118-(-52447)))p0=R0(c0,O0)P0=d0[p0]F0=u0[P0]Y0[A0]=F0 R0=-492388+9880656635032 Y0=r[o0]c0=T(810431-856773)F0=r[o]d0=T((((-101912+(-65720+(1419180-515983)))-913071)-(-575744))+-444588)u0=r[a]P0=u0(d0,R0)A0=F0[P0]F0=r[r0]p0=-313271+27666714649797 Y0[A0]=F0 F0=T((347975+-280869)+(-542474+(112494-(585956-902033))))A0=i[F0]u0=r[o]P0=r[a]O0=1657092730869-(-681509)R0=T(((-338354-(-306334))+-878773)+((2110461-(872387+118941))-(296767-41753)))d0=P0(R0,p0)F0=u0[d0]Y0=A0[F0]u0=r[o]R0=T(821904-868364)p0=16876670176029-(-537301)P0=r[a]d0=P0(R0,p0)F0=u0[d0]R0=-270052+2922817548506 A0=Y0(F0)F0=r[o]u0=r[a]d0=T(25735+-72567)P0=u0(d0,R0)Y0=F0[P0]u0=r[v]d0=r[o]R0=r[a]p0=R0(c0,O0)P0=d0[p0]d0=T(-1010345-(-963552))F0=u0[P0]A0[Y0]=F0 R0=22172218708738-(-613934)F0=r[o]u0=r[a]P0=u0(d0,R0)R0=-732569+(123421+32795546067294)Y0=F0[P0]F0=730546-730546 A0[Y0]=F0 F0=r[o]d0=T((-356069+-593057)+902548)u0=r[a]P0=u0(d0,R0)Y0=F0[P0]P0=T(988667+-1035370)u0=i[P0]d0=r[o]c0=T(-181078-(-134692))R0=r[a]O0=(-381287+20939912487039)-524645 p0=R0(c0,O0)P0=d0[p0]d0=-746792+746808 p0=588877+-588833 R0=(-697110+1610443)+-913333 F0=u0[P0]P0=-562605+562605 u0=F0(P0,d0,R0,p0)A0[Y0]=u0 F0=r[o]d0=T(-563293+(-17507+(986490+-452569)))u0=r[a]R0=-1047584+10377595300063 P0=u0(d0,R0)Y0=F0[P0]O0=-787529+29887458973081 P0=T(-472588+425885)u0=i[P0]d0=r[o]R0=r[a]c0=T(-602202-(-225824+-329588))p0=R0(c0,O0)P0=d0[p0]F0=u0[P0]d0=824874+-824906 P0=(779507-(-76906))-856412 R0=-556743+556743 p0=97242-97241 u0=F0(P0,d0,R0,p0)A0[Y0]=u0 R0=802717+16321193540864 d0=T(588645-635410)F0=r[o]u0=r[a]P0=u0(d0,R0)Y0=F0[P0]u0=T(-537795-(-490998))F0=r[r0]A0[Y0]=F0 F0=i[u0]c0=-562708+12780509965268 P0=r[o]D0=T(684692+(208118-939177))p0=T(657254+-704088)d0=r[a]R0=d0(p0,c0)c0=-600853+27123799823853 u0=P0[R0]Y0=F0[u0]p0=T((-491832+(-104017+650458))+-101277)P0=r[o]d0=r[a]R0=d0(p0,c0)p0=T(-169180-(-122752))u0=P0[R0]F0=Y0(u0)Y0=g()r[Y0]=F0 F0=r[Y0]P0=r[o]d0=r[a]c0=834332+13982775954607 R0=d0(p0,c0)u0=P0[R0]R0=T(419326-466029)d0=i[R0]p0=r[o]c0=r[a]O0=c0(D0,L0)D0=T(-125177-(-78477))R0=p0[O0]p0=-685513+685529 P0=d0[R0]R0=60478-60478 c0=(223490+(299292-(-666610-(-427161))))+-762231 O0=-970869+((-491691+801647)-(-407528+((-115933+(402288+-355663))+-184129)))d0=P0(R0,p0,c0,O0)p0=T(-974970+928572)F0[u0]=d0 F0=r[Y0]P0=r[o]d0=r[a]c0=-660700+(23303908974479-489261)R0=d0(p0,c0)L0=(-8972+12217213760388)-(186982+154794)u0=P0[R0]R0=T(66004-112707)d0=i[R0]p0=r[o]c0=r[a]O0=c0(D0,L0)c0=-912151-(-912151)R0=p0[O0]q0=35137019276647-505334 O0=1018968-1018870 p0=488166+(-865073+376875)P0=d0[R0]R0=586350-(((489128+-678519)-(-722331-(-652229-((306851+115280)-682652))))+445117)d0=P0(R0,p0,c0,O0)F0[u0]=d0 c0=(10466560775730-(-202392))-(-855238+318993)p0=T(-817465+771269)F0=r[Y0]L0=34700994784739-(-97391+738667)P0=r[o]d0=r[a]R0=d0(p0,c0)X0=718893+((19512642713474-38890)-378375)u0=P0[R0]P0=198292+-198291 c0=((((-747931-817651)-((-316780+365183)-580474))+290232)+1122428)+(-829351+(18628668015647-394613))F0[u0]=P0 p0=T(-251095-(-204537))D0=T(-244113+197512)F0=r[Y0]P0=r[o]d0=r[a]R0=d0(p0,c0)u0=P0[R0]P0=888542+-888542 F0[u0]=P0 c0=-915720+(-436386+2666722666171)F0=r[Y0]P0=r[o]d0=r[a]p0=T(-372275+325599)R0=d0(p0,c0)u0=P0[R0]P0=-627187-(-627190)c0=17442245958364-(-316856)F0[u0]=P0 F0=r[Y0]P0=r[o]p0=T((((-487996+703980)-395400)-664171)+796785)d0=r[a]R0=d0(p0,c0)u0=P0[R0]d0=r[v]p0=r[o]c0=r[a]O0=c0(D0,L0)R0=p0[O0]c0=144909+(404248+(372225+(411961610854-792130)))P0=d0[R0]p0=T((-473754-(1122139-910650))+639046)F0[u0]=P0 F0=r[Y0]P0=r[o]d0=r[a]R0=d0(p0,c0)u0=P0[R0]c0=(-1457093-(-560109))+(34391845251950-472229)P0=.3 F0[u0]=P0 F0=r[Y0]P0=r[o]p0=T(-174043+(153080+-25431))d0=r[a]L0=15458970724492-(614253+(-53125+-1276763))R0=d0(p0,c0)u0=P0[R0]R0=T(-130465-(-83762))d0=i[R0]D0=T(922556+-968953)p0=r[o]c0=r[a]O0=c0(D0,L0)R0=p0[O0]O0=-861526+861526 p0=-989003+989003 P0=d0[R0]R0=797411+(-642249+-155162)c0=-979591+979591 d0=P0(R0,p0,c0,O0)F0[u0]=d0 F0=r[Y0]P0=r[o]p0=T(-708171-(-661923))c0=-1014775+12048741295779 d0=r[a]R0=d0(p0,c0)u0=P0[R0]p0=T(784956+-831144)R0=i[p0]L0=T(204830-(-284803+535958))c0=r[o]O0=r[a]D0=O0(L0,f0)p0=c0[D0]d0=R0[p0]p0=r[o]D0=T(510911-(964100-406700))f0=-1009764+14408412336243 L0=((1038992-728315)+-1186577)+28496146558660 c0=r[a]O0=c0(D0,L0)R0=p0[O0]P0=d0[R0]F0[u0]=P0 p0=T(324960-371690)c0=8003988716032-(-146282)F0=r[Y0]P0=r[o]d0=r[a]O0=324703+13392455658570 R0=d0(p0,c0)c0=T(464807+-511181)u0=P0[R0]P0=r[r0]L0=-74575+9228793210571 F0[u0]=P0 P0=T(-678355-(-631558))u0=i[P0]d0=r[o]R0=r[a]p0=R0(c0,O0)P0=d0[p0]c0=T(-7763+((1699769-693094)+(-686732+-358801)))F0=u0[P0]d0=r[o]O0=10129556873291-956023 R0=r[a]p0=R0(c0,O0)c0=31928982291124-845245 P0=d0[p0]u0=F0(P0)P0=r[o]d0=r[a]p0=T((-337101-(-203781))-(-87119))D0=T(434077+-480388)R0=d0(p0,c0)F0=P0[R0]R0=T(551779-598274)d0=i[R0]p0=r[o]c0=r[a]O0=c0(D0,L0)R0=p0[O0]P0=d0[R0]c0=1758024483377-273329 p0=54306+-54300 R0=-110854+110854 L0=T(294885-341467)d0=P0(R0,p0)u0[F0]=d0 P0=r[o]p0=T(508704+-555012)d0=r[a]R0=d0(p0,c0)p0=T(-599240+553052)F0=P0[R0]R0=i[p0]c0=r[o]O0=r[a]D0=O0(L0,f0)p0=c0[D0]d0=R0[p0]p0=r[o]L0=1925807677161-(-3427)D0=T(886564-932880)c0=r[a]O0=c0(D0,L0)D0=32642201152648-(-266896)c0=-36990+5188750321232 R0=p0[O0]p0=T(-184197+137805)P0=d0[R0]O0=T(-13791+(-816067+783287))u0[F0]=P0 P0=r[o]d0=r[a]R0=d0(p0,c0)f0=T(-525197-(-478465))F0=P0[R0]d0=T(391032+-437829)P0=r[Y0]u0[F0]=P0 P0=i[d0]n0=905752+5123555034710 R0=r[o]p0=r[a]c0=p0(O0,D0)O0=T(193936-240647)d0=R0[c0]D0=-1018180+(-293876+29864126197103)F0=P0[d0]R0=r[o]p0=r[a]c0=p0(O0,D0)d0=R0[c0]D0=29978021279709-(1113943-849406)P0=F0(d0)F0=g()r[F0]=P0 P0=r[F0]R0=r[o]O0=T(117891+-164196)p0=r[a]c0=p0(O0,D0)d0=R0[c0]R0=-651754-(-651755)P0[d0]=R0 P0=r[F0]O0=T(424210-470513)D0=-129352+(563348+16556398957098)R0=r[o]p0=r[a]c0=p0(O0,D0)d0=R0[c0]c0=T(-650027-(-598489-4835))p0=i[c0]O0=r[o]D0=r[a]L0=D0(f0,K0)c0=O0[L0]L0=(-831866+1337828)-505910 R0=p0[c0]O0=(-736114+(1393508-(-96164)))-(358744+394798)D0=(713463+305472)+(-188577+-830358)c0=-784581+784581 p0=R0(c0,O0,D0,L0)O0=T(825280+-871766)P0[d0]=p0 P0=r[F0]f0=T(-837236-(-790874))U0=13979176879575-(-618143)R0=r[o]p0=r[a]D0=504665+34877133318167 c0=p0(O0,D0)d0=R0[c0]c0=T(-173772+127069)p0=i[c0]K0=(1095248341388-(-792657))-(-77313)O0=r[o]D0=r[a]L0=D0(f0,K0)c0=O0[L0]R0=p0[c0]D0=-27411+27411 c0=607720+-607719 L0=(478975+-743385)-(-264508)O0=-24742-(-24710)p0=R0(c0,O0,D0,L0)P0[d0]=p0 D0=-503726+21757194872573 P0=r[F0]R0=r[o]p0=r[a]O0=T(-87957-(117750+-158850))c0=p0(O0,D0)d0=R0[c0]O0=T((-1760326-(-955583))+(407845+350710))c0=i[O0]K0=T((302100+-562598)+213952)D0=r[o]L0=r[a]f0=L0(K0,v0)O0=D0[f0]f0=T(966789-1013426)K0=36896+(79003623214-188772)p0=c0[O0]O0=r[o]D0=r[a]L0=D0(f0,K0)c0=O0[L0]R0=p0[c0]D0=20651763399603-759107 P0[d0]=R0 f0=T(890028-936263)O0=T((((286118+-458207)-(-621696))+(-1628459-(-245740)))+(864553+22282))P0=r[F0]R0=r[o]p0=r[a]c0=p0(O0,D0)L0=(7251886787704-286760)-(-653707+825296)D0=T(-54487-(-8267))d0=R0[c0]p0=r[o]c0=r[a]O0=c0(D0,L0)K0=10763800620160-724695 D0=26631733329403-479558 R0=p0[O0]P0[d0]=R0 P0=r[F0]R0=r[o]p0=r[a]O0=T(702907+-749655)c0=p0(O0,D0)d0=R0[c0]p0=r[v]O0=r[o]D0=r[a]L0=D0(f0,K0)c0=O0[L0]O0=T(193587-240114)R0=p0[c0]P0[d0]=R0 P0=r[F0]R0=r[o]D0=-650+4104857508853 p0=r[a]c0=p0(O0,D0)d0=R0[c0]R0=.35 P0[d0]=R0 D0=-794425+4248236814676 P0=r[F0]O0=T(845149-891952)L0=10113427082935-(-825342)R0=r[o]p0=r[a]c0=p0(O0,D0)D0=631719698895-1004837 d0=R0[c0]R0=-676027+676039 v0=T(-204501+((118257-401420)+440951))P0[d0]=R0 O0=T(-484649+437810)P0=r[F0]R0=r[o]p0=r[a]c0=p0(O0,D0)D0=T(353014+-399836)d0=R0[c0]R0=r[r0]P0[d0]=R0 P0=u(10365972-392877,{o,a;v;r0;C;E})p0=r[o]c0=r[a]O0=c0(D0,L0)R0=p0[O0]p0=(((-377711+-112796)-(-411380))-(-966290))-887005 O0=r[v]L0=r[o]f0=r[a]K0=f0(v0,S0)D0=L0[K0]c0=O0[D0]d0=P0(R0,p0,c0)R0=g()r[R0]=d0 c0=r[o]f0=-954219+4010189428917 S0=T(855137+-901886)L0=T(538042+-584329)O0=r[a]D0=O0(L0,f0)p0=c0[D0]c0=-215427-(-215631)D0=r[v]f0=r[o]K0=r[a]v0=K0(S0,G0)L0=f0[v0]w0=(25330140960108-(-814618))-(-250660+1056874)O0=D0[L0]d0=P0(p0,c0,O0)D0=c((-1190231-(-990091))+4706134,{S,o;a})p0=g()r[p0]=d0 L0=P(798021+(1223586-((448603+(657456+-1690500))+1310705)),{o,a;x,S})K0=R(-45868+7057906,{j;o;a;N})d0=g()c0=R((900947+1206974)-(136526-(-344950)),{K,o;a,G;x0,v;Q,g0,E,D})O0=R(5002116-(972934+((774414+-1454792)+-723250)),{N,o0;o;a;m;F0})r[d0]=c0 c0=g()r[c0]=O0 O0=g()r[O0]=D0 D0=g()r[D0]=L0 f0=c(952693+15737289,{o;a,v;Y0,C,E,j})L0=g()r[L0]=f0 v0=d(7111729-((284378+-304520)-(((375946+-501265)-(-118564))-299928)),{S;o;a;D0;N;U;L0;c0})f0=g()r[f0]=K0 G0=P(8976665-476691,{K,V})K0=g()r[K0]=v0 v0=g()S0=P(-815612+15376835,{K;n,K0;A,o,a,O0;f0;V})r[v0]=S0 S0=g()r[S0]=G0 b0=r[o]N0=r[a]Z0=N0(J0,q0)q0=T((-867125-(-378283))-(-442489))j0=b0[Z0]m0={j0}N0=r[o]Z0=r[a]J0=Z0(q0,l0)b0=N0[J0]Z0=r[o]J0=r[a]l0=T(1005949+-1052261)q0=J0(l0,X0)N0=Z0[q0]j0={b0;N0}Z0=r[o]J0=r[a]l0=T(798989+-845679)X0=(362770+-1013068)+(2614481440870-505997)q0=J0(l0,X0)N0=Z0[q0]J0=r[o]X0=T((234495+(1262084-929474))+-613885)q0=r[a]l0=q0(X0,V0)Z0=J0[l0]q0=r[o]V0=T(-1046745+((2069991-556193)-(592311+-78967)))l0=r[a]X0=l0(V0,Q0)J0=q0[X0]V0=16556812346600-(-183740+((122405-(384879-(184245-112751)))-148434))b0={N0,Z0;J0}J0=r[o]Q0=(-1663992-(-660559))+27746453071465 X0=T(-223172+176422)q0=r[a]l0=q0(X0,V0)Z0=J0[l0]V0=T(((1020969+-1360849)+-286347)+(931331+-351722))q0=r[o]l0=r[a]X0=l0(V0,Q0)J0=q0[X0]l0=r[o]Q0=T(-899510-(-852917))X0=r[a]V0=X0(Q0,M0)q0=l0[V0]Q0=12649113958099-(1412082-(-870500+1531503))M0=3813222936698-(-1004905)N0={Z0;J0;q0}q0=r[o]V0=T(396395+-442662)l0=r[a]X0=l0(V0,Q0)J0=q0[X0]l0=r[o]Q0=T(66576+-113330)X0=r[a]V0=X0(Q0,M0)M0=T(-636382-(-1305203-(-715297)))q0=l0[V0]X0=r[o]V0=r[a]Q0=V0(M0,n0)l0=X0[Q0]n0=-354180+13833932788734 Z0={J0;q0;l0}l0=r[o]M0=(((-517394-(785908-471193))+1765921)-903255)+402101186569 Q0=T(167470+-214195)X0=r[a]V0=X0(Q0,M0)q0=l0[V0]X0=r[o]V0=r[a]M0=T(755835-802370)Q0=V0(M0,n0)l0=X0[Q0]n0=T((798591-6253)-838551)V0=r[o]Q0=r[a]M0=Q0(n0,w0)X0=V0[M0]M0=T(-31743+-14924)J0={q0,l0,X0}n0=561304+26030401172841 X0=r[o]V0=r[a]Q0=V0(M0,n0)w0=34849473076950-(-645806)n0=T((-343145-548927)-(-845497))l0=X0[Q0]V0=r[o]Q0=r[a]M0=Q0(n0,w0)X0=V0[M0]Q0=r[o]M0=r[a]w0=T(-832190-(-785314))n0=M0(w0,I0)V0=Q0[n0]q0={l0,X0;V0}w0=(-1158829-(-293566))+25385878597377 n0=T((-11098-((719618+-1385641)+959665))-(-257921))V0=r[o]Q0=r[a]M0=Q0(n0,w0)X0=V0[M0]w0=T(-426363-(-889454+509336))Q0=r[o]I0=17878645023319-117111 M0=r[a]n0=M0(w0,I0)V0=Q0[n0]M0=r[o]I0=T(553678+-599959)n0=r[a]w0=n0(I0,E0)Q0=M0[w0]E0=16758070227008-65100 I0=(-292499+(679680+-1253070))+12694909076339 l0={X0;V0;Q0}Q0=r[o]w0=T((177405-889016)+(-661576+1326843))M0=r[a]n0=M0(w0,I0)I0=T(-439380-(-393032))V0=Q0[n0]M0=r[o]n0=r[a]w0=n0(I0,E0)E0=T(833609+-880173)Q0=M0[w0]n0=r[o]w0=r[a]I0=w0(E0,C0)E0=-716369+31290586866170 M0=n0[I0]X0={V0;Q0;M0}I0=T(-489165+442665)M0=r[o]n0=r[a]w0=n0(I0,E0)C0=8034700789072-(-17328)Q0=M0[w0]n0=r[o]E0=T(418033-464573)w0=r[a]I0=w0(E0,C0)M0=n0[I0]w0=r[o]C0=T(-214899-(-168390))I0=r[a]E0=I0(C0,t0)n0=w0[E0]V0={Q0,M0;n0}C0=873004+3522762231894 n0=r[o]E0=T((-359031-575416)+((625932+-160687)+422738))w0=r[a]I0=w0(E0,C0)M0=n0[I0]t0=34627561519083-(-108466)w0=r[o]C0=T(357362-403965)I0=r[a]E0=I0(C0,t0)n0=w0[E0]I0=r[o]t0=T(376161+-422950)E0=r[a]C0=E0(t0,U0)w0=I0[C0]Q0={M0,n0,w0}G0={m0;j0,b0;N0;Z0,J0,q0,l0;X0;V0;Q0}m0=g()j0=P((-481920+1320108)+(463182+11727910),{})r[m0]=G0 G0=g()r[G0]=j0 b0=c(15739101-(-47503),{m0,G0,o,a,m,c0})J0=P(12255801-(-173010),{o,a})Z0=P((1375903-(360115+686158))+12745844,{G,Y})n0=-22207+8633538842356 j0=g()r[j0]=b0 N0=c(880032+(15049538-32519),{G,X,j0;A,o,a,Y})b0=g()r[b0]=N0 N0=g()r[N0]=Z0 Z0=g()r[Z0]=J0 q0=r[R0]X0=r[o]M0=T(-293338+246562)V0=r[a]Q0=V0(M0,n0)l0=X0[Q0]J0=q0[l0]M0=T((971869+-211422)-(744461-(-62545)))q0=T(-484678-(-437969))l0=c(((-2027545-(-914163))-((-529768+(-204888+(362197+-368317)))-33985))+(8950810-(-563443)),{K,S0;R0;o,a;E,v,v0,Z0;d0})q0=J0[q0]q0=q0(J0,l0)q0=r[p0]X0=r[o]V0=r[a]n0=(431578+26341632270618)-(172183+277979)Q0=V0(M0,n0)M0=T(-249601+202814)l0=X0[Q0]J0=q0[l0]q0=T(-464264-(-417555))l0=P(13975830-(1392896-496276),{G,N0;p0;o,a,E;v;b0,Z0,d0})q0=J0[q0]q0=q0(J0,l0)q0=r[a0]n0=(-725564-(-432568))+24663661439930 X0=r[o]V0=r[a]Q0=V0(M0,n0)l0=X0[Q0]M0=16386467854439-201072 J0=q0[l0]l0=P(877706+-562888,{b,E;T0;o,a;w;a0;M})q0=T(189142+(-1140782-(-904931)))q0=J0[q0]q0=q0(J0,l0)Q0=T(-133138+86900)l0=r[o]X0=r[a]C0=T((-25932-(1503372-666748))+815995)V0=X0(Q0,M0)q0=l0[V0]V0=g()J0=z0[q0]l0=P(751408+2110418,{S0;N0,Q;f;o,a,E,T0,t})q0=T(634623+-681332)X0=nil q0=J0[q0]q0=q0(J0,l0)J0=false l0=nil r[V0]=J0 J0=g()q0=nil r[J0]=q0 q0=g()r[q0]=l0 l0=g()r[l0]=X0 M0=r[T0]X0=u(16434668-753944,{o;a,V0,q0;T0,l0,J0})Q0=X0(M0)M0=T(621012+-667196)Q0=i[M0]I0=r[T0]C0=I0[C0]E0={C0(I0)}I0={Q0(k(E0))}w0=I0[-565393+565396]M0=I0[317841+(-270991+-46849)]n0=I0[115443-115441]end end else if B<-783409+17423345 then if B<16258710-(-338628)then B=r[W[-180796-(-180797)]]z=r[W[(-715465-(-651715))-(-63752)]]G=588542+13779997004060 v=T(((-199331-(-552206))+-744777)-(299095-(-981487+(1210892-(-415088)))))o=r[W[-310665-(-310668)]]L=(3494386316001-(-918620))-(-497058+586348)K=849028+(31272230375098-(-562647))Y=T(33314+-80020)A=r[W[649967+-649963]]D=A(Y,L)x=o[D]o=r[W[12728+-12723]]a={[x]=o}x=.45 Y=T(-884019+837831)D=i[Y]L=r[W[-59928-(-59931)]]S=r[W[869017-869013]]f=S(v,K)Y=L[f]f=T(-332383+285940)A=D[Y]Y=r[W[256748-(943779-687034)]]v=864128+((917098+28730708731185)-327449)L=r[W[(87819-(-260217))+-348032]]S=L(f,v)K=T(-993673-(-947050))D=Y[S]L=T((-109777+385228)+-321639)o=A[D]Y=i[L]S=r[W[-467440-(-885082-(-417639))]]f=r[W[915379-915375]]v=f(K,G)L=S[v]D=Y[L]L=r[W[-965997-(-966000)]]S=r[W[1045642+-1045638]]v=T(-141514+95162)K=33657002873934-(-972562+373575)f=S(v,K)Y=L[f]A=D[Y]y=B(z,a,x,o,A)y={}B=i[T(-869138-(-822837))]else Z=(180928+29304040369981)-(-112422)B=13602016-(-533959)N=T(300932+-347325)K=r[W[724683+-724681]]G=r[W[496710-496707]]b=G(N,Z)f=T(-987433-(-941042))v=K[b]f=L[f]f=f(L,v)S=f end else D=T(999283-1045899)a=T(372105+-418902)Y=(28783552722985-541570)-936086 y=i[a]x=r[W[782105-782104]]z=e[(-897892+292305)+605588]L=T(216678-263108)f=-947348+(286404+13871193134799)o=r[W[(1036725+-474309)+-562414]]A=o(D,Y)a=x[A]B=y[a]x=r[W[553968-553967]]Y=1043263+((996609+10322869262387)-(-164717-848093))S=11074426111050-593516 o=r[W[-221492-(-221494)]]D=T((-258761+272510)-60239)A=o(D,Y)a=x[A]y=B(a)a=y A=T(-273513+227313)y=r[W[-148418+148419]]D=(32117644501128-(-362265))-540375 x=r[W[(-127591-830525)-(-958118)]]o=x(A,D)B=y[o]o=T(363023-409726)x=i[o]A=r[W[71348+-71347]]D=r[W[(256211-(-668352))+-924561]]Y=D(L,S)o=A[Y]A=-1023321+1023321 y=x[o]Y=738474+-738444 o=-705456+705457 Z=5896761903621-772073 D=-407595-(-407595)L=T(-812867+766503)x=y(o,A,D,Y)a[B]=x y=r[W[672212+-672211]]x=r[W[-142773+142775]]D=716178661936-(-709731)S=(-711117+(1254474-(-325439)))+755365054597 A=T(112744+-159032)o=x(A,D)B=y[o]x=r[W[-738296+738299]]A=r[W[(161670+109631)+-271300]]D=r[W[-98765-(-98767)]]Y=D(L,S)o=A[Y]y=x[o]a[B]=y L=(68858-(-929250))+19600141009866 D=3754196352494-(26164+-569722)y=r[W[641177+-641176]]S=T(118868-165635)x=r[W[-447181-(-447183)]]A=T((769020+-369754)-(1493309-1047796))o=x(A,D)B=y[o]y=829464-829464 A=T(215652+-262153)a[B]=y y=r[W[-153017-(-153018)]]D=11304174337434-901989 Y=T(1040818+-1087132)x=r[W[(414271-(171428-(-486347)))-(-521195-(-277689))]]o=x(A,D)x=-55686+55694 B=y[o]y=r[W[383875-(1288195-904324)]]a[B]=y B=r[W[458668-458663]]K=920896+13585399633056 y=B(a,x)x=T((-386677-(988466+-1773880))-445534)y=i[x]o=r[W[-1048405+1048406]]A=r[W[753489+-753487]]D=A(Y,L)x=o[D]v=94252+31495846423415 B=y[x]o=r[W[-316436+316437]]L=1012611+12475440753824 Y=T(88886+-135619)A=r[W[736272+-736270]]D=A(Y,L)x=o[D]D=T(-652488+605674)y=B(x)Y=((14341887094889-86656)-(835074+(-211791+157733)))-49726 x=y y=r[W[-653631-(-947334-(-293702))]]o=r[W[822570-(672426-(-150142))]]A=o(D,Y)B=y[A]o=r[W[-519104-(-519107)]]D=r[W[-124229+124230]]Y=r[W[83376-((81951+-620764)-(-622187))]]L=Y(S,f)A=D[L]y=o[A]x[B]=y D=T(906962+-953677)Y=32485476273110-(-242999)L=T(-538013-(-491148))y=r[W[(-900458+950868)+-50409]]o=r[W[(-94627+-175799)-(-858587-(-1096048-((638595-891443)+(-264275+(809463-(555347+244882))))))]]A=o(D,Y)B=y[A]Y=11683985262989-(-154714)y=-877569-(-877570)D=T(-171257-(814285-939131))x[B]=y y=r[W[155626-(-709671-(-1058931-(-193635)))]]o=r[W[-139806+139808]]A=o(D,Y)Y=164592+6974047817674 B=y[A]y=.55 x[B]=y y=r[W[278647+-278646]]o=r[W[159286+-159284]]D=T(406231+((876945+-752025)+-577730))A=o(D,Y)B=y[A]S=-274005+6619234981101 o=T(-1026958+980161)y=a x[B]=y y=i[o]A=r[W[(-985443-(-502713))+482731]]D=r[W[-304937-(-304939)]]Y=D(L,S)o=A[Y]S=34997464691081-968635 B=y[o]f=T(-407311-(-360833))A=r[W[144737+-144736]]L=T(446895+-493759)D=r[W[-78744-(-78746)]]Y=D(L,S)o=A[Y]y=B(o)o=y Y=T((720016+(-578956+-921388))-(-733701))L=259526+15845812804649 y=r[W[977090+-977089]]A=r[W[-156834+(450683+-293847)]]D=A(Y,L)B=y[D]y=-664580+664581 o[B]=y y=r[W[-103037-(-103038)]]L=19510974596776-(-387275)Y=T((531487+(1039640+-2431197))-(-813247))A=r[W[-928475+928477]]D=A(Y,L)B=y[D]D=T(711879+(469312+-1227894))A=i[D]Y=r[W[-43178-(-43179)]]L=r[W[-621546+621548]]S=L(f,v)L=1016771+-1016771 D=Y[S]Y=-275708-(-275718)y=A[D]S=-663574-(-663574)D=(-654676+-82303)+((837376+652037)-(-261060-(-1013494)))v=-912088+21517389371971 A=y(D,Y,L,S)o[B]=A y=r[W[(-232008-507467)+739476]]Y=T(-218219+171746)A=r[W[786501-(-961004+1747503)]]L=19062881969706-356362 D=A(Y,L)B=y[D]D=T(((696910+(-1068022-667639))+704866)-(-287182))A=i[D]Y=r[W[-251202+251203]]f=T(-307656-(-261075))L=r[W[485399+-485397]]S=L(f,v)D=Y[S]S=107364-(-690261+797625)L=-554842+554843 Y=-505847+505773 y=A[D]D=-805814+805815 A=y(D,Y,L,S)Y=T(129657+((697005+-745833)+(155071+-282144)))o[B]=A y=r[W[666968+-666967]]L=((-233435-(-593890))+-817439)+20774440320858 A=r[W[225487+-225485]]D=A(Y,L)Y=T(318049+(-1009572-(-645335)))B=y[D]D=i[Y]L=r[W[((252724+(1247046-(-792055-(-936515))))-720092)+-635217]]v=T(235297-281754)S=r[W[-220500-(-337153+116651)]]f=S(v,K)v=924766+(14842957626096-(-379436))Y=L[f]f=T(-893329-(-847151))A=D[Y]Y=r[W[(1694744-758061)+-936682]]L=r[W[-802277-(-802279)]]S=L(f,v)D=Y[S]Y=T(-285998-(-239629))L=2995950868996-(-479704-(-348167+(-1022126-(-691626))))y=A[D]o[B]=y y=r[W[275273-(773754-498482)]]A=r[W[747598-747596]]D=A(Y,L)B=y[D]D=r[W[705242+(398414+-1103655)]]f=(983883+(-1368849-143226))+17436606998173 S=T(-498330-(-451701))Y=r[W[-411756+(1078079-666321)]]L=Y(S,f)K=(42019+(-943495+322834))+(((-89941+-685128)-(-14160))+(912580+9088257816149))A=D[L]L=(-666354-(-985678))+24831238583485 y=z[A]o[B]=y y=r[W[518767+(-590439-(-71673))]]f=T(820756-867500)Y=T((851488+-990065)+((-1752277-(-576254+-156905))+(-548449+1659367)))A=r[W[(-279964-(-238578+-324624))-(-295640+(-282157-(-345268+-515765)))]]D=A(Y,L)B=y[D]v=1015698+30842838097348 A=r[W[-991489-(-991492)]]Y=r[W[(-852640-(-839750))-(-12891)]]L=r[W[-702286+702288]]S=L(f,v)D=Y[S]Y=T(-810476-(-763913))y=A[D]L=30784237473307-(-449898)o[B]=y y=r[W[-317664-(-317665)]]A=r[W[-70819+70821]]D=A(Y,L)L=17333834221935-695225 B=y[D]y=-929302+929314 Y=T(-667426-(-620609))o[B]=y y=r[W[532903+(330042+-862944)]]A=r[W[312952+-312950]]D=A(Y,L)B=y[D]Y=T(-562295+516107)D=i[Y]v=T(776584-823452)L=r[W[(-558039+354590)+203450]]S=r[W[672736+-672734]]f=S(v,K)Y=L[f]v=(225702+(537213+-1787222))+19879916633405 A=D[Y]Y=r[W[236862-236861]]L=r[W[((-455337-(-368968))+(1030978+-1030467))-(-85860)]]f=T(964461+-1010979)S=L(f,v)D=Y[S]y=A[D]Y=T(638435+-684681)o[B]=y y=r[W[852391+(287936+-1140326)]]L=824242+(818363+29391458205419)A=r[W[-333262+333264]]D=A(Y,L)v=T((-506065-338487)+798367)B=y[D]K=(-24878+662729)+6849545351291 Y=T(((-1992523-(-838240))-(-440120))-(-667975))D=i[Y]L=r[W[986257-986256]]S=r[W[419704-419702]]f=S(v,K)Y=L[f]x=nil A=D[Y]Y=r[W[247551-247550]]v=-529741+5663695850474 f=T(-387856+341499)L=r[W[-52662-(-52664)]]S=L(f,v)L=(124060+643885)+5949290409963 D=Y[S]f=(8958-(-541655))+579123364211 y=A[D]o[B]=y y=r[W[-943095-(-943096)]]A=r[W[348735+-348733]]Y=T(427008+-473470)S=T(-943500-(-896757))D=A(Y,L)B=y[D]y=a A=T(104535-151332)o[B]=y K=(((80899+(((-1582793-(-786027+235917))-(-586028))+1252704))+-434597)-517603)+25333911812121 y=i[A]D=r[W[572363-572362]]Y=r[W[-752863-(-752865)]]L=Y(S,f)A=D[L]S=T(374909-421617)f=-225027+31713345594627 B=y[A]D=r[W[(((-9250-((-895457+1073643)+197133))-435955)+353801)+466724]]Y=r[W[(-151819+-564708)+716529]]L=Y(S,f)A=D[L]y=B(A)L=T(-233834+187210)A=y y=r[W[-418218-(645488+-1063707)]]v=T(-425774-(916090+-1295012))D=r[W[-55559+55561]]S=8404577980383-(-804902+563586)G=(-102983+14281077763242)-(-123911)Y=D(L,S)B=y[Y]Y=T(39128-(-423719+509192))D=i[Y]L=r[W[(727843+-1044905)+317063]]S=r[W[-582545+582547]]f=S(v,K)Y=L[f]L=((577869+272055)+65861)+-915784.5 y=D[Y]Y=(-1521555-(-547675))-(-973881)D=y(Y,L)A[B]=D y=r[W[-16189-(-16190)]]S=47018+(189088+30006456689264)v=T(50224+-96963)D=r[W[-689306+689308]]L=T((1139065-176263)-(1385361-375962))Y=D(L,S)B=y[Y]Y=T((-741751-(-901883))-206835)D=i[Y]L=r[W[(-367800+(-863776+587932))-(-643645)]]S=r[W[-545922-(-820437+274513)]]K=20118985639961-672811 f=S(v,K)Y=L[f]y=D[Y]L=-977769-(-977761)f=-50177-(928342-978519)S=446910+(-37353+(292333+(-238424.5-(37505+425960))))Y=801140-801139 D=y(Y,L,S,f)A[B]=D y=r[W[402817-((456832+-352649)+298633)]]L=T(((-285710+909145)+(-1046732+(-661948+772832)))-(-265980))S=221641+27602211146294 D=r[W[-1047572+1047574]]v=T(180063-226447)Y=D(L,S)B=y[Y]Y=T(-1067363-(-1020660))D=i[Y]L=r[W[-1027819-(-1027820)]]K=-610960+22808626507498 S=r[W[-954723+954725]]f=S(v,K)Y=L[f]L=-109888-(-109942)S=(-144414+832028)-687614 y=D[Y]f=-751928-(-751946)Y=(-369154+-254356)+(1502394-878884)D=y(Y,L,S,f)L=T(972143-1018796)S=1629454776387-(1269288-851681)A[B]=D y=r[W[-348098-(-348099)]]D=r[W[(-330353-(-955940))-625585]]Y=D(L,S)K=1016100+31796952438289 B=y[Y]D=r[W[718080-718077]]L=r[W[181892-((-946306-84007)+1212204)]]v=T(935295+-981554)S=r[W[-381897+381899]]f=S(v,K)Y=L[f]y=D[Y]L=T(933116+-979863)S=(((387750-483837)-(-126664))+5988237972714)-(-624239+891549)A[B]=y K=T(684634+-731050)y=r[W[-624760-(-624761)]]D=r[W[(-645240-(-327289))+317953]]Y=D(L,S)B=y[Y]L=T(563501-609689)Y=i[L]S=r[W[-197572+(-627069-(((-978345-(-575571))+(999397+(669063-823648)))+((-86778+-155299)-1024603)))]]f=r[W[-607682-(-607684)]]v=f(K,G)L=S[v]D=Y[L]L=r[W[-585658+585659]]S=r[W[-9738-(-9740)]]K=24846687641193-724395 v=T(-319262+(845552+-572464))f=S(v,K)Y=L[f]y=D[Y]A[B]=y L=T(975306+-1021851)S=(8086159578467-274034)-(-647612)y=r[W[(-587055-143530)-(-730586)]]D=r[W[148310+((-332295+-362070)-(-546057))]]K=261700+(-644197+29811711510401)Y=D(L,S)S=T(-547272+500678)f=-745022+25926464993443 B=y[Y]D=r[W[-230266-(-230267)]]Y=r[W[-1031950+1031952]]L=Y(S,f)y=D[L]A[B]=y y=r[W[-8834-((-417786+(-362842-(-769432)))-(-2361))]]D=r[W[(-943442+578306)-(-365138)]]S=((-614966-(-753921))+(5705290358115-(-724856)))-873046 L=T(-23713-(-1010564+1033604))Y=D(L,S)v=T(753674+-800415)B=y[Y]D=r[W[342136+-342133]]L=r[W[828433+-828432]]S=r[W[((295355-(1044639+(-1498704-(-722063))))+-143206)-(-373534-(-257683))]]f=S(v,K)Y=L[f]y=D[Y]S=(867097+-1566550)+5299466757154 A[B]=y y=r[W[(853252+-1901468)+(-775061+1823278)]]N=T(-849670-(-803257))D=r[W[536961-536959]]L=T(441387-((12955+-488983)+963621))Y=D(L,S)B=y[Y]K=(-593459+(-348415-(-605257)))+6663695108249 v=T(-877483+(-211824-(-1042703)))S=(488535+21403638949333)-(1031340+-1611257)y=(1503392-(-1006307+1862956))-646733 L=T(77178+-123876)A[B]=y y=r[W[-861669-(-861670)]]D=r[W[320159+(36705-356862)]]Y=D(L,S)B=y[Y]y=a A[B]=y B=r[W[((639508-(262077+694807))+1009957)-692576]]D=-1036738-(-1036744)L=T(466959+-513696)S=(-867403-(-425261))+30300185338916 y=B(A,D)y=r[W[-22703-(-22704)]]D=r[W[-971209-(-971211)]]Y=D(L,S)B=y[Y]S=824251+22198791087498 y=1044803-1044802 a[B]=y L=T(966870+-1013258)y=r[W[1011678+-1011677]]D=r[W[(188955+674983)-863936]]Y=D(L,S)B=y[Y]y=-424532+424533 S=11460200659951-(-166266)o[B]=y y=r[W[246436+-246435]]L=T(-793288+746887)D=r[W[((-1288014-(-861603))-(-138283))-(-288130)]]Y=D(L,S)B=y[Y]y=-677456+(-300307-(-977764))A[B]=y B=r[W[945673+-945667]]L=r[W[-1017394-(-1017395)]]S=r[W[-288506-(-288508)]]f=S(v,K)Y=L[f]L=(-1755155-(-708108))-(-1047047)D={[Y]=L}Y=.3 y=B(a,D,Y)B=r[W[313281+-313275]]v=T(503969+-550491)L=r[W[189574+-189573]]K=-50059+(17507005930223-95463)S=r[W[(78620+469988)+-548606]]f=S(v,K)Y=L[f]v=T(-832370-(-785905))L=(55381+-1000037)+(-879362+1824018)D={[Y]=L}Y=.3 y=B(o,D,Y)K=-835212+25443292552273 B=r[W[137902-137896]]L=r[W[-492080-(-492081)]]S=r[W[-964420+964422]]f=S(v,K)Y=L[f]L=941755-(128009+813746)D={[Y]=L}v=T((((378776+-755079)+395465)+913265)+-978615)Y=.3 f=i[v]K=r[W[(445011-(-370482))-815492]]G=r[W[-851706-(-851708)]]b=G(N,Z)v=K[b]S=f[v]v=r[W[527220+-527219]]N=-988609+16239868136459 o=nil b=T((282439+338852)+-668147)K=r[W[-493904+493906]]G=K(b,N)f=v[G]L=S[f]y=B(A,D,Y,L)A=nil B=r[W[546908-546901]]y=a B[z]=y B=i[T(679860+-726733)]a=nil z=nil y={}end end end end end end end end B=#h return k(y)end,function(i,T)local k=B({jO=o(T)},{__index=function(i,T)return rawget(i,"\106\079")end,__newindex=function(i,T,B)rawset(i,"\106\079",B)end})local W=function()return e(i,{},T,k.Nt)end return W end,function(i)for T=-463454+463455,#i,260804-260803 do a[i[T]]=a[i[T]]+((-294671+((23640+218029)+(-104775-626928)))+(-290417+1075123))end if W then local e=B({Wmb=W(true)},{__index=function(i,T)return rawget(i,"\087\109\098")end,__newindex=function(i,T,B)rawset(i,"\087\109\098",B)end})local k=B({LT=y(e.uob)},{__index=function(i,T)return rawget(i,"\076\084")end;__newindex=function(i,T,B)rawset(i,"\076\084",B)end})k.Hj[T((653780-598131)+-101906)],k.IY[T(841768+-888547)],k.jS[T(959537+-1005777)]=i,A,function()return 1483930-(-287289+-173915)end return e.P4 else return h({},{[T(394177-440956)]=A;[T(-871194+((-904112+497774)+1231275))]=i,[T(-155137+108897)]=function()return-108521+(1660111-(-1025213-(-82943-548726)))end})end end,function(i,T)local k=B({jP=o(T)},{__index=function(i,T)return rawget(i,"\106\080")end;__newindex=function(i,T,B)rawset(i,"\106\080",B)end})local W=function(B,W)return e(i,{B,W},T,k.dS)end return W end,107727-107727 return(Y((12769188-(-151572))-765037,{}))(k(z))end)(getgenv and getgenv()or getfenv and getfenv()or _ENV or _G,unpack or table[T(-169136-(-122597))],newproxy or function(i)return setmetatable({},{})end,setmetatable,getmetatable,select,{...})end)(...)
