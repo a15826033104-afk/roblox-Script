@@ -52,17 +52,15 @@ local OrionLib = (function()
     -- 图标表：原 evoincorp 源已 404，改从 Footagesus/Icons(lucide) 拉，拉到就用它，拉不到退回下面的硬编码表
     local Icons = {}
     local ICON_ALIAS = { home = "house", trash = "trash-2", ["file-code"] = "file-code", ["refresh-cw"] = "refresh-cw" }
-    -- 首选：frappedevs/lucideblox 的 icons.json（{"icons":{名字:rbxassetid}}）
+    -- 图标源：两套都是 lucide 图，但 id 与覆盖不同，先取键多的那套
+    -- 1) Footagesus/Icons 的 lucide Lua 表（1715 键，含 sword/zap/house 等）
     local iconLoaded = false
     for _, __url in ipairs({
-        "https://raw.githubusercontent.com/frappedevs/lucideblox/master/src/modules/util/icons.json",
-        "https://cdn.jsdelivr.net/gh/frappedevs/lucideblox@master/src/modules/util/icons.json",
+        "https://raw.githubusercontent.com/Footagesus/Icons/refs/heads/main/lucide/dist/Icons.lua",
+        "https://cdn.jsdelivr.net/gh/Footagesus/Icons@main/lucide/dist/Icons.lua",
     }) do
         local ok, data = pcall(function()
-            local raw = game:HttpGet(__url)
-            if type(raw) ~= "string" or #raw < 100 then return nil end
-            local decoded = HttpService:JSONDecode(raw)
-            return type(decoded) == "table" and decoded.icons or nil
+            return loadstring(game:HttpGet(__url))()
         end)
         if ok and type(data) == "table" and next(data) ~= nil then
             Icons = data
@@ -70,14 +68,17 @@ local OrionLib = (function()
             break
         end
     end
-    -- 备用：Footagesus/Icons 的 lucide Lua 表（键更多，含 -linear 之外的常用名）
+    -- 2) 备用：frappedevs/lucideblox 的 icons.json（565 键）
     if not iconLoaded then
         for _, __url in ipairs({
-            "https://raw.githubusercontent.com/Footagesus/Icons/refs/heads/main/lucide/dist/Icons.lua",
-            "https://cdn.jsdelivr.net/gh/Footagesus/Icons@main/lucide/dist/Icons.lua",
+            "https://raw.githubusercontent.com/frappedevs/lucideblox/master/src/modules/util/icons.json",
+            "https://cdn.jsdelivr.net/gh/frappedevs/lucideblox@master/src/modules/util/icons.json",
         }) do
             local ok, data = pcall(function()
-                return loadstring(game:HttpGet(__url))()
+                local raw = game:HttpGet(__url)
+                if type(raw) ~= "string" or #raw < 100 then return nil end
+                local decoded = HttpService:JSONDecode(raw)
+                return type(decoded) == "table" and decoded.icons or nil
             end)
             if ok and type(data) == "table" and next(data) ~= nil then
                 Icons = data
@@ -85,7 +86,7 @@ local OrionLib = (function()
             end
         end
     end
-    
+
     local FallbackIcons = {
         home           = "rbxassetid://7733955511",
         eye            = "rbxassetid://7733960981",
