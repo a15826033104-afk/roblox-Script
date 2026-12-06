@@ -1905,7 +1905,7 @@ local Window = OrionLib:MakeWindow({
 
 local HomeTab = Window:MakeTab({ Name = "主页", Icon = "home" })
 local H_Left, H_Right = HomeTab:AddSection({ Name = "快捷功能" }), HomeTab:AddSection({ Name = "系统状态与信息" })
-H_Left:AddLabel("当前版本：v1.8.16（ER 全透视 / 防摔倒 / 无敌外链 / 怪物逼近提醒）")
+H_Left:AddLabel("当前版本：v1.8.17（ER 全透视 / 防摔倒 / 无敌外链 / 怪物逼近提醒）")
 H_Left:AddDropdown({
     Name = "界面主题",
     Options = { "深蓝", "紫罗兰" },
@@ -4052,6 +4052,119 @@ local EnvCheck = (function()
 		return true
 	end })
 
+	-- 10 网络延迟下限：真网络不可能 0 毫秒返回，桩函数会瞬间给你字符串
+	table.insert(tasks, { name = "网络往返耗时", group = "net", fn = function()
+		if type(game.HttpGet) ~= "function" then error("无 game:HttpGet") end
+		local url = "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/README.md?t="
+			.. tostring(os.time()) .. "_" .. tostring(math.random(100000, 999999))
+		local t0 = os.clock()
+		local ok, body = pcall(function() return game:HttpGet(url) end)
+		local spent = os.clock() - t0
+		if not ok then error("请求失败") end
+		if type(body) ~= "string" or #body == 0 then error("返回为空") end
+		if not body:gsub("%s", ""):find("禁止更改脚本署名", 1, true) then error("内容不一致") end
+		if spent < 0.012 then error(string.format("往返仅 %.1fms，疑似本地桩", spent * 1000)) end
+		if spent > 20 then error("请求超时") end
+		return true
+	end })
+
+	-- 11 物理仿真：重力真的在积分
+	table.insert(tasks, { name = "物理仿真下落", group = "engine", fn = function()
+		local folder = Instance.new("Folder")
+		folder.Name = "ER47_ENV_TEST"
+		local p = Instance.new("Part")
+		p.Size = Vector3.new(1, 1, 1)
+		p.CanCollide = false
+		p.Transparency = 1
+		p.Anchored = true
+		p.CFrame = CFrame.new(0, 300, 0)
+		p.Parent = folder
+		folder.Parent = workspace
+		local g = workspace.Gravity
+		if type(g) ~= "number" or g <= 0 then g = 196.2 end
+		p.Anchored = false
+		local y0 = p.Position.Y
+		local t0 = os.clock()
+		task.wait(0.35)
+		local t = os.clock() - t0
+		local y1 = p.Position.Y
+		pcall(function() folder:Destroy() end)
+		local drop = y0 - y1
+		if t < 0.15 then error("等待时间异常") end
+		if drop <= 2 then error(string.format("物体没下落（%.2f 格）", drop)) end
+		local expect = 0.5 * g * t * t
+		if drop < expect * 0.2 or drop > expect * 3 then
+			error(string.format("下落 %.1f 格，预期约 %.1f", drop, expect))
+		end
+		return true
+	end })
+
+	-- 12 相机可控性：写进去要读得回
+	table.insert(tasks, { name = "相机写入回读", group = "engine", fn = function()
+		local cam = workspace.CurrentCamera
+		if not cam then error("没有 CurrentCamera") end
+		if type(cam.ViewportSize) ~= "Vector2" then error("ViewportSize 不是 Vector2") end
+		local oldCF, oldType = cam.CFrame, cam.CameraType
+		cam.CameraType = Enum.CameraType.Scriptable
+		local target = CFrame.new(oldCF.Position + Vector3.new(0, 6, 0)) * oldCF.Rotation
+		cam.CFrame = target
+		task.wait(0.05)
+		local now = cam.CFrame
+		local diff = (now.Position - target.Position).Magnitude
+		pcall(function()
+			cam.CFrame = oldCF
+			cam.CameraType = oldType
+		end)
+		if diff > 1.5 then error(string.format("写相机后偏移 %.2f", diff)) end
+		return true
+	end })
+
+	-- 13 商品信息：走真实的资产接口
+	table.insert(tasks, { name = "商品信息接口", group = "server", fn = function()
+		local ms = game:GetService("MarketplaceService")
+		if not ms then error("无 MarketplaceService") end
+		local ok, info = pcall(function() return ms:GetProductInfo(game.PlaceId) end)
+		if not ok or type(info) ~= "table" then error("接口无返回") end
+		if type(info.Name) ~= "string" or #info.Name == 0 then error("商品名为空") end
+		if type(info.AssetId) ~= "number" then error("AssetId 缺失") end
+		return true
+	end })
+
+	-- 14 头像 CDN：要真服务端给地址
+	table.insert(tasks, { name = "头像 CDN 回执", group = "server", fn = function()
+		local Players = game:GetService("Players")
+		local lp = Players.LocalPlayer
+		if not lp then error("无 LocalPlayer") end
+		local ok, url = pcall(function()
+			return Players:GetUserThumbnailAsync(lp.UserId, Enum.ThumbnailType.HeadShot, Enum.ThumbnailSize.Size100x100)
+		end)
+		if not ok then error("接口报错") end
+		if type(url) ~= "string" or #url < 20 then error("没有地址") end
+		if not url:find("http", 1, true) then error("地址格式不对") end
+		return true
+	end })
+
+	-- 15 多轮随机应答：同样的题换随机值再考两轮，背答案没用
+	table.insert(tasks, { name = "多轮随机应答", group = "mem", fn = function()
+		if type(debug) ~= "table" or type(debug.getconstants) ~= "function" then error("无 debug.getconstants") end
+		if type(loadstring) ~= "function" then error("无 loadstring") end
+		for round = 1, 2 do
+			local n = math.random(100000, 999999)
+			local tok = "R" .. tostring(math.random(1000000, 9999999))
+			local f = loadstring("return " .. n .. ", \"" .. tok .. "\"")
+			if type(f) ~= "function" then error("第 " .. round .. " 轮编译失败") end
+			local a, b = f()
+			if a ~= n or b ~= tok then error("第 " .. round .. " 轮执行不符") end
+			local found = false
+			for _, v in next, debug.getconstants(f) do
+				if v == tok then found = true break end
+			end
+			if not found then error("第 " .. round .. " 轮常量缺失") end
+			task.wait(math.random(3, 15) / 100)
+		end
+		return true
+	end })
+
 	-- ---------- 随机顺序 + 随机间隔执行 ----------
 	local order = {}
 	for k = 1, #tasks do order[k] = k end
@@ -4076,9 +4189,9 @@ local EnvCheck = (function()
 	local score = R.Score
 	if not baseOk then
 		R.Verdict = string.format("❌ 基础实例系统不成立，不是 Roblox（%d/%d）", score, #R.Items)
-	elseif score >= 7 and R.EngineSide >= 3 then
+	elseif score >= 11 and R.EngineSide >= 5 then
 		R.Verdict = string.format("✅ 高可信真环境（%d/%d，引擎侧 %d）", score, #R.Items, R.EngineSide)
-	elseif score >= 5 then
+	elseif score >= 8 then
 		R.Verdict = string.format("⚠ 可疑（%d/%d，引擎侧 %d）", score, #R.Items, R.EngineSide)
 	else
 		R.Verdict = string.format("❌ 高概率伪造（%d/%d，引擎侧 %d）", score, #R.Items, R.EngineSide)
