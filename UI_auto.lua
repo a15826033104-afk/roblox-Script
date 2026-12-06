@@ -1,3 +1,8 @@
+-- ==============================================================
+-- 魔改版 Orion UI 引擎 (BKU特供)
+-- 修复：空气墙拖拽、头像乱码、标签图标丢失
+-- 新增：内置紫罗兰主题、动态换肤 API
+-- ==============================================================
 local CoreGui = game:GetService("CoreGui")
 local OrionLib = (function()
     local UserInputService = game:GetService("UserInputService")
@@ -104,14 +109,16 @@ local OrionLib = (function()
         skull          = "rbxassetid://7734068338"
     }
 
-    -- 取不到图标时统一用这张缩略图，避免出现空白页签
-    local DEFAULT_ICON = "rbxthumb://type=Asset&id=77348087165494&w=150&h=150"
+    -- 取不到图标时的最终兜底（Orion 库原值）
+    local DEFAULT_ICON = "rbxassetid://7734053426"
 
     local function GetIcon(IconName)
         if type(IconName) ~= "string" then return DEFAULT_ICON end
         if IconName:find("rbxassetid://") or IconName:find("rbxthumb://") or IconName:find("http") then
             return IconName
         end
+        -- 兼容带前缀的写法：lucide/eye、lucide:eye 都按 eye 查
+        IconName = IconName:gsub("^lucide[/:]", "")
         local Alias = ICON_ALIAS[IconName]
         if Alias and Icons[Alias] ~= nil then return Icons[Alias] end
         if Icons[IconName] ~= nil then return Icons[IconName] end
@@ -373,7 +380,7 @@ local OrionLib = (function()
         local TabFunction = {}
         function TabFunction:MakeTab(TabConfig)
             TabConfig = TabConfig or {} TabConfig.Name = TabConfig.Name or "Tab" TabConfig.Icon = TabConfig.Icon or "" TabConfig.PremiumOnly = TabConfig.PremiumOnly or false
-            local TabFrame = SetChildren(SetProps(MakeElement("Button"), { Size = UDim2.new(1, 0, 0, 30), Parent = TabHolder }), { AddThemeObject(SetProps(MakeElement("Image", "rbxthumb://type=Asset&id=77348087165494&w=150&h=150"), { AnchorPoint = Vector2.new(0, 0.5), Size = UDim2.new(0, 18, 0, 18), Position = UDim2.new(0, 10, 0.5, 0), ImageTransparency = 0.4, Name = "Ico" }), "Text"), AddThemeObject(SetProps(MakeElement("Label", TabConfig.Name, 14), { Size = UDim2.new(1, -35, 1, 0), Position = UDim2.new(0, 35, 0, 0), Font = Enum.Font.GothamSemibold, TextTransparency = 0.4, Name = "Title" }), "Text") })
+            local TabFrame = SetChildren(SetProps(MakeElement("Button"), { Size = UDim2.new(1, 0, 0, 30), Parent = TabHolder }), { AddThemeObject(SetProps(MakeElement("Image", TabConfig.Icon), { AnchorPoint = Vector2.new(0, 0.5), Size = UDim2.new(0, 18, 0, 18), Position = UDim2.new(0, 10, 0.5, 0), ImageTransparency = 0.4, Name = "Ico" }), "Text"), AddThemeObject(SetProps(MakeElement("Label", TabConfig.Name, 14), { Size = UDim2.new(1, -35, 1, 0), Position = UDim2.new(0, 35, 0, 0), Font = Enum.Font.GothamSemibold, TextTransparency = 0.4, Name = "Title" }), "Text") })
             local Container = AddThemeObject(SetChildren(SetProps(MakeElement("ScrollFrame", Color3.fromRGB(255, 255, 255), 5), { Size = UDim2.new(1, -150, 1, -50), Position = UDim2.new(0, 150, 0, 50), Parent = MainWindow, Visible = false, Name = "ItemContainer" }), { MakeElement("List", 0, 6), MakeElement("Padding", 15, 10, 10, 15) }), "Divider")
             AddConnection(Container.UIListLayout:GetPropertyChangedSignal("AbsoluteContentSize"), function() Container.CanvasSize = UDim2.new(0, 0, 0, Container.UIListLayout.AbsoluteContentSize.Y + 30) end)
             if FirstTab then FirstTab = false TabFrame.Ico.ImageTransparency = 0 TabFrame.Title.TextTransparency = 0 TabFrame.Title.Font = Enum.Font.GothamBlack Container.Visible = true end
