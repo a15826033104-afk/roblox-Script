@@ -1,7 +1,3 @@
--- ===================== 启动卡（WindUI 分支专用） =====================
--- 右下角小卡片：显示加载阶段 / 缓存命中 / 来源 / 耗时，成功后自动淡出
--- 不依赖任何 UI 库，纯 Instance 构建；CoreGui 被禁时自动退到 PlayerGui
-
 local function CreateStartCard()
 	local Players = game:GetService("Players")
 	local TweenService = game:GetService("TweenService")
@@ -676,7 +672,7 @@ local function BuildOrionShim(WindUI)
 		local winW = math.clamp(math.floor(vp.X * 0.66), 360, 680)
 		local winH = math.clamp(math.floor(vp.Y * 0.82), 260, 500)
 		RealWindow = WindUI:CreateWindow({
-			Title = tostring(cfg.Name or "FATAL APES"),
+			Title = tostring(cfg.Name or "ER SCRIPT"),
 			Folder = tostring(cfg.ConfigFolder or "FatalApes"),
 			Icon = "bird",
 			Author = "by ER_47",
@@ -2656,16 +2652,16 @@ _G.ERMonsterAlert = {
 
 -- ===================== UI 构建 =====================
 local Window = OrionLib:MakeWindow({ 
-    Name = "ER SCRIPT · 主线", 
+    Name = "ER SCRIPT", 
     SubTitle = "by ER_47", 
     HidePremium = false, 
-    SaveConfig = true, 
+    SaveConfig = false, 
     ConfigFolder = "LethalApeUltimate" 
 })
 
 local HomeTab = Window:MakeTab({ Name = "主页", Icon = "home" })
 local H_Left, H_Right = HomeTab:AddSection({ Name = "快捷功能" }), HomeTab:AddSection({ Name = "系统状态与信息" })
-H_Left:AddLabel("当前版本：v1.8.7 / wui v0.3.16（ER 全透视 / 防摔倒 / 无敌外链 / 怪物逼近提醒）")
+H_Left:AddLabel("当前版本：v1.8.11 / wui v0.3.19（ER 全透视 / 防摔倒 / 无敌外链 / 怪物逼近提醒）")
 H_Left:AddLabel("🌟 此脚本由 AI 配合制作，不要倒卖，已停止开源")
 H_Left:AddButton({ Name = "一键复制作者 UID", Callback = function() local ok = pcall(function() setclipboard("3493115679738813") end) if ok then OrionLib:MakeNotification({ Name = "复制成功", Content = "作者 UID 已复制！", Time = 4 }) else OrionLib:MakeNotification({ Name = "复制失败", Content = "执行器不支持剪贴板。", Time = 4 }) end end })
 H_Left:AddButton({ Name = "一键重进当前服务器", Confirm = "会重连当前服务器，确定重进？", Callback = function() OrionLib:MakeNotification({ Name = "服务器", Content = "正在尝试重新连接...", Time = 3 }) task.wait(1) game:GetService("TeleportService"):Teleport(game.PlaceId, LocalPlayer) end })
@@ -3908,6 +3904,58 @@ local JumpscareKill = (function()
 end)()
 
 local TabFight = Window:MakeTab({ Name = "战斗与实用", Icon = "sword" }) local F_Left, F_Right = TabFight:AddSection({ Name = "战斗" }), TabFight:AddSection({ Name = "安全彩蛋破解" })
+-- ===== 反NPC：仓库外链加载（文件名带 %0D%0A，必须编码）=====
+local AntiNPC_URLS = {
+    "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/Script/%E5%8F%8DNPC.lua%0D%0A",
+    "https://raw.githubusercontent.com/a15826033104-afk/roblox-Script/main/Script/%E5%8F%8DNPC.lua",
+}
+local AntiNPC_Loaded = false
+local AntiNPC_Label = F_Left:AddLabel("反NPC：未加载")
+local function AntiNPC_Fetch(url, sec)
+    local done, body = false, nil
+    task.spawn(function()
+        local ok, res = pcall(function() return game:HttpGet(url) end)
+        if ok and type(res) == "string" then body = res end
+        done = true
+    end)
+    local waited = 0
+    while not done and waited < (sec or 12) do task.wait(0.05) waited = waited + 0.05 end
+    return body
+end
+local function AntiNPC_Load()
+    if AntiNPC_Loaded then
+        OrionLib:MakeNotification({ Name = "反NPC", Content = "已经加载过了，重进服务器再加载", Time = 3 })
+        return
+    end
+    OrionLib:MakeNotification({ Name = "反NPC", Content = "正在从仓库拉取…", Time = 3 })
+    task.spawn(function()
+        for _, url in ipairs(AntiNPC_URLS) do
+            local body = AntiNPC_Fetch(url, 12)
+            if type(body) == "string" and #body > 200 then
+                local fn, cerr = loadstring(body)
+                if type(fn) ~= "function" then
+                    AntiNPC_Label:Set("反NPC：源码解析失败")
+                    OrionLib:MakeNotification({ Name = "反NPC 解析失败", Content = tostring(cerr):sub(1, 90), Time = 6 })
+                    return
+                end
+                local ok, err = pcall(fn)
+                if ok then
+                    AntiNPC_Loaded = true
+                    AntiNPC_Label:Set("反NPC：已加载（" .. math.floor(#body / 1024) .. "KB）")
+                    OrionLib:MakeNotification({ Name = "反NPC", Content = "加载成功", Time = 3 })
+                else
+                    AntiNPC_Label:Set("反NPC：执行报错")
+                    OrionLib:MakeNotification({ Name = "反NPC 执行报错", Content = tostring(err):sub(1, 90), Time = 6 })
+                end
+                return
+            end
+        end
+        AntiNPC_Label:Set("反NPC：仓库里没找到文件")
+        OrionLib:MakeNotification({ Name = "反NPC", Content = "两个路径都 404，确认文件已推到仓库", Time = 6 })
+    end)
+end
+F_Left:AddButton({ Name = "★ 加载反NPC", Callback = function() AntiNPC_Load() end })
+
 F_Left:AddButton({ Name = "★ 启动刷钱 (money.lua)", Callback = function()
     OrionLib:MakeNotification({ Name = "刷钱", Content = "正在加载 money.lua …", Time = 3 })
     task.spawn(function()
