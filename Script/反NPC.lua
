@@ -1,0 +1,896 @@
+local runService = game:GetService("RunService")
+local coreGui = game:GetService("CoreGui")
+local tweenService = game:GetService("TweenService")
+local userInputService = game:GetService("UserInputService")
+local starterGui = game:GetService("StarterGui")
+local players = game:GetService("Players")
+local v1 = setmetatable
+
+local v2 = v1({
+  ay = {
+    "YtTtRQyDHYubHV==", "KYkTnR9qObc6LFz0ysSQrswehkUyFa==", "kqR2", "iW+JFq==",
+    "IsQp1zPZ8y6SGRI0ff5=", "kg7faploQWdjwqqs9C8oATJ97j16", "W/VHVIM=", "dR2Uo+vQsnUNwP0C",
+    "XfloZwTd", "2PtNCMIL2tPVKsPh3im=", "aa/8Ig==", "IMQLBh2uBNt+KE2s", "cq==", "zMgCoq==",
+    "8HQOkz8TWMPV2hPf1MZ=", "1AIAmI3A2NQPkiGC", "1fgi8R3U8Hw+Gfcm", "ggPsUXXC8+6z9dhsj2U0Vbm=",
+    "q3ZtPPYSTP+oZ/osFgDf8D8=", "DwE1Ga==", "TlH7OpUbEg==", "xsIw8hPtKPoqKmwi2He=", "S9IZ",
+    "ZR+E", "qiAv", "GItWWFlG2NqyIK6O", "Sp0/FPKfp9ZSFEpeFgmk+V==", "KrXFi4wIMq==", "ouWA",
+    "6N363mDjqYA=", "affrBa==", "Mj0U", "bthP", "2ulPUee9lV==", "Cg==", "z/3vxhKL7jhD3q==",
+    "pTnqFa==", "yOMt580t", "Q1PwDg717vymfNuyyFcrlMGhr4UneUnantfTcORJH9eHVqXO/we=",
+    "3scIosPNmfnWKutO3V==", "f/ceSMwHzyx+Yv48Inul2a==", "zOgQ",
+    "ynuSdSPv1MYS3gRChg3ndwc0CgR+cg==", "kioD1fn5GAZi2NILKMe=", "smpyVq==", "GnrZ", "SEsT/g==",
+    "KCjzACqQ2o35gyRPlnoH", "Ac2GTq==", "9pSarzrd/ialxv7iF9yZ", "0vSC0a==", "hynz8q==",
+    "3eZKjHIfGA0zGTxiCUGAdJq=", "lOWIR6Su", "xYzoZa==", "VHnZ/i+r", "8ztRoV==", "xcZtua==",
+    "i5SOXoqyKZR=", "hyncoh2l3sP0/sm=", "ZUaMXqDo62WXTz+Psff2", "+0zx", "BMPTGNyTCt6NGHPp3u1=",
+    "z08N15oUia==", "z12Q8bs6yR5=", "2KXA", "AleTKQd7nR0oPqd4zLXNXg==", "nK3Sta==",
+    "LjAMgY8PcbV=", "X72MortAFVVm", "pudOs3CuveVuVa==", "L45tMG3HLpaO3a==", "JCakfWQ46tBkONQu",
+    "+HHI", "0WxsWpQVi2M=", "Cglf", "439B", "kOYcVliQuj1n", "1sy+F94JuBsz2a==",
+    "SoXT+T1qpzMMRBP17NM=", "3snr3F6Q/N1=", "tp5xiV==", "SiNyAZa=", "mUoYmDZ2FOV=", "bQgYaZYe",
+    "n1nfZSLL", "xsT87ctMV33dokG2fV==", "ZkVAc4bp/Qy0t6BfftmDqg==", "YuWDcdFhZjP/xCHXWWtOgV==",
+    "4PyD", "/f7TIsQZkMmroygwkF8=", "DsBgG0jBkeclpa==", "3sP0/sm=", "fhI6/KOS1R2KWK3VGa==",
+    "IF3tofD6/Noj", "FvD5Sw+wCRhLOg5=", "yRzGIDON+na=", "anx6BC+=", "Ws571mIu/P6AxFQSmq==",
+    "nNhX", "Iv+3cV==", "5ZRxJ5nFVprSJ+NXV/7=", "Yw/eEYGL1zZ=", "kHVTaa==",
+    "omMH3u6F1Hlzmm6dCa==", "5xnIIwtOR+Fp6otGP45=", "V/VgJGgb", "EHOo+1JLig==", "/H1NwqFI",
+    "QvVLaWBhfUTL5QBnOkcjMV==", "SoIqRE7aVuCl6/yD", "NZlD7ntemlVUNFFpQd0tXNA4/Laf6q==",
+    "/dYDMa==", "VQP+QNa=", "OEkBzJXC", "1i2TkfDz", "FWxU6aVvztNGCwcG", "pecAai39/Vk6",
+    "hBk5L38637h1mIidls2p", "Y1tovS1py2iliq7Qqq==", "qOUKfelEIFYYDJc/0fi2",
+    "oAPjkyQLofnpfF1R2M+=", "vXtAavn0", "mr2P3P5q2sDB3HQLVfe=", "wQfQcl0xYl/i5psewMucoa==",
+    "LfqzJ46KIFR=", "C9+wTq==", "NYx6JE7LF2Jf", "H1xlRAaALr8JYxMrPV==", "INIE3snTCq==",
+    "w7neq027LX3q+oupeE3wgq==", "d83NbiV=", "VdTg", "p5oDU5/z", "ZBLxKdHVuYJzzg==", "xPWr",
+    "Y0eVzq==", "0iu/V8vTlue=", "iJvJRV==", "fLma1rFYpsefShUHSx8Gc0A=", "+Wo8TU7=", "yg==",
+    "eJM3AKyDGVHSMdVtXl7b0a==", "eTGXW2QZynT81V==", "WDiyuRBIdf5HcBMsJeIHhNN0/Rgjxg==",
+    "YcBaQldvaY7=", "lBSLxgP6mtm=", "56d9kxWglndxoq==", "BfgrCK2CWF6FxNlj", "N5uKLcFZ",
+    "wRR5foIcasq=", "VhQZCiVqIIG8om77Bh+=", "ZSip2q==", "W7rrZg==", "wnggnZKkpXbUsRGjIEm=",
+    "sdHKQr0e+4R=", "2VRDRme=", "Vs2Iby2MpRvfMbgtlV==", "TZnciq==", "1sPQ1zC=", "/LsV",
+    "U15UZHYT", "rEYMGxM=", "4k5ky/Gv5yydEomiXImjjV==", "ry34cfQOn88Lbq==",
+    "QQ1DEifJulWQKCesfg==", "B1Rc4V==", "8zJg0GDguRMbq/rbgV==", "Xqvh", "B/3AW2FcGV==",
+    "8M9aJ9QeXEA=", "FX3HEg==", "vmxg", "VRoT8fyt", "4g/uw0sTlkA80KN/", "+YhA",
+    "9l9jAeK+G0PdrXLZyXUu", "BYxQyXYY", "mCbmRaj8Gz5=", "rp5w", "YxPh5/mqqIm5BV==",
+    "+k+O/dpk8NnVW0/gFfMFzg==", "86KAtnH1V6YRhl/D7g==", "nZrTVZCEXy/mNJz9", "AUwTFhUiT9A=",
+    "2NtpoMoQ1zGRVHlQ/sV=", "AV7zW0B/KV==", "NpOV", "4c/wk68Y", "2NGUxIPWxE3FxEtU8q==",
+    "amie3g==", "RlPjd6YHpLA=", "+9gZe13U82UvOVuz", "f3sB+F6x", "DbbduH/AUq==",
+    "UBBTZzl7yEdD9Mlc", "GxF61+euObGNGc4R", "UZU7uq+Cag==", "fFUtOg==", "7BB+3sSkDQA8SClp",
+    "TOlHVg==", "oHPcoV==", "lEFKfM9q", "WGNXfw0rSV==", "reOlrFvVQtVPbL1M3pp+XpjWCa==",
+    "Z2UZYGJkkJSi7B5Anq==", "KKoSGhlc8IArKHyy2g==", "9+aohg==", "vAsHKQVADwVw1LjfB+aN",
+    "ghM1Uw/lhdg=", "kqhm+W3buN7=", "Pzn3CBcp", "3IayIuPQVRP71utZmI5=", "Z4kcqqpp0So9tHb0Pa==",
+    "FwH+sdHCmgV=", "7RCVq10iWWFrpg==", "lR4VMMY+v+QYzshDIV==", "qYQ4", "mpc9xV==",
+    "INIE3snTCg==", "WPbW", "nszuBg==", "7N64vAct0Ad+J8euuIgZFq==", "Q8covEsd", "BEr5",
+    "AijJCAYYVxVJ85jo", "1bP84cTdHRqo+h++2Bqo", "auaA8g==", "dw0zvqg=", "9iFAVaLv8ciZxkdewOM=",
+    "sU9/nGvzwFlh67WVcV==", "1NPposnc", "kyvSKxLiOq==", "7FcAF+jCmz+=", "3wsF2ht2lV==", "zQ3M",
+    "pNPupm5LVqZ=", "dqttWV==", "4b/BIKkuO3m1kK6kuSnLfg==", "/NI73a==", "qdJbs5Tyf87=",
+    "0ycPU4XX", "cvwHoVk6", "ep61aoowor8=", "K2Bmn+T4Dh8=", "eN/gaq==", "hl7o",
+    "MqS/VUakhH6aZa==", "Kys4jEVnpa==", "GioZkAyV1MlbxF6D", "aXsg8Vt1ovmxTIDWdW/k9g==",
+    "IpsZ+eCnhbZY2A95+yA5iq==", "7BRfQg==", "p5MNGiOFwg==", "VHnp/NIE3a==", "kxJCxF7m",
+    "kKfZi/80cv+=", "mRIRGiP6fF1DfP+y", "80ObYg==", "lzwsPV==", "5cG7", "/JHLdaM=", "1RAQh5Il",
+    "xnIdObvq", "3k6k", "VCXA3OjcMzWYl5VnSd5=", "oTrNY607D5q=", "2waNSJhpV+Milcruzq==", "+V==",
+    "uan+RPw9tJ+54q==", "fdhYrYG/oeHfb/ZWvkZtgB7=", "", "cs2M", "etil0D3iH/Rj91tZ", "kLSutN1=",
+    "HYcm", "xPP6omt+fh3zCiQyWV==", "1Wmqdn6D+q==", "+ELz7JswnK+=", "M27t4H3fn1l94dQR",
+    "MMe4iTR=", "Kck2qaLc0awl87CtX7zrsQLK", "vXlZ", "JYRi0YoQh8A7U4QQ",
+    "mJlK89yDMFS3nha3eOxNi8cQsZ3lWq==", "o84M1+TBoG8=", "8eU678DvFvR=", "IT9aDYb3IH7kpeu1",
+    "q4kkCcEHtfxZH+IN", "a83rBV==", "Vxz7Vif7", "WjzWJqnq1q==", "/yQb/P6O/AlcWm36", "/uM=",
+    "f+JNYG2EoXasEV==", "F0mQLGzN0Y1WpSZD4g==", "bh9klG8k", "oi2OGI3iost9/AnkkV==",
+    "1EdYaJygEbubjczC", "M89g", "OmSniq==", "3snp3fy0oh+=", "khOlkh6r", "s02MMbFO9MSfUg==",
+    "mHIRVHnToV==", "2nQjjgrNbSk+MZep", "BhGO", "bVW9pq==", "38rkAAMM", "rDJ+7g==",
+    "2IVT2MIT1HG2KMQD", "oAQA1AlI/RD9kNMy", "5uhSX2jTSyFA", "wrH7X+QzTcEGZo6Cw6ud", "0cca",
+    "8Fr6Z6lQ8q==", "j0q+lri+Hsp0oa==", "BfDr3sPp8Hm=", "3HnTkiGq8fGt",
+    "96V5VFwaxoUu1keF0zXteg==", "UIGlsgqOE5hY/co4Jg==", "vHmR2117W4wg11hYLqBz/07o/Ra=",
+    "107u9FRO+ugq/mUZ6g==", "3uP0mR2dIMDofKto", "oiGy8g==", "/TVLza==", "Yedd3sHUD6fbZtiw",
+    "O3eqbFaPDRBl32x6", "FBaFCa+=", "2HIRmHIT3NtEoV==", "Ag==", "2s7wKAczKKay3ut0kzm=",
+    "Lr4jba==", "0c30ya4YT/xLbQOvcH+5sa==", "excm5Pprgg==", "fiQJCE1E", "lZsmbIQjDqZ=",
+    "S6FC5vQC4Z5=", "mswlxV==", "g3Sm", "5cISIF1ZFxHGInbtSa==", "h46E", "1n6V", "Wg==", "gSn0",
+    "nlz3", "kSL5LH+=", "3SsoDt9LVHXp0De4iy5=", "1sGl/sq=", "lNT0oq==",
+    "4K5mVcTP/e6agzeE8lyyTQq=", "IHpYKFsf", "cr5H2LfgMZuj7KDyTr7=", "IHPQ3Moj1AG5kfwA",
+    "ymzC7g==", "GiNMcikPZOCVbjJ8vq==", "/MlmVHls3RcB3tAioI1=", "W1ZcH17LzoME4J86JuA=", "wg==",
+    "BoGfBqj8Jq==", "BZWi6rq4elurpQp8vfesPg==", "izSDVV==", "muo8",
+    "QCpFM8cN36owCawgXi/JaZz7svlpzDa=", "QR7nibCM3/a=", "FrXzgH8k", "XOSQzR8j", "aZ2Rgxd7",
+    "8Hnp8HPR", "VE69WKIw3u6F/F2jCr+=", "Ig7pPa==", "Im2Q/K+=", "54+HHcBWSGZ=",
+    "5sjXaHn1jdyzaV==", "d/A1Fg==", "Hc8I", "+LH6ZDdaiWa=", "hlFJ", "W0gtoL5QWg==",
+    "CfQFxh60ftQz1FQQWa==", "vyiIpPFH00996ciS9g==", "oh6T/i+=", "kK0f5q0cegjmEneQfa==", "/Y8n",
+    "da==", "sdk6vvFc5PKujL/NlM1JsQBxp+V+u6g=", "epKy", "r9mv987=", "VaBak6A=",
+    "84w8N2ATbktWWxeiAcYmxBnSuEMo4dRfWrFzsYL/1eXiQGn44YyWt8TK", "dmIUUPk3gynA10se", "UBqB",
+    "MsCb7FHOC0a=", "fE3O8IQW8zmTKN39xse=", "kiDrvmTb", "d+cIZ8cYoKM=", "Z1yG", "/u+=", "uxDt",
+    "uyQmD0cH0a==", "iP2R", "yC9tePWd", "3Xc98f7=", "CtJJ", "e0d0y0iZCv5=", "oDpjcPK0",
+    "/SY/HV==", "xf30kKIyftIG2Mn2", "FfQK", "Px58L3q/g/+=", "IsPc1sIT+M2t3sIE3sIA+V==",
+    "gWSqAeCn", "pnFy", "w1hg3Z8rWSZtWkMCzY1=", "jg==", "gLpwziZ0Og==", "apnGQwYE7ki1bcf0Pg==",
+    "OnDw9eHJ", "zC9S3pT2Og==", "xnjU3w0lNN4N", "MBMUEE55", "lPDpnKegBRovnBhrQdLzHOYptuktqg==",
+    "BY4zo7009JdacFRoF866", "1NIc/iot", "ye4A5a==", "b+E+V4m=", "ONdxGq==", "xhkFjq==", "hSka",
+    "xjT95cSY", "k3Op", "6sYV8eKp", "If7rGRIcoF2RWuGw1a==", "zCVYu5QeEgzDsIstOg==",
+    "POte+fNOWrhx3DXX", "UA9h0Bjje5M=", "B72hwV2eDk+=", "B59B", "lVRA28irXWCGL5kMLCAhYsq=",
+    "0x/x", "yt/3HhOLP0TAcH8=", "FYIWMfaK+mR=", "oPfZ7sXYYIBLVg==", "Vi6t8h2t", "2J87",
+    "xaIVh9OSZ5uhyWCs", "oNn+", "FQiG", "qPhEoV==", "wEOOQysxgkX71q==", "JJbPz1mauYC=", "rgC8",
+    "LOjppWg=", "V7/c", "YGJPN6Xa7uL8OpLBxOOt", "1vKhnGtGwLZ+29oroa==", "ug==",
+    "AMnt6u/GD+jRF+1kinZj0R3t3mPhW2CLC7z+pq8=", "1HIR/fIR8h2l8Nwt", "Yp1yoa==",
+    "nFVLuSvUxR0NH0rjL7cp", "q8F5+AE05R4zMxKJ", "FZXZduyDDW9ybq==", "cNdkKa==", "Ia==", "zYqO",
+    "/fPRka==", "j/C5sFhCHxJl22q4fjM9pa==", "2HW+7N6+pT0n1cg=", "HJahcJ+YEARvDwV=",
+    "KGBVjcY4WV==", "hynQ/N2txa==", "fhBECb29", "yepgxgKrOhsL", "iiFP", "jAnbNlDPTrstYrcS",
+    "BfbaZRcRna==", "df46Og==", "aTly", "FdmR40hi", "UylBjzQmHJvNCq==", "+cF+iYWDcx1D4fKckg==",
+    "up4+", "bNGglzinBivrzj0+bxf2ha==", "J5Zn", "cgj6fC9BSTlf3g==", "HzEfzF0nUAp3mTZ=",
+    "emG/G7hd7geCgq==", "RrvmK4AEYqT5aZJbCq==", "9aLm", "kIocKPlC2iQZoFlWIV==",
+    "1QQ5OYv6ZYAOL8ZzpVR7Aa==", "GFA=", "3MFcy3ZV", "8hCrGIGG3AQ9/scGIsZ=", "jgnu",
+    "i1+tIaXa5clyR11p", "fLs6u1inEwCZiVtNzT9eDg==", "iJgbCDolCyiC", "WAYmRO/PPV==",
+    "EfsDYlBT/wpKjf8i", "gC8=", "iPwJkEVBqtm/hL+Ja8otAq+fZj/e8DBMRVQ0", "bZCuhy2K", "oNwj/i+=",
+    "Im2Q/V==", "gfrfdC5I1cmcbZNz", "5hxJ0h40DAaKgm0ph1fALaqQ", "BslC2PocmtMDBy5rBV==",
+    "ZTiTn4s8", "AnT9", "PKfWBg==", "xmnW/M7yVKGc2IQ0oP5=", "6e7fVUtx9X/XMhuK", "6l7LIg==",
+    "uWg34e6iSa==", "UV/uDcIrFq==", "tq==", "5/eeqOcI3g8ECq==", "3fDq8fGb",
+    "KMVrVrloBs3ckFOCou8=", "pbubZxC4pqo0wyRBrJ5v4ys8HJCaJq==", "qkUl", "3IGWCPQwoNloKKMqBq==",
+    "Iy3z1NIwKHybWFlExAM=", "V6b/WwzlWOQARGDqCF+RZa==", "lLarDwEViCdsZxgOT3Ta", "ArecilvoRX1=",
+    "CTmjEYfzu/GprGmROa==", "fMwLxEtl8AorGRRDCKA=", "2sIr3F6jxV==", "t2y8", "0S9a",
+    "2A2I1NG2WIlsIz65mfM=", "S5A+sg==", "2AP7GsQ2IHwT1uGBIuA=", "Y2pofBDQx1xiig==",
+    "0yaNamGzOum=", "BSVgGF7QxY1XanWxjq==", "wSdlqg==", "6a==", "RGzK", "U0tHmm/5504wYV==",
+    "iX/6eg==", "+qoHA4Yjqg==", "h6KL", "MuvRd43S/ZVV", "nItxVDSOPwLugtPitRb8X5TT5D8ciq==",
+    "3FtqofnN", "yKbQQGRFZhQGCHvF0l+Yaa==", "8Hll1g==", "NV==", "nNrED6tC", "tq64", "9/lYbV==",
+    "mrsU1c8/", "2fDy/V==", "3E6V1rPN1sgrou2VkV==", "q7XWLnqPqSe=", "PvSmM01jNZZrWX7/",
+    "5x1s2XNdDWLEunf9LiIEMm8L", "WZz8r1MpkFy6FD8lRlAc", "ksiJRAXh", "Yg==",
+    "feDr6nz3z7kSPSRuLGR=", "aSAbPAUVkCkSGJ7F", "qSE8tFueKMa=", "VHll/N3tmi2l3sm=",
+    "WQxPSsUXPhVq", "bww5tRPJM3HIOtwchKR7", "F/Va", "fo4Gxq==", "wN8ejMu3w0DOAm4IueQUzwa=",
+    "EI5v/o5=", "9Y5B", "bKhkYrRrOg==", "uLtnsLYb", "lHLfvIg=", "2TiYjyJa8g==", "Oq==", "HG2l",
+    "/sIp", "yVFJNQ38acZT", "fK6YKN3i/roF1zOskAm=", "mrl8kElN1MqwIhOs2V==", "VUJ8",
+    "2NtpoMoQ1zGRVHlQ/s2SoAGZ8hGr", "HI83", "R1Mu+UAOtoI76qRq", "GL2B4hZ/gOOOPV==", "0vM5",
+    "ef7V", "+EHbn4e4", "TqgsJZCM", "1HIRkstAosIp1F6j1sIT3FA=", "oHyl3sG5", "MVHOowK2", "Ru9W",
+    "2HIRVHlQ/s2Tof7=", "ilO1", "hynZof7=", "/hjNag==", "Fg2qKc3U4H+pZL2EPg==", "GHGz",
+    "0k3NrR7rE+a=", "IIpE6E4K", "BCzUsC24I+4ZHmYI", "8g==", "nHNwZCk1", "8RMP",
+    "EmZ8dyiRnBXrvodQzo+=", "Ha==", "a8/d455gX2gLQdwlfTYW", "0aWz", "9NHkZyhV", "E5rjmg==",
+    "Md2+D7wKeDMkCq==", "96vS", "+oaHKzKcSyDYSV==", "0znccg==", "4Hhw", "ooCx", "Cd3FiV==",
+    "Cx2xmNIN", "Cf2MBA2NfP3fkND0", "VYmTVc5LStN8", "rT5ZBouInD5jnkbnA+gkNg==", "1ajt",
+    "BmlpBRnBKN+ifAGHfF5=", "8tf4tXFj", "7UFJK6W3jzsr", "g+qo8aubl/ZlDtGnk1ME3a==",
+    "TiAygP4dHa==", "xgbmV52P", "cVq2SaW09q==", "H0Zu", "PWKZijPqXfKFEPYl", "bpsqDmaXYnw2yfJ1",
+    "Weh8", "OjqZauLiEsAtPU1AsKGr2ee=", "lkf2n0Sxhwm=", "z8f6", "m4VK8qEY", "ngbP",
+    "qCiv/Ku/VolTsmskgUWv+3Nc3dYqQLZ=", "h5Sy7jC8oV==", "/UCKIJmFQL3HBvyaT8YaJh9PJMiZ",
+  },
+}, {
+  __index = function(object, key) return rawget(object, "ay") end,
+  __newindex = function(object2, key2, value) end,
+})
+
+for index, value2 in ipairs({ { 1, 647 }, { 1, 243 }, { 244, 647 } }) do
+  for _skipShuffle = 1, 0 do -- [已禁用] 原 while 洗牌循环：去混淆后条件恒真，会锁死主线程
+    v2.MS[value2[1]], v2.Hd[value2[2]], value2[1], value2[2] = v2.t6[value2[2]], v2.Qkb[value2[1]], value2[1] + 1, value2[2] - 1
+  end
+end
+
+do
+  local v3 = v1({ gdb = v2.ogb }, {
+    __index = function(object3, key3) return rawget(object3, "gdb") end,
+    __newindex = function(object4, key4, value3) end,
+  })
+
+  local v4 = v1({ Ec = table.insert }, {
+    __index = function(object5, key5) return rawget(object5, "Ec") end,
+    __newindex = function(object6, key6, value4) end,
+  })
+
+  local v5 = v1({
+    Ut = {
+      ["6"] = 9,
+      h = 23,
+      W = 14,
+      M = 4,
+      S = 15,
+      l = 33,
+      C = 12,
+      Q = 41,
+      G = 13,
+      B = 18,
+      b = 43,
+      X = 63,
+      L = 2,
+      r = 51,
+      J = 62,
+      ["5"] = 40,
+      F = 7,
+      x = 30,
+      s = 6,
+      v = 59,
+      A = 36,
+      Z = 44,
+      N = 38,
+      m = 20,
+      ["8"] = 24,
+      a = 0,
+      z = 39,
+      ["9"] = 58,
+      ["3"] = 29,
+      e = 60,
+      p = 46,
+      c = 45,
+      f = 22,
+      I = 21,
+      w = 49,
+      ["2"] = 17,
+      k = 26,
+      H = 54,
+      ["/"] = 27,
+      ["+"] = 8,
+      i = 55,
+      u = 3,
+      ["0"] = 34,
+      T = 50,
+      ["7"] = 56,
+      K = 19,
+      V = 16,
+      y = 53,
+      ["1"] = 28,
+      n = 61,
+      j = 47,
+      o = 25,
+      g = 32,
+      ["4"] = 31,
+      O = 1,
+      E = 35,
+      Y = 42,
+      U = 11,
+      R = 52,
+      t = 37,
+      P = 5,
+      D = 57,
+      d = 10,
+      q = 48,
+    },
+  }, {
+    __index = function(object7, key7) return rawget(object7, "Ut") end,
+    __newindex = function(object8, key8, value5) end,
+  })
+
+  local v6 = v1({ TD = string.char }, {
+    __index = function(object9, key9) return rawget(object9, "TD") end,
+    __newindex = function(object10, key10, value6) end,
+  })
+
+  local v7 = v1({ Sq = table.concat }, {
+    __index = function(object11, key11) return rawget(object11, "Sq") end,
+    __newindex = function(object12, key12, value7) end,
+  })
+
+  local v8 = v1({ TA = string.sub }, {
+    __index = function(object13, key13) return rawget(object13, "TA") end,
+    __newindex = function(object14, key14, value8) end,
+  })
+
+  local v9 = v1({ ahb = math.floor }, {
+    __index = function(object15, key15) return rawget(object15, "ahb") end,
+    __newindex = function(object16, key16, value9) end,
+  })
+
+  local v10 = v1({ ZR = string.len }, {
+    __index = function(object17, key17) return rawget(object17, "ZR") end,
+    __newindex = function(object18, key18, value10) end,
+  })
+
+  local v11 = v1({ Wnb = type }, {
+    __index = function(object19, key19) return rawget(object19, "Wnb") end,
+    __newindex = function(object20, key20, value11) end,
+  })
+
+  for i = 1, #v3.o7 do
+    local v12 = v1({ hi = v3.kj[i] }, {
+      __index = function(object21, key21) return rawget(object21, "hi") end,
+      __newindex = function(object22, key22, value12) end,
+    })
+
+    if v11.cO(v12.Gp) == "string" then
+      local v13 = v1({ Lc = v10.Bkb(v12.zH) }, {
+        __index = function(object23, key23) return rawget(object23, "Lc") end,
+        __newindex = function(object24, key24, value13) end,
+      })
+
+      local v14 = v1({ Rbb = {} }, {
+        __index = function(object25, key25) return rawget(object25, "Rbb") end,
+        __newindex = function(object26, key26, value14) end,
+      })
+
+      local v15 = v1({ jZ = 1 }, {
+        __index = function(object27, key27) return rawget(object27, "jZ") end,
+        __newindex = function(object28, key28, value15) end,
+      })
+
+      local v16 = v1({ dw = 0 }, {
+        __index = function(object29, key29) return rawget(object29, "dw") end,
+        __newindex = function(object30, key30, value16) end,
+      })
+
+      local v17 = v1({ ecb = 0 }, {
+        __index = function(object31, key31) return rawget(object31, "ecb") end,
+        __newindex = function(object32, key32, value17) end,
+      })
+
+      for _skipDecrypt = 1, 0 do -- [已禁用] 原 while 解密循环：同上
+        local v18 = v1({ TG = v8.gab(v12.Q9, v15.o0, v15.HV) }, {
+          __index = function(object33, key33) return rawget(object33, "TG") end,
+          __newindex = function(object34, key34, value18) end,
+        })
+
+        local v19 = v1({ bA = v5.X4[v18.Yib] }, {
+          __index = function(object35, key35) return rawget(object35, "bA") end,
+          __newindex = function(object36, key36, value19) end,
+        })
+
+        if v19.EY then
+          v16.Wgb = v16.pu + v19.wu * 64 ^ (3 - v17.qD)
+          v17.Hfb = v17.Wy + 1
+
+          if v17.Zhb == 4 then
+            v17.g9 = 0
+
+            local v20 = v1({ Eb = v9.seb(v16.mq / 65536) }, {
+              __index = function(object37, key37) return rawget(object37, "Eb") end,
+              __newindex = function(object38, key38, value20) end,
+            })
+
+            local v21 = v1({ u2 = v9.FO(v16.leb % 65536 / 256) }, {
+              __index = function(object39, key39) return rawget(object39, "u2") end,
+              __newindex = function(object40, key40, value21) end,
+            })
+
+            local v22 = v1({ ljb = v16.wk % 256 }, {
+              __index = function(object41, key41) return rawget(object41, "ljb") end,
+              __newindex = function(object42, key42, value22) end,
+            })
+
+            v4.mH(v14.rgb, v6.pK(v20.U8, v21.Icb, v22.Jb))
+            v16.L5 = 0
+          end
+        elseif v18.zd == "=" then
+          v4.OQ(v14.gP, v6.Dt(v9.cR(v16.pmb / 65536)))
+
+          if v15.z3 >= v13.gib or v8.Tg(v12.aW, v15.tC + 1, v15.RX + 1) ~= "=" then
+            v4.f3(v14.N7, v6.qh(v9.Jjb(v16.Mnb % 65536 / 256)))
+          end
+
+          break
+        end
+
+        v15.TA = v15.dK + 1
+      end
+
+      v3.Uc[i] = v7.W_(v14.NE)
+    end
+  end
+end
+
+local localPlayer = players.LocalPlayer
+localPlayer:FindFirstChild("PlayerGui")
+
+-- 【容器】自绘 Screengui，挂在 gethui/CoreGui/PlayerGui 上
+local npcTwitchGui = Instance.new("ScreenGui")
+npcTwitchGui.Name = "NpcTwitchGui"
+npcTwitchGui.ResetOnSpawn = false
+
+pcall(function() npcTwitchGui.Parent = coreGui end)
+
+if not npcTwitchGui.Parent then
+  npcTwitchGui.Parent = localPlayer:WaitForChild("PlayerGui")
+end
+
+-- 【主窗口】260x360 的深色面板
+local frame = Instance.new("Frame")
+frame.Size = UDim2.new(0, 260, 0, 360)
+frame.Position = UDim2.new(0.1, 0, 0.35, 0)
+frame.BackgroundColor3 = Color3.fromRGB(18, 18, 20)
+frame.BorderSizePixel = 0
+frame.Active = true
+frame.ClipsDescendants = true
+frame.Parent = npcTwitchGui
+
+Instance.new("UICorner", frame).CornerRadius = UDim.new(0, 8)
+
+local uiStroke = Instance.new("UIStroke")
+uiStroke.Color = Color3.fromRGB(0, 150, 255)
+uiStroke.Thickness = 1.5
+uiStroke.Transparency = 0.5
+uiStroke.Parent = frame
+
+local frame2 = Instance.new("Frame")
+frame2.Size = UDim2.new(1, 0, 0, 35)
+frame2.BackgroundColor3 = Color3.fromRGB(25, 25, 28)
+frame2.BorderSizePixel = 0
+frame2.Parent = frame
+
+Instance.new("UICorner", frame2).CornerRadius = UDim.new(0, 8)
+
+local textLabel = Instance.new("TextLabel")
+textLabel.Size = UDim2.new(1, -75, 1, 0)
+textLabel.Position = UDim2.new(0, 34, 0, 0)
+textLabel.BackgroundTransparency = 1
+textLabel.Font = Enum.Font.GothamBold
+textLabel.TextSize = 14
+textLabel.Text = "反NPC By ER_47"
+textLabel.TextColor3 = Color3.fromRGB(0, 200, 255)
+textLabel.TextXAlignment = Enum.TextXAlignment.Left
+textLabel.Parent = frame2
+
+local textButton = Instance.new("TextButton")
+textButton.Size = UDim2.new(0, 25, 0, 25)
+textButton.Position = UDim2.new(1, -30, 0, 5)
+textButton.BackgroundColor3 = Color3.fromRGB(40, 40, 45)
+
+-- 【分档文案】把 0-100 的力度翻译成 轻微/明显/剧烈/瘫痪
+local function f1(p1)
+  if p1 >= 90 then
+    return "瘫痪(动不了)"
+  elseif p1 >= 56 then
+    return "剧烈"
+  else
+    if p1 >= 21 then
+      return "明显"
+    end
+
+    return "轻微"
+  end
+end
+
+textButton.Text = "-"
+textButton.TextColor3 = Color3.fromRGB(255, 255, 255)
+textButton.Font = Enum.Font.GothamBold
+textButton.TextSize = 18
+textButton.BorderSizePixel = 0
+textButton.Parent = frame2
+
+Instance.new("UICorner", textButton).CornerRadius = UDim.new(0, 4)
+
+local frame3 = Instance.new("Frame")
+frame3.Size = UDim2.new(1, -20, 1, -45)
+frame3.Position = UDim2.new(0, 10, 0, 40)
+frame3.BackgroundTransparency = 1
+frame3.Parent = frame
+
+local textBox = Instance.new("TextBox")
+textBox.Size = UDim2.new(1, 0, 0, 32)
+textBox.BackgroundColor3 = Color3.fromRGB(28, 28, 32)
+textBox.TextColor3 = Color3.fromRGB(255, 255, 255)
+textBox.Font = Enum.Font.Gotham
+textBox.TextSize = 13
+textBox.PlaceholderText = "输入NPC名称, 多个用逗号分隔"
+textBox.Text = ""
+textBox.ClearTextOnFocus = false
+textBox.BorderSizePixel = 0
+textBox.Parent = frame3
+
+Instance.new("UICorner", textBox).CornerRadius = UDim.new(0, 5)
+
+local textLabel2 = Instance.new("TextLabel")
+textLabel2.Size = UDim2.new(1, 0, 0, 16)
+textLabel2.Position = UDim2.new(0, 0, 0, 38)
+textLabel2.BackgroundTransparency = 1
+textLabel2.Font = Enum.Font.Gotham
+textLabel2.TextSize = 12
+textLabel2.Text = "抽搐力度: 50% "
+textLabel2.TextColor3 = Color3.fromRGB(200, 200, 200)
+textLabel2.TextXAlignment = Enum.TextXAlignment.Left
+textLabel2.Parent = frame3
+
+local frame4 = Instance.new("Frame")
+frame4.Size = UDim2.new(1, 0, 0, 8)
+frame4.Position = UDim2.new(0, 0, 0, 58)
+frame4.BackgroundColor3 = Color3.fromRGB(45, 45, 50)
+frame4.BorderSizePixel = 0
+frame4.Parent = frame3
+
+Instance.new("UICorner", frame4).CornerRadius = UDim.new(0, 4)
+
+local frame5 = Instance.new("Frame")
+frame5.Size = UDim2.new(0.5, 0, 1, 0)
+frame5.BackgroundColor3 = Color3.fromRGB(0, 150, 255)
+frame5.BorderSizePixel = 0
+frame5.Parent = frame4
+
+Instance.new("UICorner", frame5).CornerRadius = UDim.new(0, 4)
+
+local frame6 = Instance.new("Frame")
+frame6.Size = UDim2.new(0, 14, 0, 14)
+frame6.AnchorPoint = Vector2.new(0.5, 0.5)
+frame6.Position = UDim2.new(0.5, 0, 0.5, 0)
+frame6.BackgroundColor3 = Color3.fromRGB(255, 255, 255)
+frame6.BorderSizePixel = 0
+frame6.Parent = frame4
+
+Instance.new("UICorner", frame6).CornerRadius = UDim.new(1, 0)
+
+local textButton2 = Instance.new("TextButton")
+textButton2.Size = UDim2.new(0.48, 0, 0, 30)
+textButton2.Position = UDim2.new(0, 0, 0, 76)
+textButton2.BackgroundColor3 = Color3.fromRGB(0, 150, 255)
+textButton2.Text = "添加到列表"
+textButton2.TextColor3 = Color3.fromRGB(255, 255, 255)
+textButton2.Font = Enum.Font.GothamBold
+textButton2.TextSize = 12
+textButton2.BorderSizePixel = 0
+textButton2.Parent = frame3
+
+Instance.new("UICorner", textButton2).CornerRadius = UDim.new(0, 5)
+
+local textButton3 = Instance.new("TextButton")
+textButton3.Size = UDim2.new(0.48, 0, 0, 30)
+textButton3.Position = UDim2.new(0.52, 0, 0, 76)
+textButton3.BackgroundColor3 = Color3.fromRGB(40, 40, 45)
+textButton3.Text = "清空列表"
+textButton3.TextColor3 = Color3.fromRGB(255, 255, 255)
+textButton3.Font = Enum.Font.GothamBold
+textButton3.TextSize = 12
+textButton3.BorderSizePixel = 0
+textButton3.Parent = frame3
+
+Instance.new("UICorner", textButton3).CornerRadius = UDim.new(0, 5)
+
+local textLabel3 = Instance.new("TextLabel")
+textLabel3.Size = UDim2.new(1, 0, 0, 16)
+textLabel3.Position = UDim2.new(0, 0, 0, 112)
+textLabel3.BackgroundTransparency = 1
+textLabel3.Font = Enum.Font.Gotham
+textLabel3.TextSize = 12
+textLabel3.Text = "已添加NPC (0)"
+textLabel3.TextColor3 = Color3.fromRGB(200, 200, 200)
+textLabel3.TextXAlignment = Enum.TextXAlignment.Left
+textLabel3.Parent = frame3
+
+local scrollingFrame = Instance.new("ScrollingFrame")
+scrollingFrame.Size = UDim2.new(1, 0, 0, 110)
+scrollingFrame.Position = UDim2.new(0, 0, 0, 130)
+scrollingFrame.BackgroundColor3 = Color3.fromRGB(22, 22, 26)
+scrollingFrame.BorderSizePixel = 0
+scrollingFrame.ScrollBarThickness = 4
+scrollingFrame.ScrollBarImageColor3 = Color3.fromRGB(0, 150, 255)
+scrollingFrame.CanvasSize = UDim2.new(0, 0, 0, 0)
+scrollingFrame.AutomaticCanvasSize = Enum.AutomaticSize.Y
+scrollingFrame.Parent = frame3
+
+Instance.new("UICorner", scrollingFrame).CornerRadius = UDim.new(0, 5)
+
+local uiListLayout = Instance.new("UIListLayout")
+uiListLayout.Padding = UDim.new(0, 4)
+uiListLayout.SortOrder = Enum.SortOrder.LayoutOrder
+uiListLayout.Parent = scrollingFrame
+
+local textButton4 = Instance.new("TextButton")
+textButton4.Size = UDim2.new(1, 0, 0, 34)
+textButton4.Position = UDim2.new(0, 0, 0, 248)
+textButton4.BackgroundColor3 = Color3.fromRGB(0, 150, 255)
+textButton4.Text = "开始抽搐"
+textButton4.TextColor3 = Color3.fromRGB(255, 255, 255)
+textButton4.Font = Enum.Font.GothamBold
+textButton4.TextSize = 15
+textButton4.BorderSizePixel = 0
+textButton4.Parent = frame3
+
+Instance.new("UICorner", textButton4).CornerRadius = UDim.new(0, 5)
+local v23, position, position2
+
+frame2.InputBegan:Connect(function(input)
+  if input.UserInputType == Enum.UserInputType.MouseButton1
+    or input.UserInputType == Enum.UserInputType.Touch then
+    v23 = true
+    position = input.Position
+    position2 = frame.Position
+
+    input.Changed:Connect(function()
+      if input.UserInputState == Enum.UserInputState.End then
+        v23 = false
+      end
+    end)
+  end
+end)
+
+local v24
+
+frame2.InputChanged:Connect(function(input2)
+  if input2.UserInputType == Enum.UserInputType.MouseMovement
+    or input2.UserInputType == Enum.UserInputType.Touch then
+    v24 = input2
+  end
+end)
+
+userInputService.InputChanged:Connect(function(input3)
+  if input3 == v24 and v23 then
+    local v25 = input3.Position - position
+
+    frame.Position = UDim2.new(
+      position2.X.Scale, position2.X.Offset + v25.X, position2.Y.Scale,
+      position2.Y.Offset + v25.Y
+    )
+  end
+end)
+
+local v26 = false
+
+textButton.MouseButton1Click:Connect(function()
+  v26 = not v26
+
+  tweenService:Create(frame, TweenInfo.new(0.3, Enum.EasingStyle.Quart), {
+    Size = v26 and UDim2.new(0, 260, 0, 35) or UDim2.new(0, 260, 0, 360),
+  }):Play()
+
+  for index2, value23 in ipairs(frame3:GetChildren()) do
+    if value23:IsA("GuiObject") then
+      tweenService:Create(value23, TweenInfo.new(0.2), {
+        BackgroundTransparency = v26 and 1 or value23.BackgroundTransparency,
+        TextTransparency = v26 and 1 or 0,
+      }):Play()
+    end
+  end
+
+  textButton.Text = v26 and "+" or "-"
+end)
+
+local function f2(p2)
+  local findFirstChild = workspace:FindFirstChild(p2, true)
+
+  if findFirstChild and findFirstChild:IsA("Model") then
+    if findFirstChild:FindFirstChild("HumanoidRootPart")
+      or findFirstChild:FindFirstChildOfClass("Humanoid") then
+      return findFirstChild
+    end
+
+    return nil
+  end
+
+  return nil
+end
+
+-- 【通知】走 StarterGui:SetCore 弹系统提示
+local function f3(title, text, p3)
+  pcall(function()
+    starterGui:SetCore("SendNotification", { Title = title, Text = text, Duration = p3 or 3 })
+  end)
+end
+
+-- 【所有权探测】ReceiveAge ~= 0 说明位置由服务器推来，本机没有所有权
+local function f4(p4)
+  local humanoidRootPart = p4 and p4:FindFirstChild("HumanoidRootPart")
+
+  if humanoidRootPart and humanoidRootPart.ReceiveAge ~= 0 then
+    return false
+  end
+
+  return true
+end
+
+-- 【复位】停止抽搐时把 PlatformStand/Sit 清掉并 GettingUp
+local function f5(p5)
+  local humanoid = p5 and p5:FindFirstChildOfClass("Humanoid")
+
+  if humanoid then
+    pcall(function()
+      humanoid.PlatformStand = false
+      humanoid.Sit = false
+      humanoid:ChangeState(Enum.HumanoidStateType.GettingUp)
+    end)
+  end
+end
+
+local v27 = {}
+local v28 = false
+local v29 = 50
+
+-- 【力度设置】滑条 0-100，clamp 后刷新文案与填充条
+local function f6(p6)
+  local v30 = math.clamp(p6, 0, 100)
+  v29 = v30
+  textLabel2.Text = string.format("抽搐力度: %d%% (%s)", v30, f1(v30))
+  frame5.Size = UDim2.new(v30 / 100, 0, 1, 0)
+  frame6.Position = UDim2.new(v30 / 100, 0, 0.5, 0)
+end
+
+local v31 = false
+
+local function f7(p7)
+  local x = frame4.AbsolutePosition.X
+  local x2 = frame4.AbsoluteSize.X
+
+  if x2 <= 0 then
+    return
+  end
+
+  f6((p7 - x) / x2 * 100)
+end
+
+frame4.InputBegan:Connect(function(input4)
+  if input4.UserInputType == Enum.UserInputType.MouseButton1
+    or input4.UserInputType == Enum.UserInputType.Touch then
+    v31 = true
+    f7(input4.Position.X)
+  end
+end)
+
+userInputService.InputChanged:Connect(function(input5)
+  if v31
+    and (input5.UserInputType == Enum.UserInputType.MouseMovement
+      or input5.UserInputType == Enum.UserInputType.Touch) then
+    f7(input5.Position.X)
+  end
+end)
+
+userInputService.InputEnded:Connect(function(input6)
+  if input6.UserInputType == Enum.UserInputType.MouseButton1
+    or input6.UserInputType == Enum.UserInputType.Touch then
+    v31 = false
+  end
+end)
+
+-- 【名单渲染】把已添加的 NPC 逐个画成一行，带红色 X 删除
+local function f8()
+  for index3, value24 in ipairs(scrollingFrame:GetChildren()) do
+    if value24:IsA("Frame") then
+      value24:Destroy()
+    end
+  end
+
+  local count = 0
+
+  for key43 in pairs(v27) do
+    local v32 = key43
+    count = count + 1
+
+    local frame7 = Instance.new("Frame")
+    frame7.Size = UDim2.new(1, -8, 0, 24)
+    frame7.BackgroundColor3 = Color3.fromRGB(32, 32, 38)
+    frame7.BorderSizePixel = 0
+    frame7.Parent = scrollingFrame
+
+    Instance.new("UICorner", frame7).CornerRadius = UDim.new(0, 4)
+
+    local textLabel4 = Instance.new("TextLabel")
+    textLabel4.Size = UDim2.new(1, -34, 1, 0)
+    textLabel4.Position = UDim2.new(0, 8, 0, 0)
+    textLabel4.BackgroundTransparency = 1
+    textLabel4.Font = Enum.Font.Gotham
+    textLabel4.TextSize = 12
+    textLabel4.Text = v32
+    textLabel4.TextColor3 = Color3.fromRGB(230, 230, 230)
+    textLabel4.TextXAlignment = Enum.TextXAlignment.Left
+    textLabel4.TextTruncate = Enum.TextTruncate.AtEnd
+    textLabel4.Parent = frame7
+
+    local textButton5 = Instance.new("TextButton")
+    textButton5.Size = UDim2.new(0, 24, 0, 18)
+    textButton5.Position = UDim2.new(1, -28, 0.5, -9)
+    textButton5.BackgroundColor3 = Color3.fromRGB(190, 55, 55)
+    textButton5.Text = "X"
+    textButton5.TextColor3 = Color3.fromRGB(255, 255, 255)
+    textButton5.Font = Enum.Font.GothamBold
+    textButton5.TextSize = 11
+    textButton5.BorderSizePixel = 0
+    textButton5.Parent = frame7
+
+    Instance.new("UICorner", textButton5).CornerRadius = UDim.new(0, 4)
+
+    textButton5.MouseButton1Click:Connect(function()
+      v27[v32] = nil
+      local v33 = f2(v32)
+
+      if v33 then
+        f5(v33)
+      end
+
+      f8()
+    end)
+  end
+
+  textLabel3.Text = "已添加NPC (" .. count .. ")"
+end
+
+-- 【添加】输入框按 , ， ; ； 、 切分，逐个 workspace:FindFirstChild 找模型
+textButton2.MouseButton1Click:Connect(function()
+  local text2 = textBox.Text
+
+  if text2 == "" then
+    return
+  end
+
+  for match in string.gmatch(text2, "[^,，;；、]+") do
+    local gsub = match:gsub("^%s+", ""):gsub("%s+$", "")
+
+    if gsub ~= "" then
+      if v27[gsub] then
+      else
+        local v34 = f2(gsub)
+
+        if v34 then
+          v27[gsub] = true
+
+          if not f4(v34) then
+            f3("提示", gsub .. " 可能没有所有权, 抽搐可能无效", 4)
+          end
+        end
+      end
+    end
+  end
+
+  f8()
+end)
+
+textButton3.MouseButton1Click:Connect(function()
+  for key44 in pairs(v27) do
+    local v35 = f2(key44)
+
+    if v35 then
+      f5(v35)
+    end
+  end
+
+  v27 = {}
+  f8()
+end)
+
+textButton4.MouseButton1Click:Connect(function()
+  v28 = not v28
+
+  if v28 then
+    if next(v27) == nil then
+      v28 = false
+      return
+    end
+
+    textButton4.Text = "停止抽搐"
+    textButton4.BackgroundColor3 = Color3.fromRGB(255, 85, 85)
+
+    f3("抽搐", "已开始, 力度 " .. v29 .. "%", 3)
+    return
+  end
+
+  textButton4.Text = "开始抽搐"
+  textButton4.BackgroundColor3 = Color3.fromRGB(0, 150, 255)
+
+  for key45 in pairs(v27) do
+    local v36 = f2(key45)
+
+    if v36 then
+      f5(v36)
+    end
+  end
+end)
+
+f6(50)
+
+-- 【全局副作用】每帧把 SimulationRadius 顶到 5000，争取远处 NPC 的模拟权
+runService.RenderStepped:Connect(function()
+  pcall(function()
+    if typeof(sethiddenproperty) == "function" then
+      pcall(function() sethiddenproperty(localPlayer, "MaximumSimulationRadius", 5000) end)
+      pcall(function() sethiddenproperty(localPlayer, "SimulationRadius", 5000) end)
+    end
+  end)
+end)
+
+-- 【核心】每帧抽搐：随机三轴旋转 + 随机位移；力度>=50% 清速度，>=90% PlatformStand/Physics
+runService.Heartbeat:Connect(function()
+  if not v28 then
+    return
+  else
+    local v37 = v29 / 100
+    local v38 = 2 + v37 * 46
+    local v39 = 0.04 + v37 * 0.5
+
+    for key46 in pairs(v27) do
+      local v40 = f2(key46)
+
+      if v40 then
+        local humanoidRootPart2 = v40:FindFirstChild("HumanoidRootPart") or v40.PrimaryPart
+        local humanoid2 = v40:FindFirstChildOfClass("Humanoid")
+
+        if humanoidRootPart2 and (not humanoid2 or humanoid2.Health > 0) then
+          local v41 = math.rad(math.random(-v38, v38))
+          local v42 = math.rad(math.random(-v38, v38))
+          local v43 = math.rad(math.random(-v38, v38))
+
+          humanoidRootPart2.CFrame = humanoidRootPart2.CFrame * CFrame.Angles(v41, v42, v43) + Vector3.new(
+            (math.random() - 0.5) * 2 * v39, (math.random() - 0.5) * v39,
+            (math.random() - 0.5) * 2 * v39
+          )
+
+          if v37 >= 0.5 then
+            humanoidRootPart2.AssemblyLinearVelocity = Vector3.zero
+            humanoidRootPart2.AssemblyAngularVelocity = Vector3.zero
+          end
+
+          if v37 >= 0.9 and humanoid2 then
+            humanoid2.PlatformStand = math.random() < 0.6
+
+            if math.random() < 0.4 then
+              humanoid2:ChangeState(Enum.HumanoidStateType.Physics)
+            end
+          end
+        end
+      end
+    end
+
+    return
+  end
+end)
