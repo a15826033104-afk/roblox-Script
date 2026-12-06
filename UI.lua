@@ -52,12 +52,30 @@ local OrionLib = (function()
     -- 图标表：原 evoincorp 源已 404，改从 Footagesus/Icons(lucide) 拉，拉到就用它，拉不到退回下面的硬编码表
     local Icons = {}
     local ICON_ALIAS = { home = "house", trash = "trash-2", ["file-code"] = "file-code", ["refresh-cw"] = "refresh-cw" }
-    do
-        local ICON_URLS = {
+    -- 首选：frappedevs/lucideblox 的 icons.json（{"icons":{名字:rbxassetid}}）
+    local iconLoaded = false
+    for _, __url in ipairs({
+        "https://raw.githubusercontent.com/frappedevs/lucideblox/master/src/modules/util/icons.json",
+        "https://cdn.jsdelivr.net/gh/frappedevs/lucideblox@master/src/modules/util/icons.json",
+    }) do
+        local ok, data = pcall(function()
+            local raw = game:HttpGet(__url)
+            if type(raw) ~= "string" or #raw < 100 then return nil end
+            local decoded = HttpService:JSONDecode(raw)
+            return type(decoded) == "table" and decoded.icons or nil
+        end)
+        if ok and type(data) == "table" and next(data) ~= nil then
+            Icons = data
+            iconLoaded = true
+            break
+        end
+    end
+    -- 备用：Footagesus/Icons 的 lucide Lua 表（键更多，含 -linear 之外的常用名）
+    if not iconLoaded then
+        for _, __url in ipairs({
             "https://raw.githubusercontent.com/Footagesus/Icons/refs/heads/main/lucide/dist/Icons.lua",
             "https://cdn.jsdelivr.net/gh/Footagesus/Icons@main/lucide/dist/Icons.lua",
-        }
-        for _, __url in ipairs(ICON_URLS) do
+        }) do
             local ok, data = pcall(function()
                 return loadstring(game:HttpGet(__url))()
             end)
@@ -67,7 +85,6 @@ local OrionLib = (function()
             end
         end
     end
-    local Success, Response = pcall(function() Icons = HttpService:JSONDecode(game:HttpGetAsync("https://raw.githubusercontent.com/evoincorp/lucideblox/master/src/modules/util/icons.json")).icons end)
     
     local FallbackIcons = {
         home           = "rbxassetid://7733955511",
