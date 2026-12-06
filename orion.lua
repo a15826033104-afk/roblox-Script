@@ -1905,7 +1905,7 @@ local Window = OrionLib:MakeWindow({
 
 local HomeTab = Window:MakeTab({ Name = "主页", Icon = "home" })
 local H_Left, H_Right = HomeTab:AddSection({ Name = "快捷功能" }), HomeTab:AddSection({ Name = "系统状态与信息" })
-H_Left:AddLabel("当前版本：v1.8.12（ER 全透视 / 防摔倒 / 无敌外链 / 怪物逼近提醒）")
+H_Left:AddLabel("当前版本：v1.8.13（ER 全透视 / 防摔倒 / 无敌外链 / 怪物逼近提醒）")
 H_Left:AddDropdown({
     Name = "界面主题",
     Options = { "深蓝", "紫罗兰" },
@@ -3875,6 +3875,80 @@ task.spawn(function()
         end
     end
 end)
+
+
+-- ===================== 环境检测：是不是真 Roblox / 是不是真执行器 =====================
+local EnvCheck = (function()
+	local R = { Roblox = false, Studio = false, Level = 0, Head = "未知执行器", Hits = {}, Verdict = "" }
+	local function pick(n)
+		local v1, v2
+		pcall(function() v1 = getfenv(0)[n] end)
+		pcall(function() v2 = _G[n] end)
+		if v1 ~= nil then return v1 end
+		return v2
+	end
+	-- 1) Roblox 本体：game 必须是真 DataModel，PlaceId 是正数，核心服务能拿到
+	do
+		local ok1, cls = pcall(function() return typeof(game) == "Instance" and game.ClassName end)
+		local ok2, pid = pcall(function() return game.PlaceId end)
+		local ok3, svc = pcall(function() return game:GetService("Players") and game:GetService("RunService") end)
+		R.Roblox = ok1 and cls == "DataModel" and ok2 and type(pid) == "number" and pid > 0 and ok3 and svc ~= nil
+		local ok4, st = pcall(function() return game:GetService("RunService"):IsStudio() end)
+		R.Studio = (ok4 and st == true)
+	end
+	-- 2) 执行器信号：官方客户端一个都没有，注入器至少能命中好几个
+	local SIG = {
+		"identifyexecutor", "getexecutorname", "getgenv", "getrenv", "getgc", "getreg",
+		"getrawmetatable", "setreadonly", "hookfunction", "hookmetamethod", "checkcaller",
+		"newcclosure", "islclosure", "getconnections", "firesignal", "fireclickdetector",
+		"firetouchinterest", "setclipboard", "gethui", "getnilinstances", "getloadedmodules",
+		"getinstances", "getnamecallmethod", "setnamecallmethod", "loadstring",
+		"queue_on_teleport", "request", "http_request", "syn", "fluxus", "KRNL_LOADED",
+		"is_sirhurt_closure", "is_synapse_function", "secure_call", "getcallingscript",
+	}
+	for _, n in ipairs(SIG) do
+		if pick(n) ~= nil then table.insert(R.Hits, n) end
+	end
+	R.Level = #R.Hits
+	-- 3) 执行器名字
+	local okn, nm = pcall(function() return identifyexecutor() end)
+	if not (okn and type(nm) == "string" and #nm > 0) then
+		okn, nm = pcall(function() return getexecutorname() end)
+	end
+	if okn and type(nm) == "string" and #nm > 0 then
+		R.Head = nm
+	elseif pick("KRNL_LOADED") then R.Head = "Krnl"
+	elseif pick("is_sirhurt_closure") then R.Head = "SirHurt"
+	elseif pick("fluxus") then R.Head = "Fluxus"
+	end
+	-- 4) 结论
+	if not R.Roblox then
+		R.Verdict = "❌ 不是 Roblox 环境（game 不是真 DataModel 或服务取不到）"
+	elseif R.Studio then
+		R.Verdict = "⚠ 在 Studio 里运行（非执行器）"
+	elseif R.Level >= 3 then
+		R.Verdict = "✅ 真执行器：" .. R.Head .. "（信号 " .. R.Level .. "/" .. #SIG .. "）"
+	else
+		R.Verdict = "❌ 疑似假执行器或普通客户端（信号 " .. R.Level .. "/" .. #SIG .. "）"
+	end
+	return function() return R end
+end)
+
+local MiscEnv = TabMisc:AddSection({ Name = "环境检测" })
+local EnvLabel = MiscEnv:AddLabel("环境检测：未运行")
+local function RunEnvCheck(silent)
+	local r = EnvCheck()
+	pcall(function() EnvLabel:Set(r.Verdict) end)
+	print("[环境检测] " .. r.Verdict)
+	print(string.format("[环境检测] Roblox=%s Studio=%s 执行器=%s 信号=%s",
+		tostring(r.Roblox), tostring(r.Studio), r.Head, table.concat(r.Hits, ",")))
+	if not silent then
+		pcall(function() OrionLib:MakeNotification({ Name = "环境检测", Content = r.Verdict, Time = 8 }) end)
+	end
+	return r
+end
+MiscEnv:AddButton({ Name = "★ 检测当前环境", Callback = function() RunEnvCheck(false) end })
+task.delay(2, function() pcall(function() RunEnvCheck(true) end) end)
 
 OrionLib:Init()
 
